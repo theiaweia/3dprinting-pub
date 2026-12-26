@@ -3264,11 +3264,63 @@ function renderPlateNavUI() {
   }));
 }
 
+function fitCameraToBox(bounds, mMat, yaw, pitch, fill = 0.66) {
+  const [[x0, y0, z0], [x1, y1, z1]] = bounds;
+  const rawCorners = [
+    [x0,y0,z0],[x1,y0,z0],[x0,y1,z0],[x1,y1,z0],
+    [x0,y0,z1],[x1,y0,z1],[x0,y1,z1],[x1,y1,z1],
+  ];
+  const world = rawCorners.map(([x, y, z]) => [
+    mMat[0]*x + mMat[4]*y + mMat[8]*z + mMat[12],
+    mMat[1]*x + mMat[5]*y + mMat[9]*z + mMat[13],
+    mMat[2]*x + mMat[6]*y + mMat[10]*z + mMat[14],
+  ]);
+  let wx0 = 1e9, wy0 = 1e9, wz0 = 1e9, wx1 = -1e9, wy1 = -1e9, wz1 = -1e9;
+  for (const [x, y, z] of world) {
+    if (x < wx0) wx0 = x; if (x > wx1) wx1 = x;
+    if (y < wy0) wy0 = y; if (y > wy1) wy1 = y;
+    if (z < wz0) wz0 = z; if (z > wz1) wz1 = z;
+  }
+  const cx = (wx0 + wx1) / 2, cy = (wy0 + wy1) / 2, cz = (wz0 + wz1) / 2;
+  // Unit camera direction from target -> eye (matches renderGL eye formula)
+  const fx = Math.cos(pitch) * Math.sin(yaw);
+  const fy = -Math.cos(pitch) * Math.cos(yaw);
+  const fz = Math.sin(pitch);
+  // Right vector = cross([0,0,1], f) normalized => wait: view forward is -f, right = normalize(cross(-f, up)) = normalize(cross(up, f))
+  let rx = -fy, ry = fx, rz = 0;
+  const rl = Math.hypot(rx, ry) || 1;
+  rx /= rl; ry /= rl;
+  // Camera up vector = cross(f, r)
+  const ux = fy * rz - fz * ry, uy = fz * rx - fx * rz, uz = fx * ry - fy * rx;
+
+  const canvas = typeof document !== "undefined" ? document.getElementById("glCanvas") : null;
+  const aspect = (canvas && canvas.clientWidth > 10 && canvas.clientHeight > 10)
+    ? (canvas.clientWidth / canvas.clientHeight) : 1.55;
+  const halfTanY = Math.tan(0.62 / 2);
+  const halfTanX = halfTanY * aspect;
+
+  let reqDist = 60;
+  for (const [x, y, z] of world) {
+    const dx = x - cx, dy = y - cy, dz = z - cz;
+    const px = Math.abs(dx * rx + dy * ry + dz * rz);
+    const py = Math.abs(dx * ux + dy * uy + dz * uz);
+    const pz = dx * fx + dy * fy + dz * fz; // depth toward camera
+    const dX = px / (fill * halfTanX) + pz;
+    const dY = py / (fill * halfTanY) + pz;
+    if (dX > reqDist) reqDist = dX;
+    if (dY > reqDist) reqDist = dY;
+  }
+  cam.tx = cx; cam.ty = cy; cam.tz = cz;
+  cam.yaw = yaw; cam.pitch = pitch;
+  cam.dist = clamp(reqDist, 45, 900);
+}
+
 function rebuild(resetCamera = false) {
   const isPlate = state.view === "kit";
   if (!isPlate) {
     const mesh = buildToolMesh(state);
-    const code = (state.custom_label && state.custom_label.trim()) || autoToolLabel(state.profile, state.dim, state.handle_style, state.handle_offset_side);
+    const bp = resolveBendPlane(state.profile, state.handle_style, state.handle_bend_dir);
+    const code = (state.custom_label && state.custom_label.trim()) || autoToolLabel(state.profile, state.dim, state.handle_style, state.handle_offset_side, bp);
     activeMeshes = [{ id: code.toLowerCase(), code, name: code, mesh, dx: 0, dy: 0, cfg: { ...state }, ext: mesh.extents, cx: BED_X / 2, cy: BED_Y / 2, bx0: BED_X / 2 - mesh.extents[0] / 2, by0: BED_Y / 2 - mesh.extents[1] / 2, bx1: BED_X / 2 + mesh.extents[0] / 2, by1: BED_Y / 2 + mesh.extents[1] / 2 }];
     activeMerged = mesh;
     bufMain = uploadMesh(mesh, 26);
@@ -3276,14 +3328,14 @@ function rebuild(resetCamera = false) {
     bufPlane = uploadMesh(buildWorkpiecePlaneMesh(state), 10);
     if (resetCamera) {
       const b = mesh.bounds;
-      const bp = resolveBendPlane(state.profile, state.handle_style, state.handle_bend_dir);
+      const mMat = getModelMatrix(false);
       if (state.view === "tip") {
-        cam.tx = b[1][0] - 12; cam.ty = 0; cam.tz = (state.workingPose && bp === "pitch") ? 4 : 7; cam.dist = 48; cam.yaw = 0.78; cam.pitch = 0.45;
+        const tipBox = [[Math.max(b[0][0], b[1][0] - state.work_length - 6), b[0][1], b[0][2]], [b[1][0], b[1][1], b[1][2]]];
+        fitCameraToBox(tipBox, mMat, 0.72, 0.42, 0.58);
       } else if (state.workingPose && bp === "pitch") {
-        cam.tx = (b[0][0] + b[1][0]) / 2; cam.ty = 0; cam.tz = 14; cam.dist = Math.max(165, mesh.extents[0] * 1.25); cam.yaw = 0.28; cam.pitch = 0.24;
+        fitCameraToBox(b, mMat, 0.34, 0.24, 0.62);
       } else {
-        cam.tx = (b[0][0] + b[1][0]) / 2; cam.ty = (b[0][1] + b[1][1]) / 2;
-        cam.tz = 5; cam.dist = Math.max(158, mesh.extents[0] * 1.25); cam.yaw = 0.58; cam.pitch = 0.50;
+        fitCameraToBox(b, mMat, 0.52, 0.46, 0.64);
       }
     }
   } else {
@@ -3294,8 +3346,7 @@ function rebuild(resetCamera = false) {
     bufMain = activeMerged ? uploadMesh(activeMerged, 26) : null;
     bufPsa = null; bufPlane = null;
     if (resetCamera) {
-      cam.tx = 0; cam.ty = 0; cam.tz = 4;
-      cam.dist = 335; cam.yaw = 0.35; cam.pitch = 0.74;
+      fitCameraToBox([[-128, -128, 0], [128, 128, 16]], mat4Trans(0, 0, 0), 0.35, 0.72, 0.74);
     }
   }
   renderPlateNavUI();
@@ -3546,7 +3597,7 @@ function initUI() {
     state.profile = b.dataset.val;
     const meta = PROFILE_META[state.profile];
     if (state.dim < meta.min || state.dim > meta.max) state.dim = meta.quick[Math.min(1, meta.quick.length - 1)];
-    syncChipStates(); rebuildDimQuickChips(); rebuild(false);
+    syncChipStates(); rebuildDimQuickChips(); rebuild(true);
   }));
 
   // Handle style & unified 4-direction chips (Below / Above / Left / Right — true for ALL 8 profiles!)
@@ -3811,6 +3862,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
     syncChipStates();
     rebuildDimQuickChips();
     rebuild(true);
+    requestAnimationFrame(() => rebuild(true));
   });
 }
 </script>
