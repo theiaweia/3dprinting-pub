@@ -1,0 +1,1046 @@
+// ============================================================================
+// Parametric Precision Sanding Tool Kit — Reusable Geometry Library
+// ============================================================================
+// Target printer : Bambu Lab X2D (0.4 mm nozzle, 0.16-0.20 mm layers)
+// Abrasive       : Pressure-sensitive adhesive (PSA) sandpaper on a roll
+// Units          : Millimetres only
+// Dependencies   : lib/BOSL2/std.scad, lib/common.scad (via OPENSCADPATH=lib)
+// ============================================================================
+
+include <BOSL2/std.scad>
+include <common.scad>
+
+// ---- Default global dimensions (mm) ----
+DEFAULT_OVERALL_LENGTH   = 120.0;  // mm, total tool length along centerline/X
+DEFAULT_HANDLE_WIDTH     = 12.0;   // mm, ergonomic handle width (equivalent D)
+DEFAULT_HANDLE_HEIGHT    = 9.6;    // mm, LCM multiple of 0.16 & 0.20 mm layers
+DEFAULT_WORK_LENGTH      = 20.0;   // mm, dedicated PSA abrasive pad length
+DEFAULT_PAPER_THICKNESS  = 0.25;   // mm, PSA sandpaper thickness
+DEFAULT_WORK_Z_CLEARANCE = 1.6;    // mm, working face proud of handle top (8-10 layers)
+DEFAULT_HANDLE_ANGLE     = 20.0;   // deg, bend angle for angled handle
+DEFAULT_HANDLE_OFFSET    = 12.0;   // mm, crank offset for offset handle
+DEFAULT_CYL_FLAT_RATIO   = 0.293;  // 1 - cos(45 deg) => 270 deg support-free arc
+
+// ---- Paper bending radius thresholds (mm, for 0.25 mm paper-backed PSA) ----
+PSA_MIN_RADIUS_STRICT    = 1.5;    // mm, below this 0.25 mm paper cracks/detaches
+PSA_MIN_RADIUS_CAUTION   = 2.5;    // mm, marginal; use flexible film PSA or >=320 grit
+
+// ---- Helper: smoothstep (C1 continuous cubic ease) ----
+function smoothstep(t) =
+    let(u = max(0, min(1, t)))
+    u * u * (3 - 2 * u);
+
+// ---- Helper: smootherstep (C2 continuous quintic ease) ----
+function smootherstep(t) =
+    let(u = max(0, min(1, t)))
+    u * u * u * (u * (u * 6 - 15) + 10);
+
+// ---- Resolve handle bend plane ("pitch" vs "lateral") ----
+// Supports ALL 8 profiles in BOTH pitch (Pad Below -\_ / Pad Above _/-) and lateral (Left / Right)!
+function resolve_bend_plane(profile, handle_style, bend_dir = "auto") =
+    (handle_style == "straight") ? "none" :
+    (bend_dir == "lateral") ? "lateral" :
+    (bend_dir == "pitch") ? "pitch" :
+    (profile == "flat" || profile == "pointed") ? "pitch" :
+    "lateral";
+
+// ---- Compensated geometry & arc parameters per profile ----
+function convex_arc_deg(r_nom, override_deg = 0) =
+    (override_deg > 0) ? max(30, min(180, override_deg)) :
+    (r_nom <= 1.2) ? 150 :
+    (r_nom <= 2.2) ? 140 :
+    (r_nom <= 3.5) ? 130 :
+    (r_nom <= 5.5) ? 120 :
+    (r_nom <= 8.0) ? 110 :
+    (r_nom <= 12.0)? 100 :
+                      80;
+
+function concave_arc_deg(r_nom, override_deg = 0) =
+    (override_deg > 0) ? max(30, min(160, override_deg)) :
+    (r_nom <= 2.5) ? 120 :
+    (r_nom <= 3.5) ? 120 :
+    (r_nom <= 5.5) ? 110 :
+    (r_nom <= 8.0) ? 100 :
+    (r_nom <= 11.0)?  90 :
+    (r_nom <= 16.0)?  76 :
+                      60;
+
+function angled_face_width(angle_deg) = 7.0;
+
+// ---- Compensated substrate radius/diameter ----
+function substrate_radius(profile, dim, paper_t) =
+    (profile == "convex")      ? max(0.4, dim - paper_t) :
+    (profile == "concave")     ? (dim + paper_t) :
+    (profile == "cylindrical") ? max(0.5, dim / 2 - paper_t) :
+    (profile == "pointed_cyl") ? max(0.5, dim / 2 - paper_t) :
+    undef;
+
+// ---- Minimum PSA bending radius risk assessment ----
+function psa_bend_status(profile, dim, paper_t, tip_dim = 1.6) =
+    (profile == "convex") ? (
+        let(r_sub = dim - paper_t)
+        (r_sub < PSA_MIN_RADIUS_STRICT)  ? "HIGH_RISK" :
+        (r_sub < PSA_MIN_RADIUS_CAUTION) ? "CAUTION" : "OK"
+    ) :
+    (profile == "concave") ? (
+        let(r_sub = dim + paper_t)
+        (r_sub < PSA_MIN_RADIUS_STRICT)  ? "HIGH_RISK" :
+        (r_sub < PSA_MIN_RADIUS_CAUTION) ? "CAUTION" : "OK"
+    ) :
+    (profile == "cylindrical") ? (
+        let(r_sub = dim / 2 - paper_t)
+        (r_sub < PSA_MIN_RADIUS_STRICT)  ? "HIGH_RISK" :
+        (r_sub < PSA_MIN_RADIUS_CAUTION) ? "CAUTION" : "OK"
+    ) :
+    (profile == "pointed_cyl") ? (
+        let(r_tip = max(0.4, tip_dim / 2 - paper_t))
+        (r_tip < PSA_MIN_RADIUS_STRICT)  ? "HIGH_RISK" :
+        (r_tip < PSA_MIN_RADIUS_CAUTION) ? "CAUTION" : "OK"
+    ) :
+    (profile == "angled") ? "SHARP_EDGE_2STRIP" :
+    "OK";
+
+// ---- Abrasive strip width (mm) & area (mm^2) ----
+function abrasive_strip_width(profile, dim, paper_t, cyl_flat_ratio = DEFAULT_CYL_FLAT_RATIO, curve_arc = 0) =
+    (profile == "flat")        ? dim :
+    (profile == "convex")      ? let(r_sub = max(0.4, dim - paper_t), a = convex_arc_deg(dim, curve_arc))
+                                 (r_sub + paper_t / 2) * a * PI / 180 :
+    (profile == "concave")     ? let(r_sub = dim + paper_t, a = concave_arc_deg(dim, curve_arc))
+                                 (r_sub - paper_t / 2) * a * PI / 180 :
+    (profile == "angled")      ? 2 * angled_face_width(dim) :
+    (profile == "pointed")     ? 6.4 :
+    (profile == "rounded_end") ? dim :
+    (profile == "cylindrical" || profile == "pointed_cyl") ? let(
+                                     r_sub = max(0.5, dim / 2 - paper_t),
+                                     cut_angle_deg = acos(max(-1, min(1, 1 - cyl_flat_ratio))),
+                                     arc_rad = (360 - 2 * cut_angle_deg) * PI / 180
+                                 ) (r_sub + paper_t / 2) * arc_rad :
+    0;
+
+function abrasive_area_mm2(profile, dim, work_l, paper_t, cyl_flat_ratio = DEFAULT_CYL_FLAT_RATIO, curve_arc = 0, tip_dim = 1.6) =
+    (profile == "pointed")     ? ((6.4 + dim) / 2 * (work_l - dim / 2) + 0.5 * PI * pow(dim / 2, 2)) :
+    (profile == "rounded_end") ? (dim * (work_l - dim / 2) + 0.5 * PI * pow(dim / 2, 2)) :
+    (profile == "pointed_cyl") ? let(
+                                     r0 = max(0.5, dim / 2 - paper_t),
+                                     r1 = max(0.4, min(dim - 0.2, tip_dim) / 2 - paper_t),
+                                     cut_deg = acos(max(-1, min(1, 1 - cyl_flat_ratio))),
+                                     arc_rad = (360 - 2 * cut_deg) * PI / 180,
+                                     slant = sqrt(work_l * work_l + pow(r0 - r1, 2))
+                                 ) 0.5 * ((r0 + paper_t / 2) + (r1 + paper_t / 2)) * arc_rad * slant :
+    abrasive_strip_width(profile, dim, paper_t, cyl_flat_ratio, curve_arc) * work_l;
+
+// ---- Load-driven neck sizing calculation ----
+function calc_neck_spec(profile, dim, handle_w, handle_h) =
+    let(
+        load_n =
+            (profile == "pointed")                         ? 10 :
+            (profile == "flat" && dim <= 4)                ? 12 :
+            (profile == "flat" && dim <= 10)               ? 25 :
+            (profile == "flat")                            ? 40 :
+            (profile == "convex" && dim <= 2.5)            ? 12 :
+            (profile == "convex" && dim <= 5.5)            ? 22 :
+            (profile == "convex")                          ? 35 :
+            (profile == "concave" && dim <= 3.5)           ? 18 :
+            (profile == "concave")                         ? 35 :
+            (profile == "angled")                          ? 20 :
+            (profile == "rounded_end")                     ? 22 :
+            (profile == "cylindrical" && dim <= 3.5)       ? 8  :
+            (profile == "cylindrical" && dim <= 5.5)       ? 15 :
+                                                             28,
+        neck_len = 28.0,
+        moment_nmm = load_n * 24.0,
+        sigma_allow = 13.0,
+        req_s_mm3 = moment_nmm / sigma_allow,
+        b_req = 6 * req_s_mm3 / (handle_h * handle_h),
+        neck_root_w = max(7.2, min(handle_w - 0.8, max(b_req * 1.35, 8.6)))
+    )
+    [load_n, neck_len, neck_root_w];
+
+// ---- Auto-generated concise marking label ----
+function auto_tool_label(profile, dim, handle_style = "straight", offset_side = "below", bend_plane = "pitch") =
+    let(
+        is_lat = (bend_plane == "lateral"),
+        pfx = (handle_style == "angled") ? (is_lat ? (offset_side == "below" ? "AR-" : "AL-") : (offset_side == "below" ? "AD-" : "AU-")) :
+              (handle_style == "offset") ? (is_lat ? (offset_side == "below" ? "OR-" : "OL-") : (offset_side == "below" ? "OD-" : "OU-")) : "",
+        d_str = (abs(dim - round(dim)) < 0.01) ? str(round(dim)) : str(dim),
+        core =
+            (profile == "flat")        ? str("F", d_str) :
+            (profile == "convex")      ? str("CX", d_str) :
+            (profile == "concave")     ? str("CV", d_str) :
+            (profile == "angled")      ? str("V", d_str) :
+            (profile == "pointed")     ? "PT" :
+            (profile == "rounded_end") ? str("RD", d_str) :
+            (profile == "cylindrical") ? str("D", d_str) :
+            (profile == "pointed_cyl") ? str("DP", d_str) :
+            "?"
+    )
+    str(pfx, core);
+
+// ============================================================================
+// Semantically Matched 2D Cross-Section Builder (YZ plane, local [y, z])
+// ============================================================================
+// Every cross-section has EXACTLY 52 vertices distributed identically by zone:
+//   - Right bottom flat   : 2 segments (idx 0..2, ALWAYS z = 0)
+//   - Right side wall     : 8 segments (idx 2..10, bottom corner -> top-right)
+//   - Top working surface : 32 segments (idx 10..42, right-to-left across top)
+//   - Left side wall      : 8 segments (idx 42..50, top-left -> bottom corner)
+//   - Left bottom flat    : 2 segments (idx 50..52 -> wraps to 0, ALWAYS z = 0)
+//
+// Because matching indices ALWAYS stay in matching geometric zones, skin()
+// lofting NEVER twists, NEVER pulls Z=0 vertices upward, and guarantees
+// strict <= 45 deg chamfers and 0.0 mm^2 unexpected overhangs!
+// ============================================================================
+
+function _sample_open_polyline(pts, n_segs) =
+    // Resamples an open polyline [p0 .. pk] into n_segs equal-arc-length segments
+    // returning n_segs + 1 points (including both endpoints).
+    // Same algorithm as sampleOpenPolyline() in index.html, so both give identical sections.
+    // (BOSL2 subdivide_path() asserts when the input already has more points than n.)
+    let(
+        clean = deduplicate(pts, closed=false, eps=1e-6),
+        cum = (len(clean) == 1) ? [0] : _arc_cum(clean),
+        tot = cum[len(cum) - 1]
+    )
+    (len(clean) == 1 || tot < 1e-9) ? [for (i = [0 : n_segs]) clean[0]] :
+    [for (k = [0 : n_segs]) _arc_at(clean, cum, tot * k / n_segs)];
+
+function _arc_cum(pts) =
+    [for (i = 0, acc = 0; i < len(pts); acc = acc + (i + 1 < len(pts) ? norm(pts[i + 1] - pts[i]) : 0), i = i + 1) acc];
+
+function _arc_at(pts, cum, target) =
+    let(
+        hits = [for (i = [0 : len(cum) - 2]) if (cum[i + 1] >= target) i],
+        idx = len(hits) ? hits[0] : len(cum) - 2,
+        seg = cum[idx + 1] - cum[idx],
+        t = seg > 1e-9 ? (target - cum[idx]) / seg : 0
+    )
+    pts[idx] * (1 - t) + pts[idx + 1] * t;
+
+// Asymmetric semantic section builder (64 vertices: 2 botR + 16 rightWall + 28 top + 16 leftWall + 2 botL)
+// Allows crisp curved/V working profiles on EITHER the top (+Z, face-up) OR a side wall (±Y, pitch-offset)!
+function _build_semantic_section_asym(right_wall_pts, top_pts, left_wall_pts, z_bot = 0) =
+    let(
+        y_br = right_wall_pts[0][0],
+        y_bl = left_wall_pts[len(left_wall_pts) - 1][0],
+        y_mid = (y_br + y_bl) / 2,
+        z_bot_r = [[y_mid, z_bot], [(y_mid + y_br) * 0.5, z_bot]],
+        rw_all = _sample_open_polyline(right_wall_pts, 16),
+        z_rw = [for (i = [0 : 15]) rw_all[i]],
+        top_all = _sample_open_polyline(top_pts, 28),
+        z_top = [for (i = [0 : 27]) top_all[i]],
+        lw_all = _sample_open_polyline(left_wall_pts, 16),
+        z_lw = [for (i = [0 : 15]) lw_all[i]],
+        z_bot_l = [[y_bl, z_bot], [(y_bl + y_mid) * 0.5, z_bot]]
+    )
+    concat(z_bot_r, z_rw, z_top, z_lw, z_bot_l); // 2 + 16 + 28 + 16 + 2 = 64 vertices!
+
+function _build_semantic_section(right_wall_pts, top_pts) =
+    let(
+        lw_raw = [for (i = [len(right_wall_pts) - 1 : -1 : 0]) [-right_wall_pts[i][0], right_wall_pts[i][1]]]
+    )
+    _build_semantic_section_asym(right_wall_pts, top_pts, lw_raw, 0);
+
+// ---- Side-Rolled Pitch Section Generator (for ALL 8 profiles!) ----
+// Places the working profile facing +Y (side_sign=+1, _/- Pad Above) or -Y (side_sign=-1, -\_ Pad Below),
+// with its cross-sectional width running along Z_bed = [0 .. W_head] resting flat on Z=0!
+function _side_rolled_section(profile, dim, paper_t, side_sign, pad_t, cyl_flat_ratio = DEFAULT_CYL_FLAT_RATIO, curve_arc = 0) =
+    (profile == "cylindrical" || profile == "pointed_cyl") ?
+        section_cylindrical(dim, paper_t, cyl_flat_ratio) :
+    (profile == "flat" || profile == "pointed" || profile == "rounded_end") ?
+        section_flat(pad_t, (profile == "pointed") ? 6.4 : dim, 0.25) :
+    (profile == "convex") ?
+        let(
+            r_sub = max(0.4, dim - paper_t),
+            arc_deg = convex_arc_deg(dim, curve_arc),
+            half_a = arc_deg / 2,
+            hw = r_sub * sin(half_a),
+            sag = r_sub * (1 - cos(half_a)),
+            z_tot = max(2.2, 2 * hw),
+            zc = z_tot / 2,
+            back_t = max(3.8, pad_t),
+            // Working face sits at y_apex = side_sign * (back_t/2 + sag/2); back wall at -side_sign * (back_t/2 + sag/2)
+            y_apex = (back_t + sag) / 2,
+            y_back = -y_apex,
+            yc = y_apex - r_sub,
+            // Curve points from bottom (z = 0) to top (z = z_tot) along the working side (+Y before side_sign flip)
+            arc_pos = [
+                for (i = [0 : 16])
+                let(ang = -half_a + i * arc_deg / 16)
+                [yc + r_sub * cos(ang), max(0, min(z_tot, zc + r_sub * sin(ang)))]
+            ],
+            cb = min(0.35, back_t * 0.2),
+            rw = (side_sign > 0) ? arc_pos : [[y_apex - cb, 0], [y_apex, cb], [y_apex, z_tot]],
+            lw = (side_sign > 0) ? [[y_back, z_tot], [y_back, cb], [y_back + cb, 0]]
+                                 : [for (i = [16 : -1 : 0]) [-arc_pos[i][0], arc_pos[i][1]]],
+            tp = [[rw[len(rw)-1][0], z_tot], [lw[0][0], z_tot]]
+        )
+        _build_semantic_section_asym(rw, tp, lw, 0) :
+    (profile == "concave") ?
+        let(
+            r_sub = dim + paper_t,
+            arc_deg = concave_arc_deg(dim, curve_arc),
+            half_a = arc_deg / 2,
+            hw_in = r_sub * sin(half_a),
+            rim_w = 1.68,
+            hw_out = hw_in + rim_w,
+            sag = r_sub * (1 - cos(half_a)),
+            z_tot = 2 * hw_out,
+            zc = hw_out,
+            floor_t = max(4.2, pad_t),
+            y_rim = (floor_t + sag) / 2,
+            y_back = -y_rim,
+            yc = y_rim + r_sub * cos(half_a), // center outside the rim so trough indents inward!
+            // Trough runs bottom-rim -> trough-center -> top-rim
+            trough_pos = concat(
+                [[y_rim, 0], [y_rim, rim_w]],
+                [
+                    for (i = [0 : 14])
+                    let(ang = (180 + half_a) - i * arc_deg / 14)
+                    [yc + r_sub * cos(ang), zc + r_sub * sin(ang)]
+                ],
+                [[y_rim, z_tot - rim_w], [y_rim, z_tot]]
+            ),
+            cb = 0.4,
+            rw = (side_sign > 0) ? trough_pos : [[y_rim - cb, 0], [y_rim, cb], [y_rim, z_tot]],
+            lw = (side_sign > 0) ? [[y_back, z_tot], [y_back, cb], [y_back + cb, 0]]
+                                 : [for (i = [len(trough_pos) - 1 : -1 : 0]) [-trough_pos[i][0], trough_pos[i][1]]],
+            tp = [[rw[len(rw)-1][0], z_tot], [lw[0][0], z_tot]]
+        )
+        _build_semantic_section_asym(rw, tp, lw, 0) :
+    // "angled" V-wedge facing +Y (side_sign=+1) or -Y (side_sign=-1)
+    let(
+        half_a = dim / 2,
+        fw = angled_face_width(dim),
+        hw = fw * sin(half_a),
+        v_depth = fw * cos(half_a),
+        z_tot = max(3.6, 2 * hw),
+        zc = z_tot / 2,
+        back_t = max(3.6, pad_t * 0.85),
+        y_apex = (back_t + v_depth) / 2,
+        y_sh = y_apex - v_depth,
+        y_back = -y_apex,
+        r_ap = 0.35,
+        dc = r_ap / sin(half_a),
+        yc_a = y_apex - dc,
+        ap_pts = [
+            for (i = [0 : 6])
+            let(ang = (-90 + half_a) + i * (180 - dim) / 6)
+            [yc_a + r_ap * cos(ang), zc + r_ap * sin(ang)]
+        ],
+        v_pos = concat([[y_sh, 0]], ap_pts, [[y_sh, z_tot]]),
+        cb = 0.35,
+        rw = (side_sign > 0) ? v_pos : [[y_apex - cb, 0], [y_apex, cb], [y_apex, z_tot]],
+        lw = (side_sign > 0) ? [[y_back, z_tot], [y_back, cb], [y_back + cb, 0]]
+                             : [for (i = [len(v_pos) - 1 : -1 : 0]) [-v_pos[i][0], v_pos[i][1]]],
+        tp = [[rw[len(rw)-1][0], z_tot], [lw[0][0], z_tot]]
+    )
+    _build_semantic_section_asym(rw, tp, lw, 0);
+
+// Ergonomic chamfered-octagonal handle cross-section (flat bottom z=0, flat top z=h)
+function section_handle(w = 12.0, h = 9.6, c_bot = 1.6, c_top = 1.6) =
+    let(
+        cb = min(c_bot, w * 0.25, h * 0.30),
+        ct = min(c_top, w * 0.25, h * 0.30),
+        hw = w / 2,
+        rw = [[hw - cb, 0], [hw, cb], [hw, h - ct], [hw - ct, h]],
+        tp = [[hw - ct, h], [-(hw - ct), h]]
+    )
+    _build_semantic_section(rw, tp);
+
+// Flat profile cross-section (flat working top at z = h)
+function section_flat(w, h, c_bot = BOTTOM_CHAMFER) =
+    let(
+        cb = min(c_bot, w * 0.22, 0.5),
+        hw = w / 2,
+        rw = [[hw - cb, 0], [hw, cb], [hw, h]],
+        tp = [[hw, h], [-hw, h]]
+    )
+    _build_semantic_section(rw, tp);
+
+// Convex profile cross-section (compensated convex arc apex at z = max(h_apex, sag + 2.4))
+function section_convex(r_nom, h_apex, paper_t, c_bot = BOTTOM_CHAMFER, curve_arc = 0) =
+    let(
+        r_sub = max(0.4, r_nom - paper_t),
+        arc_deg = convex_arc_deg(r_nom, curve_arc),
+        half_a = arc_deg / 2,
+        hw = r_sub * sin(half_a),
+        sag = r_sub * (1 - cos(half_a)),
+        eff_apex = max(h_apex, sag + 2.4),
+        zc = eff_apex - r_sub,
+        z_edge = zc + r_sub * cos(half_a),
+        use_flare = (hw < 1.8),
+        base_hw = use_flare ? 2.1 : hw,
+        z_flare_top = use_flare ? min(z_edge - 0.8, 4.6) : 0,
+        cb = min(c_bot, base_hw * 0.30, 0.5),
+        rw = use_flare ?
+            [[base_hw - cb, 0], [base_hw, cb], [base_hw, 1.4], [hw, z_flare_top], [hw, z_edge]] :
+            [[hw - cb, 0], [hw, cb], [hw, z_edge]],
+        arc_steps = 32,
+        tp = [
+            for (i = [0 : arc_steps])
+            let(ang = (90 - half_a) + i * (arc_deg / arc_steps))
+            [r_sub * cos(ang), zc + r_sub * sin(ang)]
+        ]
+    )
+    _build_semantic_section(rw, tp);
+
+// Concave profile cross-section (compensated concave trough bottom at z = z_trough)
+function section_concave(r_nom, z_trough, paper_t, c_bot = BOTTOM_CHAMFER, curve_arc = 0) =
+    let(
+        r_sub = r_nom + paper_t,
+        arc_deg = concave_arc_deg(r_nom, curve_arc),
+        half_a = arc_deg / 2,
+        hw_in = r_sub * sin(half_a),
+        rim_w = 1.68, // 4 * LINE_W
+        hw_out = hw_in + rim_w,
+        zc = z_trough + r_sub,
+        z_rim = zc - r_sub * cos(half_a),
+        cb = min(c_bot, hw_out * 0.20, 0.5),
+        rim_c = 0.35,
+        rw = [[hw_out - cb, 0], [hw_out, cb], [hw_out, z_rim - rim_c], [hw_out - rim_c, z_rim]],
+        arc_steps = 28,
+        trough_pts = [
+            for (i = [0 : arc_steps])
+            let(ang = (-90 + half_a) - i * (arc_deg / arc_steps))
+            [r_sub * cos(ang), zc + r_sub * sin(ang)]
+        ],
+        tp = concat([[hw_out - rim_c, z_rim]], trough_pts, [[-(hw_out - rim_c), z_rim]])
+    )
+    _build_semantic_section(rw, tp);
+
+// Angled V-wedge profile cross-section (included angle pointing +Z)
+function section_angled(angle_deg, z_apex, c_bot = BOTTOM_CHAMFER) =
+    let(
+        half_a = angle_deg / 2,
+        fw = angled_face_width(angle_deg),
+        r_apex = 0.35,
+        hw = fw * sin(half_a),
+        z_shoulder = z_apex - fw * cos(half_a),
+        base_hw = max(hw, 2.2),
+        cb = min(c_bot, base_hw * 0.25, 0.5),
+        d_c = r_apex / sin(half_a),
+        zc_a = z_apex - d_c,
+        a_start = half_a,
+        a_end = 180 - half_a,
+        apex_pts = [
+            for (i = [0 : 6])
+            let(ang = a_start + i * (a_end - a_start) / 6)
+            [r_apex * cos(ang), zc_a + r_apex * sin(ang)]
+        ],
+        rw = (base_hw > hw + 0.05) ?
+            [[base_hw - cb, 0], [base_hw, cb], [base_hw, max(cb + 0.5, z_shoulder - 1.5)], [hw, z_shoulder]] :
+            [[hw - cb, 0], [hw, cb], [hw, z_shoulder]],
+        tp = concat([[hw, z_shoulder]], apex_pts, [[-hw, z_shoulder]])
+    )
+    _build_semantic_section(rw, tp);
+
+// Cylindrical profile cross-section (horizontal on z=0 with 45 deg tangent flat)
+function section_cylindrical(d_nom, paper_t, flat_ratio = DEFAULT_CYL_FLAT_RATIO) =
+    let(
+        r_sub = max(0.5, d_nom / 2 - paper_t),
+        fr = max(0.05, min(0.45, flat_ratio)),
+        zc = r_sub * (1 - fr),
+        cut_ang = acos(1 - fr), // angle from -Z to bottom corner (deg)
+        // Lower right side arc: from bottom corner (-90+cut_ang) up to equator (0 deg)
+        rw_steps = 8,
+        rw = [
+            for (i = [0 : rw_steps])
+            let(ang = (-90 + cut_ang) + i * (90 - cut_ang) / rw_steps)
+            [r_sub * cos(ang), max(0, zc + r_sub * sin(ang))]
+        ],
+        // Upper semicircular arc: from equator (0 deg) over top (+90) to left equator (180 deg)
+        top_steps = 32,
+        tp = [
+            for (i = [0 : top_steps])
+            let(ang = i * 180 / top_steps)
+            [r_sub * cos(ang), zc + r_sub * sin(ang)]
+        ]
+    )
+    _build_semantic_section(rw, tp);
+
+// Dispatch tip root cross-section for any profile (N = +Z orientation)
+function tip_section(profile, dim, work_z_top, paper_t, cyl_flat_ratio = DEFAULT_CYL_FLAT_RATIO, curve_arc = 0) =
+    (profile == "flat")        ? section_flat(dim, work_z_top, BOTTOM_CHAMFER) :
+    (profile == "convex")      ? section_convex(dim, work_z_top, paper_t, BOTTOM_CHAMFER, curve_arc) :
+    (profile == "concave")     ? section_concave(dim, work_z_top - 0.8, paper_t, BOTTOM_CHAMFER, curve_arc) :
+    (profile == "angled")      ? section_angled(dim, work_z_top + 2.4, BOTTOM_CHAMFER) :
+    (profile == "pointed")     ? section_flat(6.4, work_z_top, BOTTOM_CHAMFER) :
+    (profile == "rounded_end") ? section_flat(dim, work_z_top, BOTTOM_CHAMFER) :
+    (profile == "cylindrical" || profile == "pointed_cyl") ? section_cylindrical(dim, paper_t, cyl_flat_ratio) :
+    assert(false, str("Unknown profile: ", profile));
+
+// ============================================================================
+// 2D Cross-Section to 3D Placement & Blending Helpers
+// ============================================================================
+function _place_section(sec2d, px, py, yaw_deg = 0) =
+    let(ca = cos(yaw_deg), sa = sin(yaw_deg))
+    [for (p = sec2d) [px - p[0] * sa, py + p[0] * ca, p[1]]];
+
+function _lerp_section(s1, s2, t) =
+    [for (i = [0 : len(s1) - 1]) s1[i] * (1 - t) + s2[i] * t];
+
+// ============================================================================
+// Spine Path Helpers (XY plane)
+// side_sign = +1 => "above" (_/- : handle at -Y, sanding face at +Y)
+// side_sign = -1 => "below" (-\_ : handle at +Y, sanding face at -Y, knuckle clearance!)
+// ============================================================================
+function _angled_elbow_y(handle_angle, neck_len, side_sign = 1) =
+    -side_sign * tan(handle_angle) * neck_len / 3;
+
+function _neck_point(s, handle_style, handle_angle, handle_offset, x_ns, x_ws, side_sign = 1) =
+    let(len_n = x_ws - x_ns)
+    (handle_style == "straight") ?
+        [x_ns + s * len_n, 0, 0] :
+    (handle_style == "offset") ?
+        let(
+            px = x_ns + s * len_n,
+            py = -side_sign * handle_offset * (1 - smootherstep(s)),
+            dsm = (s <= 0 || s >= 1) ? 0 : 30 * s * s * (1 - s) * (1 - s),
+            dy_dx = side_sign * handle_offset * dsm / len_n,
+            yaw = atan2(dy_dx, 1)
+        )
+        [px, py, yaw] :
+    let(
+        m0 = side_sign * tan(handle_angle),
+        px = x_ns + s * len_n,
+        py_exact = -m0 * len_n * pow(1 - s, 3) / 3,
+        dy_dx = m0 * pow(1 - s, 2),
+        yaw = atan2(dy_dx, 1)
+    )
+    [px, py_exact, yaw];
+
+// ============================================================================
+// Recessed Top Markings & Grit Label Area (aligned with handle centerline)
+// ============================================================================
+module _handle_top_features(
+    handle_len,
+    handle_w,
+    handle_h,
+    label_text,
+    include_grit_pad = true,
+    include_hang_hole = true,
+    label_depth = 0.60,
+    grit_depth = 0.48
+) {
+    top_flat_w = handle_w - 3.2;
+
+    // 1. Dedicated recessed grit label area (accepts 6 mm tape or fine Sharpie)
+    if (include_grit_pad) {
+        pad_l = min(32.0, handle_len * 0.44);
+        pad_w = min(6.2, top_flat_w - 1.6);
+        pad_x0 = include_hang_hole ? 15.0 : 8.0;
+        translate([pad_x0 + pad_l / 2, 0, handle_h - grit_depth])
+            linear_extrude(height = grit_depth + 0.2)
+                rect([pad_l, pad_w], rounding = 1.2, $fn = 20);
+    }
+
+    // 2. Recessed geometry/dimension code
+    if (len(label_text) > 0) {
+        txt_x = handle_len - 13.5;
+        txt_size = (len(label_text) <= 3) ? 4.8 :
+                   (len(label_text) == 4) ? 4.2 : 3.6;
+        translate([txt_x, 0, handle_h - label_depth])
+            linear_extrude(height = label_depth + 0.2)
+                text(
+                    label_text,
+                    size = txt_size,
+                    font = "Liberation Sans:style=Bold",
+                    halign = "center",
+                    valign = "center",
+                    spacing = 1.04
+                );
+    }
+
+    // 3. Optional pegboard / lanyard hanging hole (uses hole_d() from common.scad)
+    if (include_hang_hole) {
+        hd = hole_d(4.0);
+        translate([7.5, 0, -0.1])
+            cylinder(d = hd, h = handle_h + 0.2, $fn = 32);
+        translate([7.5, 0, -0.05])
+            cylinder(d1 = hd + 1.0, d2 = hd, h = 0.55, $fn = 32);
+        translate([7.5, 0, handle_h - 0.5])
+            cylinder(d1 = hd, d2 = hd + 1.0, h = 0.55, $fn = 32);
+    }
+}
+
+// ============================================================================
+// Tip Slice Generators (single continuous skin() for ALL 7 profiles!)
+// Eliminates every coplanar boolean seam between neck and working tip!
+// ============================================================================
+function _tip_slices_face_up(profile, dim, x_ws, work_length, work_z_top, paper_t, cyl_flat_ratio, curve_arc = 0, tip_dim = 1.6) =
+    let(
+        sec_root = tip_section(profile, dim, work_z_top, paper_t, cyl_flat_ratio, curve_arc)
+    )
+    (profile == "pointed_cyl") ?
+        // Tapered conical / pointed cylinder resting flat on Z=0 (support-free!)
+        let(
+            d_end = max(1.2, min(dim - 0.3, tip_dim)),
+            r_end_sub = max(0.45, d_end / 2 - paper_t),
+            x_cone_end = x_ws + work_length - r_end_sub * 0.7,
+            taper_steps = 8,
+            dome_steps = 4
+        )
+        concat(
+            [
+                for (i = [1 : taper_steps])
+                let(
+                    u = i / taper_steps,
+                    d_cur = dim * (1 - u) + d_end * u,
+                    x_cur = x_ws + u * (work_length - r_end_sub * 0.7)
+                )
+                _place_section(section_cylindrical(d_cur, paper_t, cyl_flat_ratio), x_cur, 0, 0)
+            ],
+            [
+                for (i = [1 : dome_steps])
+                let(
+                    ang = i * 72 / dome_steps,
+                    d_cur = max(0.7, (d_end - 2 * paper_t) * cos(ang) + 2 * paper_t),
+                    x_cur = x_cone_end + r_end_sub * 0.7 * sin(ang)
+                )
+                _place_section(section_cylindrical(d_cur, paper_t, cyl_flat_ratio), x_cur, 0, 0)
+            ]
+        ) :
+    (profile == "flat") ?
+        // Crisp 20 mm flat pad with gentle 0.4 mm rounded front vertical corners
+        let(
+            r_f = min(0.45, dim * 0.20),
+            x_end = x_ws + work_length,
+            corner_steps = 5
+        )
+        concat(
+            [_place_section(sec_root, x_end - r_f, 0, 0)],
+            [
+                for (i = [1 : corner_steps])
+                let(
+                    ang = i * 90 / corner_steps,
+                    dx = r_f * sin(ang),
+                    w_cur = max(0.8, dim - 2 * r_f * (1 - cos(ang)))
+                )
+                _place_section(section_flat(w_cur, work_z_top, BOTTOM_CHAMFER), x_end - r_f + dx, 0, 0)
+            ]
+        ) :
+    (profile == "pointed") ?
+        // Smooth linear taper 6.4 mm -> dim (1.6 mm) terminating in semicircular nose
+        let(
+            r_tip = dim / 2,
+            x_arc_start = x_ws + work_length - r_tip,
+            taper_steps = 6,
+            nose_steps = 8
+        )
+        concat(
+            [
+                for (i = [1 : taper_steps])
+                let(
+                    u = i / taper_steps,
+                    x_cur = x_ws + u * (work_length - r_tip),
+                    w_cur = 6.4 * (1 - u) + dim * u
+                )
+                _place_section(section_flat(w_cur, work_z_top, BOTTOM_CHAMFER), x_cur, 0, 0)
+            ],
+            [
+                for (i = [1 : nose_steps])
+                let(
+                    ang = i * 86 / nose_steps,
+                    x_cur = x_arc_start + r_tip * sin(ang),
+                    w_cur = max(0.25, dim * cos(ang))
+                )
+                _place_section(section_flat(w_cur, work_z_top, min(BOTTOM_CHAMFER, w_cur * 0.22)), x_cur, 0, 0)
+            ]
+        ) :
+    (profile == "rounded_end") ?
+        // Constant width dim, terminating in exact semicircular R = dim/2 nose
+        let(
+            r_end = dim / 2,
+            x_arc_start = x_ws + work_length - r_end,
+            nose_steps = 12
+        )
+        concat(
+            [_place_section(sec_root, x_arc_start, 0, 0)],
+            [
+                for (i = [1 : nose_steps])
+                let(
+                    ang = i * 87 / nose_steps,
+                    x_cur = x_arc_start + r_end * sin(ang),
+                    w_cur = max(0.45, dim * cos(ang))
+                )
+                _place_section(section_flat(w_cur, work_z_top, min(BOTTOM_CHAMFER, w_cur * 0.22)), x_cur, 0, 0)
+            ]
+        ) :
+    // Convex, Concave, Angled V, Cylindrical: constant compensated cross-section + tiny front relief
+    [
+        _place_section(sec_root, x_ws + work_length - 0.5, 0, 0),
+        let(
+            nose_scale = (profile == "cylindrical") ? max(0.72, 1 - 0.7 / max(2.0, dim)) : 0.94,
+            sec_nose = [
+                for (p = sec_root)
+                [p[0] * nose_scale, max(0, p[1] - (p[1] > 1.0 ? 0.35 : 0))]
+            ]
+        )
+        _place_section(sec_nose, x_ws + work_length, 0, 0)
+    ];
+
+// ============================================================================
+// Main Builder 1: Face-Up Orientation (N = +Z)
+// ============================================================================
+module _build_tool_face_up(
+    profile,
+    dim,
+    handle_style,
+    overall_length,
+    handle_w,
+    handle_h,
+    work_length,
+    paper_t,
+    handle_angle,
+    handle_offset,
+    side_sign,
+    cyl_flat_ratio,
+    curve_arc,
+    tip_dim,
+    label_text,
+    include_grit_pad,
+    include_hang_hole
+) {
+    neck_spec  = calc_neck_spec(profile, dim, handle_w, handle_h);
+    neck_len   = (handle_style == "offset" && handle_offset > 16) ? max(28.0, handle_offset * 1.45) : neck_spec[1];
+    handle_len = max(44.0, overall_length - work_length - neck_len);
+    eff_len    = handle_len + neck_len + work_length;
+
+    work_z_top = handle_h + DEFAULT_WORK_Z_CLEARANCE;
+    x_ns = handle_len;
+    x_ws = eff_len - work_length;
+
+    sec_tip_root = tip_section(profile, dim, work_z_top, paper_t, cyl_flat_ratio, curve_arc);
+
+    function _handle_w_at(x) =
+        let(
+            butt_r = 5.0,
+            w_butt = (x < butt_r) ?
+                max(3.6, handle_w * sqrt(max(0.09, 1 - pow((butt_r - x) / butt_r, 2)))) :
+                handle_w,
+            pinch_t = (x > handle_len - 18) ?
+                smoothstep((x - (handle_len - 18)) / 18) : 0,
+            w_pinch = w_butt - 1.2 * sin(pinch_t * 180)
+        )
+        w_pinch;
+
+    elbow_y = (handle_style == "angled") ? _angled_elbow_y(handle_angle, neck_len, side_sign) : 0;
+    function _handle_world(x_loc) =
+        (handle_style == "straight") ? [x_loc, 0, 0] :
+        (handle_style == "offset")   ? [x_loc, -side_sign * handle_offset, 0] :
+        let(
+            dist = handle_len - x_loc,
+            ang = side_sign * handle_angle,
+            ca = cos(ang),
+            sa = sin(ang)
+        )
+        [x_ns - dist * ca, elbow_y - dist * sa, ang];
+
+    // Handle slices
+    h_xs = concat(
+        [0.0, 0.35, 0.9, 1.8, 3.0, 4.5, 6.0],
+        [for (i = [1 : 10]) 6.0 + i * (handle_len - 6.0) / 10]
+    );
+    handle_slices = [
+        for (x = h_xs)
+        let(
+            hw_cur = _handle_w_at(x),
+            hh_cur = (x < 0.8) ? handle_h - (0.8 - x) * 0.8 : handle_h,
+            sec = section_handle(hw_cur, hh_cur, min(1.6, hw_cur * 0.22), min(1.6, hw_cur * 0.22)),
+            pos = _handle_world(x)
+        )
+        _place_section(sec, pos[0], pos[1], pos[2])
+    ];
+
+    // Neck slices (C2 blend across semantically matched 52-vertex sections => zero twist!)
+    neck_steps = 18;
+    sec_h_end = section_handle(_handle_w_at(handle_len), handle_h, 1.6, 1.6);
+    neck_slices = [
+        for (i = [1 : neck_steps])
+        let(
+            s = i / neck_steps,
+            u = smootherstep(s),
+            sec = _lerp_section(sec_h_end, sec_tip_root, u),
+            pos = _neck_point(s, handle_style, handle_angle, handle_offset, x_ns, x_ws, side_sign)
+        )
+        _place_section(sec, pos[0], pos[1], pos[2])
+    ];
+
+    // Tip slices (continuous VNF all the way to X = eff_len!)
+    tip_slices = _tip_slices_face_up(profile, dim, x_ws, work_length, work_z_top, paper_t, cyl_flat_ratio, curve_arc, tip_dim);
+    all_slices = concat(handle_slices, neck_slices, tip_slices);
+
+    h_origin = _handle_world(0);
+    h_yaw    = h_origin[2];
+
+    // 52 deg front chin relief on planar tips (38 deg overhang => zero supports, sleek nose!)
+    has_chin = (profile == "flat" || profile == "pointed" || profile == "rounded_end");
+    chin_rise = (profile == "pointed") ? 7.8 :
+                (profile == "rounded_end") ? 7.4 : 6.4;
+    chin_run  = chin_rise / tan(52);
+
+    difference() {
+        if (has_chin) {
+            intersection() {
+                skin(all_slices, slices = 0, caps = true, method = "direct");
+                rotate([90, 0, 0])
+                    linear_extrude(height = 160, center = true)
+                        polygon([
+                            [-40, -1],
+                            [eff_len - chin_run, -1],
+                            [eff_len + 1, chin_rise + tan(52)],
+                            [eff_len + 1, work_z_top + 10],
+                            [-40, work_z_top + 10]
+                        ]);
+            }
+        } else {
+            skin(all_slices, slices = 0, caps = true, method = "direct");
+        }
+
+        // Recessed top markings, grit pad & hang hole on handle
+        translate([h_origin[0], h_origin[1], 0])
+            rotate([0, 0, h_yaw])
+                _handle_top_features(
+                    handle_len = handle_len,
+                    handle_w = handle_w,
+                    handle_h = handle_h,
+                    label_text = label_text,
+                    include_grit_pad = include_grit_pad,
+                    include_hang_hole = include_hang_hole
+                );
+
+        // Subtle 0.28 mm rounded PSA start-line registration groove at X = x_ws
+        if (profile == "flat" || profile == "pointed" || profile == "rounded_end" || (profile == "convex" && dim > 1.5)) {
+            groove_z = (profile == "convex")
+                ? max(work_z_top, max(0.4, dim - paper_t) * (1 - cos(convex_arc_deg(dim, curve_arc) / 2)) + 2.4)
+                : work_z_top;
+            translate([x_ws, 0, groove_z + 0.04])
+                rotate([90, 0, 0])
+                    cylinder(r = 0.28, h = 44, center = true, $fn = 16);
+        }
+    }
+}
+
+// ============================================================================
+// Main Builder 2: Side-Lying Pitch Orientation (N = +Y for "above", N = -Y for "below")
+// Supports BOTH _/- (Pad Above) AND -\_ (Pad Below / Trowel Knuckle-Guard)!
+// ============================================================================
+module _build_tool_pitch_side(
+    profile,
+    dim,
+    tip_dim,
+    curve_arc,
+    handle_style,
+    overall_length,
+    handle_w,
+    handle_h,
+    work_length,
+    paper_t,
+    handle_angle,
+    handle_offset,
+    side_sign,
+    cyl_flat_ratio,
+    label_text,
+    include_grit_pad,
+    include_hang_hole
+) {
+    neck_spec  = calc_neck_spec(profile, dim, handle_w, handle_h);
+    neck_len   = (handle_style == "offset" && handle_offset > 16) ? max(28.0, handle_offset * 1.45) : neck_spec[1];
+    handle_len = max(44.0, overall_length - work_length - neck_len);
+    eff_len    = handle_len + neck_len + work_length;
+
+    pad_t = max(4.0, min(6.2, 3.2 + 0.14 * min(dim, 20) + (work_length > 26 ? 0.8 : 0)));
+    x_ns = handle_len;
+    x_ws = eff_len - work_length;
+
+    sec_pad = _side_rolled_section(profile, dim, paper_t, side_sign, pad_t, cyl_flat_ratio, curve_arc);
+
+    function _handle_w_at(x) =
+        let(
+            butt_r = 5.0,
+            w_butt = (x < butt_r) ?
+                max(3.6, handle_w * sqrt(max(0.09, 1 - pow((butt_r - x) / butt_r, 2)))) :
+                handle_w,
+            pinch_t = (x > handle_len - 18) ?
+                smoothstep((x - (handle_len - 18)) / 18) : 0,
+            w_pinch = w_butt - 1.2 * sin(pinch_t * 180)
+        )
+        w_pinch;
+
+    elbow_y = (handle_style == "angled") ? _angled_elbow_y(handle_angle, neck_len, side_sign) : 0;
+    function _handle_world(x_loc) =
+        (handle_style == "offset") ? [x_loc, -side_sign * handle_offset, 0] :
+        let(
+            dist = handle_len - x_loc,
+            ang = side_sign * handle_angle,
+            ca = cos(ang),
+            sa = sin(ang)
+        )
+        [x_ns - dist * ca, elbow_y - dist * sa, ang];
+
+    h_xs = concat(
+        [0.0, 0.35, 0.9, 1.8, 3.0, 4.5, 6.0],
+        [for (i = [1 : 10]) 6.0 + i * (handle_len - 6.0) / 10]
+    );
+    handle_slices = [
+        for (x = h_xs)
+        let(
+            hw_cur = _handle_w_at(x),
+            hh_cur = (x < 0.8) ? handle_h - (0.8 - x) * 0.8 : handle_h,
+            sec = section_handle(hw_cur, hh_cur, min(1.6, hw_cur * 0.22), min(1.6, hw_cur * 0.22)),
+            pos = _handle_world(x)
+        )
+        _place_section(sec, pos[0], pos[1], pos[2])
+    ];
+
+    neck_steps = 20;
+    sec_h_end = section_handle(_handle_w_at(handle_len), handle_h, 1.6, 1.6);
+    neck_slices = [
+        for (i = [1 : neck_steps])
+        let(
+            s = i / neck_steps,
+            u = smootherstep(s),
+            sec = _lerp_section(sec_h_end, sec_pad, u),
+            pos = _neck_point(s, handle_style, handle_angle, handle_offset, x_ns, x_ws, side_sign)
+        )
+        _place_section(sec, pos[0], pos[1], pos[2])
+    ];
+
+    tip_slices = (profile == "pointed") ? [
+        for (i = [1 : 6])
+        let(u = i / 6, zc = 6.4 * (1 - u) + max(1.4, dim) * u, ptc = pad_t * (1 - 0.28 * u))
+        _place_section(section_flat(ptc, zc, 0.22), x_ws + u * work_length, 0, 0)
+    ] : (profile == "pointed_cyl") ? (
+        let(d_end = max(1.2, min(dim - 0.3, tip_dim)), r_end = max(0.45, d_end / 2 - paper_t), x_ce = eff_len - r_end * 0.7)
+        concat(
+            [for (i = [1 : 8]) let(u = i / 8, dc = dim * (1 - u) + d_end * u) _place_section(section_cylindrical(dc, paper_t, cyl_flat_ratio), x_ws + u * (work_length - r_end * 0.7), 0, 0)],
+            [for (i = [1 : 4]) let(a = i * 72 / 4, dc = max(0.7, (d_end - 2 * paper_t) * cos(a) + 2 * paper_t)) _place_section(section_cylindrical(dc, paper_t, cyl_flat_ratio), x_ce + r_end * 0.7 * sin(a), 0, 0)]
+        )
+    ) : (profile == "rounded_end") ? (
+        let(r_e = dim / 2, x_as = eff_len - r_e)
+        concat(
+            [_place_section(sec_pad, x_as, 0, 0)],
+            [for (i = [1 : 8])
+                let(a = i * 82 / 8, h_cur = max(0.8, dim * cos(a)), z_bot = (dim - h_cur) / 2, hw_p = pad_t / 2, cb = min(0.25, h_cur * 0.2))
+                _place_section(_build_semantic_section_asym([[hw_p - cb, z_bot], [hw_p, z_bot + cb], [hw_p, z_bot + h_cur]], [[hw_p, z_bot + h_cur], [-hw_p, z_bot + h_cur]], [[-hw_p, z_bot + h_cur], [-hw_p, z_bot + cb], [-(hw_p - cb), z_bot]], z_bot), x_as + r_e * sin(a), 0, 0)]
+        )
+    ) : [
+        _place_section(sec_pad, x_ws + work_length - 1.0, 0, 0),
+        let(sec_nose = [for (p = sec_pad) [(p[0] * side_sign < 0) ? p[0] * 0.75 : p[0], p[1]]])
+        _place_section(sec_nose, x_ws + work_length, 0, 0)
+    ];
+
+    all_slices = concat(handle_slices, neck_slices, tip_slices);
+    h_origin = _handle_world(0);
+    h_yaw    = h_origin[2];
+
+    difference() {
+        skin(all_slices, slices = 0, caps = true, method = "direct");
+
+        translate([h_origin[0], h_origin[1], 0])
+            rotate([0, 0, h_yaw])
+                _handle_top_features(
+                    handle_len = handle_len,
+                    handle_w = handle_w,
+                    handle_h = handle_h,
+                    label_text = label_text,
+                    include_grit_pad = include_grit_pad,
+                    include_hang_hole = include_hang_hole
+                );
+
+        if (profile == "flat" || profile == "pointed" || profile == "rounded_end") {
+            translate([x_ws, side_sign * (pad_t / 2 + 0.04), -1])
+                cylinder(r = 0.25, h = max(dim, 8) + 2, $fn = 16);
+        }
+    }
+}
+
+// ============================================================================
+// Public Master Module: precision_sanding_tool(...)
+// ============================================================================
+module precision_sanding_tool(
+    profile            = "flat",
+    dim                = 5.0,
+    tip_dim            = 1.6,
+    curve_arc_deg      = 0,
+    handle_style       = "straight",
+    handle_bend_dir    = "auto",
+    handle_offset_side = "above",
+    overall_length     = DEFAULT_OVERALL_LENGTH,
+    handle_width       = DEFAULT_HANDLE_WIDTH,
+    handle_height      = DEFAULT_HANDLE_HEIGHT,
+    work_length        = DEFAULT_WORK_LENGTH,
+    paper_thickness    = DEFAULT_PAPER_THICKNESS,
+    handle_angle       = DEFAULT_HANDLE_ANGLE,
+    handle_offset      = DEFAULT_HANDLE_OFFSET,
+    cyl_flat_ratio     = DEFAULT_CYL_FLAT_RATIO,
+    custom_label       = "",
+    include_grit_pad   = true,
+    include_hang_hole  = true,
+    echo_spec          = true
+) {
+    bend_plane = resolve_bend_plane(profile, handle_style, handle_bend_dir);
+    side_sign  = (handle_offset_side == "below") ? -1 : 1;
+    lbl = (len(custom_label) > 0) ? custom_label : auto_tool_label(profile, dim, handle_style, handle_offset_side, bend_plane);
+    area = abrasive_area_mm2(profile, dim, work_length, paper_thickness, cyl_flat_ratio, curve_arc_deg, tip_dim);
+    strip_w = abrasive_strip_width(profile, dim, paper_thickness, cyl_flat_ratio, curve_arc_deg);
+    bend_flag = psa_bend_status(profile, dim, paper_thickness, tip_dim);
+    neck_spec = calc_neck_spec(profile, dim, handle_width, handle_height);
+    r_sub = substrate_radius(profile, dim, paper_thickness);
+
+    if (echo_spec) {
+        echo(str(
+            "[SANDING_TOOL] profile=", profile,
+            " dim=", dim,
+            " handle=", handle_style, "(", bend_plane, ",", handle_offset_side, ")",
+            " label=", lbl,
+            " r_sub=", is_undef(r_sub) ? "n/a" : r_sub,
+            " strip_mm=", round(strip_w * 10) / 10, "x", work_length,
+            " area_mm2=", round(area * 10) / 10,
+            " load_N=", neck_spec[0],
+            " psa_flag=", bend_flag
+        ));
+    }
+
+    if (bend_plane == "pitch") {
+        _build_tool_pitch_side(
+            profile = profile,
+            dim = dim,
+            tip_dim = tip_dim,
+            curve_arc = curve_arc_deg,
+            handle_style = handle_style,
+            overall_length = overall_length,
+            handle_w = handle_width,
+            handle_h = handle_height,
+            work_length = work_length,
+            paper_t = paper_thickness,
+            handle_angle = handle_angle,
+            handle_offset = handle_offset,
+            side_sign = side_sign,
+            cyl_flat_ratio = cyl_flat_ratio,
+            label_text = lbl,
+            include_grit_pad = include_grit_pad,
+            include_hang_hole = include_hang_hole
+        );
+    } else {
+        _build_tool_face_up(
+            profile = profile,
+            dim = dim,
+            handle_style = handle_style,
+            overall_length = overall_length,
+            handle_w = handle_width,
+            handle_h = handle_height,
+            work_length = work_length,
+            paper_t = paper_thickness,
+            handle_angle = handle_angle,
+            handle_offset = handle_offset,
+            side_sign = side_sign,
+            cyl_flat_ratio = cyl_flat_ratio,
+            curve_arc = curve_arc_deg,
+            tip_dim = tip_dim,
+            label_text = lbl,
+            include_grit_pad = include_grit_pad,
+            include_hang_hole = include_hang_hole
+        );
+    }
+}

@@ -1,0 +1,106 @@
+{
+  "paper_thickness": 0.25,
+  "overall_length": 120.0,
+  "handle_width": 12.0,
+  "handle_height": 9.6,
+  "work_length": 20.0,
+  "prototype": [
+    {
+      "id": "proto_flat_5",
+      "name": "Flat 5 mm",
+      "profile": "flat",
+      "dim": 5.0,
+      "handle_style": "straight",
+      "handle_bend_dir": "auto",
+      "notes": "Baseline narrow rigid flat sanding wand"
+    },
+    {
+      "id": "proto_flat_10",
+      "name": "Flat 10 mm",
+      "profile": "flat",
+      "dim": 10.0,
+      "handle_style": "straight",
+      "handle_bend_dir": "auto",
+      "notes": "Medium flat pad for planar PSA adhesion & ergonomics testing"
+    },
+    {
+      "id": "proto_convex_r3",
+      "name": "Convex R3",
+      "profile": "convex",
+      "dim": 3.0,
+      "handle_style": "straight",
+      "handle_bend_dir": "auto",
+      "notes": "Compensated R_sub=2.75 mm convex arc for internal R3 fillets"
+    },
+    {
+      "id": "proto_concave_r5",
+      "name": "Concave R5",
+      "profile": "concave",
+      "dim": 5.0,
+      "handle_style": "straight",
+      "handle_bend_dir": "auto",
+      "notes": "Compensated R_sub=5.25 mm concave trough for R5 rods/edges"
+    },
+    {
+      "id": "proto_pointed",
+      "name": "Pointed Detail",
+      "profile": "pointed",
+      "dim": 1.6,
+      "handle_style": "straight",
+      "handle_bend_dir": "auto",
+      "notes": "Tapered 6.4 -> 1.6 mm precision detail tip with chin relief"
+    },
+    {
+      "id": "proto_offset_flat_5",
+      "name": "Offset Flat 5 mm",
+      "profile": "flat",
+      "dim": 5.0,
+      "handle_style": "offset",
+      "handle_bend_dir": "pitch",
+      "notes": "12 mm pitch-offset knuckle-clearance flat spatula, printed flat on side"
+    }
+  ],
+  "catalog": [
+    {"id": "flat_03", "name": "Flat 3 mm", "profile": "flat", "dim": 3.0, "handle_style": "straight", "plate": "A"},
+    {"id": "flat_05", "name": "Flat 5 mm", "profile": "flat", "dim": 5.0, "handle_style": "straight", "plate": "A"},
+    {"id": "flat_08", "name": "Flat 8 mm", "profile": "flat", "dim": 8.0, "handle_style": "straight", "plate": "A"},
+    {"id": "flat_10", "name": "Flat 10 mm (Proto)", "profile": "flat", "dim": 10.0, "handle_style": "straight", "plate": "A"},
+    {"id": "flat_12", "name": "Flat 12 mm", "profile": "flat", "dim": 12.0, "handle_style": "straight", "plate": "A"},
+    {"id": "flat_20", "name": "Flat 20 mm", "profile": "flat", "dim": 20.0, "handle_style": "straight", "plate": "A"},
+
+    {"id": "angled_30", "name": "Angled 30 deg", "profile": "angled", "dim": 30.0, "handle_style": "straight", "plate": "A"},
+    {"id": "angled_45", "name": "Angled 45 deg", "profile": "angled", "dim": 45.0, "handle_style": "straight", "plate": "A"},
+    {"id": "angled_60", "name": "Angled 60 deg", "profile": "angled", "dim": 60.0, "handle_style": "straight", "plate": "A"},
+    {"id": "angled_90", "name": "Angled 90 deg", "profile": "angled", "dim": 90.0, "handle_style": "straight", "plate": "A"},
+
+    {"id": "pointed_1p6", "name": "Pointed Detail", "profile": "pointed", "dim": 1.6, "handle_style": "straight", "plate": "A"},
+    {"id": "rounded_end_8", "name": "Rounded End 8 mm", "profile": "rounded_end", "dim": 8.0, "handle_style": "straight", "plate": "A"},
+
+    {"id": "cyl_d03", "name": "Cylindrical D3 mm", "profile": "cylindrical", "dim": 3.0, "handle_style": "straight", "plate": "A"},
+    {"id": "cyl_d05", "name": "Cylindrical D5 mm", "profile": "cylindrical", "dim": 5.0, "handle_style": "straight", "plate": "A"},
+    {"id": "cyl_d08", "name": "Cylindrical D8 mm", "profile": "cylindrical", "dim": 8.0, "handle_style": "straight", "plate": "A"},
+    {"id": "cyl_d10", "name": "Cylindrical D10 mm", "profile": "cylindrical", "dim": 10.0, "handle_style": "straight", "plate": "A"},
+
+    {"id": "convex_r01", "name": "Convex R1 mm", "profile": "convex", "dim": 1.0, "handle_style": "straight", "plate": "B"},
+    {"id": "convex_r02", "name": "Convex R2 mm", "profile": "convex", "dim": 2.0, "handle_style": "straight", "plate": "B"},
+    {"id": "convex_r03", "name": "Convex R3 mm", "profile": "convex", "dim": 3.0, "handle_style": "straight", "plate": "B"},
+    {"id": "convex_r05", "name": "Convex R5 mm", "profile": "convex", "dim": 5.0, "handle_style": "straight", "plate": "B"},
+    {"id": "convex_r7p5", "name": "Convex R7.5 mm", "profile": "convex", "dim": 7.5, "handle_style": "straight", "plate": "B"},
+    {"id": "convex_r10", "name": "Convex R10 mm", "profile": "convex", "dim": 10.0, "handle_style": "straight", "plate": "B"},
+
+    {"id": "concave_r02", "name": "Concave R2 mm", "profile": "concave", "dim": 2.0, "handle_style": "straight", "plate": "B"},
+    {"id": "concave_r03", "name": "Concave R3 mm", "profile": "concave", "dim": 3.0, "handle_style": "straight", "plate": "B"},
+    {"id": "concave_r05", "name": "Concave R5 mm", "profile": "concave", "dim": 5.0, "handle_style": "straight", "plate": "B"},
+    {"id": "concave_r7p5", "name": "Concave R7.5 mm", "profile": "concave", "dim": 7.5, "handle_style": "straight", "plate": "B"},
+    {"id": "concave_r10", "name": "Concave R10 mm", "profile": "concave", "dim": 10.0, "handle_style": "straight", "plate": "B"},
+    {"id": "concave_r15", "name": "Concave R15 mm", "profile": "concave", "dim": 15.0, "handle_style": "straight", "plate": "B"},
+
+    {"id": "angled_handle_flat_05", "name": "Angled-Handle Flat 5 mm", "profile": "flat", "dim": 5.0, "handle_style": "angled", "handle_bend_dir": "pitch", "plate": "B"},
+    {"id": "angled_handle_pointed", "name": "Angled-Handle Pointed", "profile": "pointed", "dim": 1.6, "handle_style": "angled", "handle_bend_dir": "lateral", "plate": "B"},
+    {"id": "angled_handle_convex_r3", "name": "Angled-Handle Convex R3", "profile": "convex", "dim": 3.0, "handle_style": "angled", "handle_bend_dir": "lateral", "plate": "B"},
+
+    {"id": "offset_handle_flat_05", "name": "Offset-Handle Flat 5 mm", "profile": "flat", "dim": 5.0, "handle_style": "offset", "handle_bend_dir": "pitch", "plate": "B"},
+    {"id": "offset_handle_flat_12", "name": "Offset-Handle Flat 12 mm", "profile": "flat", "dim": 12.0, "handle_style": "offset", "handle_bend_dir": "pitch", "plate": "B"},
+    {"id": "offset_handle_rounded_8", "name": "Offset-Handle Rounded 8 mm", "profile": "rounded_end", "dim": 8.0, "handle_style": "offset", "handle_bend_dir": "lateral", "plate": "B"}
+  ]
+}
