@@ -33,6 +33,6 @@ Each project's README has its measurements, print settings and revision history.
 
 ## License
 
-Two licenses by kind of file (details in `LICENSE`): designs, models, downloads, images and docs are CC BY-NC-SA 4.0 (credit, non-commercial, share alike); code (.py, .scad, .js and page scripts) is GPL-3.0-or-later. Copies published before 2026-12-26 were MIT. The workbench anchor bracket's layout is based on ProjectSkyDroid's Seville UltraHD anchor bracket (MakerWorld 126638, CC BY-NC-SA). The parametric jar and sanding kit pages embed Bambu Lab X2D profile data from Bambu Studio (AGPL-3.0), so those two pages are AGPL-3.0.
+Two licenses by kind of file (details in `LICENSE`): designs, models, downloads, images and docs are CC BY-NC-SA 4.0 (credit, non-commercial, share alike); code (.py, .scad, .js and page scripts) is AGPL-3.0-or-later. Copies published before 2026-12-26 were MIT. The workbench anchor bracket's layout is based on ProjectSkyDroid's Seville UltraHD anchor bracket (MakerWorld 126638, CC BY-NC-SA). The parametric jar and sanding kit pages embed Bambu Lab X2D profile data from Bambu Studio, itself AGPL-3.0.
 
 This repository is generated automatically from a private working repo; changes made here are overwritten.

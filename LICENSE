@@ -4,11 +4,11 @@ Copyright (c) 2026 theiaweia
 
 This repository uses two licenses, by kind of file.
 
-1. Code: GNU General Public License v3.0 or later (GPL-3.0-or-later), full text in LICENSE-GPL-3.0
+1. Code: GNU Affero General Public License v3.0 or later (AGPL-3.0-or-later), full text in LICENSE-AGPL-3.0
    - Python scripts (.py), OpenSCAD sources (.scad), JavaScript (.js) and the scripts inside .html pages
    - including lib/common.py and lib/common.scad
-   You may use, change and share the code, including commercially; if you distribute a changed version you
-   must release it under the GPL too, with its source.
+   You may use, change and share the code, including commercially; if you distribute a changed version, or
+   let people use it over a network (a hosted web app), you must release its source under the AGPL too.
 
 2. Everything else: Creative Commons Attribution-NonCommercial-ShareAlike 4.0 (CC BY-NC-SA 4.0)
    - designs and models, the STL / STEP / 3MF downloads, images, documentation (README, AGENTS.md, notes),
@@ -19,10 +19,9 @@ This repository uses two licenses, by kind of file.
    Summary: https://creativecommons.org/licenses/by-nc-sa/4.0/
    Legal code (the license): https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
 
-Exceptions
+Notes
 - projects/parametric-jar/index.html and projects/precision-sanding-kit/index.html embed Bambu Lab X2D profile
-  data written by Bambu Studio, which is AGPL-3.0. These two pages, code and embedded data, are licensed
-  AGPL-3.0 (full text in LICENSE-AGPL-3.0), a GPL-compatible license.
+  data written by Bambu Studio, which is itself AGPL-3.0.
 - projects/workbench-anchor: the bracket's layout is based on the Seville UltraHD Workbench Anchor Bracket by
   ProjectSkyDroid (MakerWorld 126638, CC BY-NC-SA); the dimensions and model are our own, released under
   CC BY-NC-SA 4.0 as above.
