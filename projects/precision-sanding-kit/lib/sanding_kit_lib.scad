@@ -281,16 +281,15 @@ function _side_rolled_section(profile, dim, paper_t, side_sign, pad_t, cyl_flat_
             arc_deg = concave_arc_deg(dim, curve_arc),
             half_a = arc_deg / 2,
             hw_in = r_sub * sin(half_a),
-            rim_w = 1.68,
+            rim_w = 0.90,
             hw_out = hw_in + rim_w,
             sag = r_sub * (1 - cos(half_a)),
             z_tot = 2 * hw_out,
             zc = hw_out,
-            floor_t = max(4.2, pad_t),
+            floor_t = max(3.6, pad_t * 0.85),
             y_rim = (floor_t + sag) / 2,
             y_back = -y_rim,
-            yc = y_rim + r_sub * cos(half_a), // center outside the rim so trough indents inward!
-            // Trough runs bottom-rim -> trough-center -> top-rim
+            yc = y_rim + r_sub * cos(half_a),
             trough_pos = concat(
                 [[y_rim, 0], [y_rim, rim_w]],
                 [
@@ -384,20 +383,27 @@ function section_convex(r_nom, h_apex, paper_t, c_bot = BOTTOM_CHAMFER, curve_ar
     )
     _build_semantic_section(rw, tp);
 
-// Concave profile cross-section (compensated concave trough bottom at z = z_trough)
+// Concave profile cross-section (slim feathered rim + tucked 22 deg lower cheeks for tight-spot access)
 function section_concave(r_nom, z_trough, paper_t, c_bot = BOTTOM_CHAMFER, curve_arc = 0) =
     let(
         r_sub = r_nom + paper_t,
         arc_deg = concave_arc_deg(r_nom, curve_arc),
         half_a = arc_deg / 2,
         hw_in = r_sub * sin(half_a),
-        rim_w = 1.68, // 4 * LINE_W
+        rim_w = 0.90,         // slim 2-perimeter rim (tapers via outer bevel to 0.50 mm feathered lip!)
         hw_out = hw_in + rim_w,
         zc = z_trough + r_sub,
         z_rim = zc - r_sub * cos(half_a),
-        cb = min(c_bot, hw_out * 0.20, 0.5),
-        rim_c = 0.35,
-        rw = [[hw_out - cb, 0], [hw_out, cb], [hw_out, z_rim - rim_c], [hw_out - rim_c, z_rim]],
+        rim_c = 0.40,         // 45 deg outer shoulder bevel => only 0.50 mm land outside abrasive
+        // Tuck lower cheeks inward at <= 22 deg from vertical (support-free!) to eliminate boxy bulk
+        tuck_max = min(2.2, max(0, hw_out - 2.6)),
+        z_tuck_top = max(2.0, z_rim - rim_c - 1.2),
+        tuck = min(tuck_max, (z_tuck_top - 0.5) * tan(22)),
+        hw_base = max(2.2, hw_out - tuck),
+        cb = min(c_bot, hw_base * 0.25, 0.5),
+        rw = (tuck > 0.25) ?
+            [[hw_base - cb, 0], [hw_base, cb], [hw_out, z_tuck_top], [hw_out, z_rim - rim_c], [hw_out - rim_c, z_rim]] :
+            [[hw_out - cb, 0], [hw_out, cb], [hw_out, z_rim - rim_c], [hw_out - rim_c, z_rim]],
         arc_steps = 28,
         trough_pts = [
             for (i = [0 : arc_steps])
@@ -462,7 +468,7 @@ function section_cylindrical(d_nom, paper_t, flat_ratio = DEFAULT_CYL_FLAT_RATIO
 function tip_section(profile, dim, work_z_top, paper_t, cyl_flat_ratio = DEFAULT_CYL_FLAT_RATIO, curve_arc = 0) =
     (profile == "flat")        ? section_flat(dim, work_z_top, BOTTOM_CHAMFER) :
     (profile == "convex")      ? section_convex(dim, work_z_top, paper_t, BOTTOM_CHAMFER, curve_arc) :
-    (profile == "concave")     ? section_concave(dim, work_z_top - 0.8, paper_t, BOTTOM_CHAMFER, curve_arc) :
+    (profile == "concave")     ? section_concave(dim, work_z_top - 1.4, paper_t, BOTTOM_CHAMFER, curve_arc) :
     (profile == "angled")      ? section_angled(dim, work_z_top + 2.4, BOTTOM_CHAMFER) :
     (profile == "pointed")     ? section_flat(6.4, work_z_top, BOTTOM_CHAMFER) :
     (profile == "rounded_end") ? section_flat(dim, work_z_top, BOTTOM_CHAMFER) :
@@ -773,10 +779,11 @@ module _build_tool_face_up(
     h_origin = _handle_world(0);
     h_yaw    = h_origin[2];
 
-    // 52 deg front chin relief on planar tips (38 deg overhang => zero supports, sleek nose!)
-    has_chin = (profile == "flat" || profile == "pointed" || profile == "rounded_end");
+    // 52 deg front chin relief on planar & concave tips (38 deg overhang => zero supports, sleek nose!)
+    has_chin = (profile == "flat" || profile == "pointed" || profile == "rounded_end" || profile == "concave");
     chin_rise = (profile == "pointed") ? 7.8 :
-                (profile == "rounded_end") ? 7.4 : 6.4;
+                (profile == "rounded_end") ? 7.4 :
+                (profile == "concave") ? min(5.6, max(2.0, work_z_top - 5.0)) : 6.4;
     chin_run  = chin_rise / tan(52);
 
     difference() {

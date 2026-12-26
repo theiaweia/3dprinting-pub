@@ -95,14 +95,18 @@ OPENSCADPATH=lib openscad --backend=manifold \
 
 ## Recommended Bambu Lab X2D Print Settings
 
-Use the **Left (direct-drive) nozzle (`0.4 mm`)** for all tools; **no supports** and **no brim** needed on clean PEI (830–1,086 mm² bed contact per tool). Always use **Gyroid** infill (never Grid).
+Base: **0.20mm High Quality @BBL X2D** with walls 3, gyroid 20%, global support off, no brim, support top Z 0.25 (Mike's review, 2026-12-26). This is what the page's `.3mf` carries (as project changes on the system preset, with a stock Bambu filament so any Studio recognises it) and what `process-presets/bambu-studio/0.20mm HQ sanding kit (X2D).json` holds. Left (direct-drive) `0.4 mm` nozzle for all tools. Tools hold on textured PEI without a brim (830–1,160 mm² bed contact); a brim would leave a lip on the side-printed sanding faces.
 
-| Tool Category | Layer Height | Walls (`0.42 mm` line) | Top / Bottom Shells | Infill | Surface Finishing & Slicer Tweaks |
-|---|---:|---:|---:|---:|---|
-| **Flat, Pointed, Rounded-End (`N = +Z`)** | `0.16 mm` (or `0.20 mm` for `F12`/`F20`) | **4** (`1.68 mm`) | 6 top / 5 bottom | 25% Gyroid | Enable **Top Surface Ironing** (topmost surface only, 10–15% flow, 30 mm/s) for ultra-smooth flat PSA adhesion; **Monotonic** top pattern; **Avoid crossing walls** (keeps recessed text clean). |
-| **Pitch-Offset & Pitch-Angled Flat (`N = +Y`)** | `0.16 mm` | **5** (`2.10 mm`) — thin `4 mm` blade prints 100% solid | 5 / 5 | 25% Gyroid | Place **Z-seam on Back (`-Y`)** away from the `+Y` vertical sanding face! Outer wall speed `<= 60 mm/s` for glass-smooth vertical PSA wall. |
-| **Convex (`R1–R10`), Concave (`R2–R15`), Cylindrical (`D3–D10`)** | `0.16 mm` base + **Adaptive/Variable Layer Height (`0.08–0.12 mm`)** on top `4 mm` curved layers! | **5** (`2.10 mm`) on `R1–R3`, `D3–D5`; **4** on larger radii | 6 / 5 | 25% Gyroid | **Arachne** wall generator (handles narrow `CX1` & `D3` cleanly). Do **not** iron curved surfaces. Lightly swipe printed curved faces with 400-grit before applying PSA if any stair-stepping is felt. |
-| **Angled V-Edge (`V30–V90`)** | `0.16 mm` (or `0.12 mm` for crisp ridge) | **4–5** | 6 / 5 | 25% Gyroid | **Arachne** wall generator; slow outer wall (`50 mm/s`) near the upper V-ridge layers (`70–85`) to prevent apex overheating/curling. |
+Per tool, the `.3mf` adds:
+
+| Tool | Per-tool override | Why |
+|---|---|---|
+| Flat, Pointed, Rounded-End (printed face up) | Top ironing, 12% flow, 30 mm/s | The flat top is the sanding face. |
+| Pitch offset/angled (Pad Below/Above, printed on the side) | 5 walls, Arachne | The thin blade prints solid. Its curves lie in plan view, so finer layers add nothing. |
+| Convex, Concave, Cylindrical, Angled V (face up) | Arachne (5 walls on small radii) | Narrow tips. |
+| Any tool with > 1 mm² of overhang past 46° (pitch V < 90, pitch convex/concave, rounded end) | Tree supports, build plate only | On `AD-V45` they sit under the lower V face (a sanding face): sand it smooth before applying paper. |
+
+The `.3mf` settings are regenerated from a Studio-saved kit project with `python3 -I scripts/make_x2d_bundle.py TEMPLATE.3mf --write` (needs Bambu Studio installed; its CLI writes every setting).
 
 ### Material Guidance
 
