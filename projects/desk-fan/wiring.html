@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desk fan controller wiring</title>
+<style>
+  body { margin: 0; background: #f2f4f7; font-family: -apple-system, Helvetica, Arial, sans-serif; }
+  main { max-width: 1100px; margin: 24px auto; padding: 0 16px; }
+  .card { background: #fff; border-radius: 12px; box-shadow: 0 1px 6px rgba(0,0,0,.12); padding: 8px; }
+  @media print { body { background: #fff; } .card { box-shadow: none; } }
+</style>
+</head>
+<body>
+<main>
+<div class="card">
+<svg xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block" viewBox="0 0 1000 982" font-family="-apple-system, Helvetica, Arial, sans-serif">
+<rect width="1000" height="982" fill="#ffffff"/>
+<text x="40" y="34" font-size="22" font-weight="bold" fill="#111">Desk fan controller wiring</text>
+<text x="40" y="54" font-size="13" fill="#555">XIAO ESP32-S3, one pot, BME280, Noctua NF-A20 5V PWM. Draft, untested.</text>
+<g transform="translate(0,60)">
+<rect x="380" y="120" width="180" height="380" rx="8" fill="#eef3fb" stroke="#444" stroke-width="1.5"/>
+<text x="470" y="400" font-size="16" text-anchor="middle" fill="#222" font-weight="bold">XIAO ESP32-S3</text>
+<text x="470" y="422" font-size="12" text-anchor="middle" fill="#555" font-weight="normal">3.3 V logic</text>
+<circle cx="440" cy="120" r="4" fill="#444"/>
+<text x="440" y="140" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">D1</text>
+<circle cx="510" cy="120" r="4" fill="#444"/>
+<text x="510" y="140" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">D0</text>
+<circle cx="420" cy="500" r="4" fill="#444"/>
+<text x="420" y="486" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">D3</text>
+<circle cx="470" cy="500" r="4" fill="#444"/>
+<text x="470" y="486" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">D4</text>
+<circle cx="520" cy="500" r="4" fill="#444"/>
+<text x="520" y="486" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">D5</text>
+<circle cx="560" cy="200" r="4" fill="#444"/>
+<text x="548" y="204" font-size="12" text-anchor="end" fill="#222" font-weight="normal">5V</text>
+<circle cx="560" cy="250" r="4" fill="#444"/>
+<text x="548" y="254" font-size="12" text-anchor="end" fill="#222" font-weight="normal">GND</text>
+<circle cx="560" cy="300" r="4" fill="#444"/>
+<text x="548" y="304" font-size="12" text-anchor="end" fill="#222" font-weight="normal">3V3</text>
+<polyline points="560,200 600,200" fill="none" stroke="#d0342c" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="606" y="204" font-size="12" text-anchor="start" fill="#d0342c" font-weight="bold">5V</text>
+<polyline points="560,250 600,250" fill="none" stroke="#333333" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="600,250 600,258" fill="none" stroke="#333333" stroke-width="2.5" stroke-linejoin="round"/>
+<line x1="586" y1="258" x2="614" y2="258" stroke="#333333" stroke-width="2.5"/>
+<line x1="591" y1="262" x2="609" y2="262" stroke="#333333" stroke-width="2.5"/>
+<line x1="596" y1="266" x2="604" y2="266" stroke="#333333" stroke-width="2.5"/>
+<text x="620" y="268" font-size="12" text-anchor="start" fill="#333333" font-weight="bold">GND</text>
+<polyline points="560,300 600,300" fill="none" stroke="#e07b00" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="606" y="304" font-size="12" text-anchor="start" fill="#e07b00" font-weight="bold">3V3</text>
+<rect x="60" y="280" width="180" height="60" rx="8" fill="#fff" stroke="#444" stroke-width="1.5"/>
+<text x="150" y="308" font-size="13" text-anchor="middle" fill="#222" font-weight="normal">5 V charger / PC</text>
+<text x="150" y="326" font-size="12" text-anchor="middle" fill="#555" font-weight="normal">USB-C cable</text>
+<polyline points="240,310 380,310" fill="none" stroke="#555" stroke-width="5" stroke-linejoin="round"/>
+<text x="310" y="300" font-size="12" text-anchor="middle" fill="#555" font-weight="normal">USB-C port</text>
+<rect x="800" y="40" width="180" height="240" rx="8" fill="#fff" stroke="#444" stroke-width="1.5"/>
+<text x="890" y="62" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Noctua NF-A20 5V PWM</text>
+<text x="890" y="78" font-size="12" text-anchor="middle" fill="#555" font-weight="normal">4-pin connector</text>
+<circle cx="800" cy="120" r="4" fill="#2a9d3a"/>
+<text x="812" y="124" font-size="12" text-anchor="start" fill="#222" font-weight="normal">tach (green)</text>
+<circle cx="800" cy="170" r="4" fill="#1f6feb"/>
+<text x="812" y="174" font-size="12" text-anchor="start" fill="#222" font-weight="normal">PWM (blue)</text>
+<circle cx="800" cy="220" r="4" fill="#d0342c"/>
+<text x="812" y="224" font-size="12" text-anchor="start" fill="#222" font-weight="normal">+5 V (yellow)</text>
+<circle cx="800" cy="260" r="4" fill="#333333"/>
+<text x="812" y="264" font-size="12" text-anchor="start" fill="#222" font-weight="normal">GND (black)</text>
+<polyline points="510,120 510,70 600,70" fill="none" stroke="#1f6feb" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="600" y="60" width="50" height="20" rx="3" fill="#fff" stroke="#444" stroke-width="1.5"/>
+<text x="625" y="74" font-size="12" text-anchor="middle" fill="#222">330</text>
+<polyline points="650,70 770,70 770,170 800,170" fill="none" stroke="#1f6feb" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="715" y="62" font-size="11" text-anchor="middle" fill="#1f6feb">PWM 25 kHz</text>
+<circle cx="440" cy="75" r="4" fill="#2a9d3a"/>
+<polyline points="440,75 410,75" fill="none" stroke="#2a9d3a" stroke-width="2.5"/>
+<rect x="360" y="65" width="50" height="20" rx="3" fill="#fff" stroke="#444" stroke-width="1.5"/>
+<text x="385" y="79" font-size="12" text-anchor="middle" fill="#222">2.2 k</text>
+<polyline points="360,75 335,75" fill="none" stroke="#e07b00" stroke-width="2.5"/>
+<text x="329" y="79" font-size="12" text-anchor="end" fill="#e07b00" font-weight="bold">3V3</text>
+<polyline points="440,120 440,30 790,30 790,120 800,120" fill="none" stroke="#2a9d3a" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="615" y="22" font-size="11" text-anchor="middle" fill="#2a9d3a" font-weight="normal">tach to D1, 2.2 k pull-up to 3V3 (1.5 mA)</text>
+<polyline points="770,220 800,220" fill="none" stroke="#d0342c" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="764" y="224" font-size="12" text-anchor="end" fill="#d0342c" font-weight="bold">5V</text>
+<polyline points="770,260 800,260" fill="none" stroke="#333333" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="770,260 770,268" fill="none" stroke="#333333" stroke-width="2.5" stroke-linejoin="round"/>
+<line x1="756" y1="268" x2="784" y2="268" stroke="#333333" stroke-width="2.5"/>
+<line x1="761" y1="272" x2="779" y2="272" stroke="#333333" stroke-width="2.5"/>
+<line x1="766" y1="276" x2="774" y2="276" stroke="#333333" stroke-width="2.5"/>
+<rect x="830" y="320" width="120" height="44" rx="4" fill="#fff" stroke="#444" stroke-width="1.5"/>
+<text x="890" y="339" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">100-470 uF</text>
+<text x="890" y="354" font-size="11" text-anchor="middle" fill="#555" font-weight="normal">mind + / -</text>
+<polyline points="890,320 890,306" fill="none" stroke="#d0342c" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="896" y="310" font-size="12" text-anchor="start" fill="#d0342c" font-weight="bold">5V</text>
+<polyline points="890,364 890,376" fill="none" stroke="#333333" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="890,376 890,384" fill="none" stroke="#333333" stroke-width="2.5" stroke-linejoin="round"/>
+<line x1="876" y1="384" x2="904" y2="384" stroke="#333333" stroke-width="2.5"/>
+<line x1="881" y1="388" x2="899" y2="388" stroke="#333333" stroke-width="2.5"/>
+<line x1="886" y1="392" x2="894" y2="392" stroke="#333333" stroke-width="2.5"/>
+<text x="890" y="408" font-size="10" text-anchor="middle" fill="#555" font-weight="normal">across the fan's power, add 0.1 uF too</text>
+<rect x="100" y="520" width="200" height="100" rx="8" fill="#fff" stroke="#444" stroke-width="1.5"/>
+<text x="200" y="542" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">10 k panel pot (linear)</text>
+<circle cx="300" cy="560" r="4" fill="#e07b00"/>
+<text x="292" y="564" font-size="12" text-anchor="end" fill="#222" font-weight="normal">lug 1</text>
+<circle cx="300" cy="585" r="4" fill="#b08800"/>
+<text x="292" y="589" font-size="12" text-anchor="end" fill="#222" font-weight="normal">wiper (middle)</text>
+<circle cx="300" cy="610" r="4" fill="#333333"/>
+<text x="292" y="614" font-size="12" text-anchor="end" fill="#222" font-weight="normal">lug 3</text>
+<polyline points="300,560 330,560" fill="none" stroke="#e07b00" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="336" y="564" font-size="12" text-anchor="start" fill="#e07b00" font-weight="bold">3V3</text>
+<polyline points="300,585 420,585 420,500" fill="none" stroke="#b08800" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="380" cy="585" r="4" fill="#b08800"/>
+<polyline points="380,585 380,612" fill="none" stroke="#b08800" stroke-width="2.5"/>
+<rect x="352" y="612" width="56" height="34" rx="4" fill="#fff" stroke="#444" stroke-width="1.5"/>
+<text x="380" y="627" font-size="11" text-anchor="middle" fill="#222">0.1 uF</text>
+<text x="380" y="640" font-size="10" text-anchor="middle" fill="#555">ceramic</text>
+<polyline points="380,646 380,654" fill="none" stroke="#333" stroke-width="2.5"/>
+<line x1="366" y1="654" x2="394" y2="654" stroke="#333" stroke-width="2.5"/><line x1="371" y1="658" x2="389" y2="658" stroke="#333" stroke-width="2.5"/><line x1="376" y1="662" x2="384" y2="662" stroke="#333" stroke-width="2.5"/>
+<text x="360" y="578" font-size="11" text-anchor="middle" fill="#b08800" font-weight="normal">to D3 (ADC)</text>
+<polyline points="300,610 330,610" fill="none" stroke="#333333" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="330,610 330,618" fill="none" stroke="#333333" stroke-width="2.5" stroke-linejoin="round"/>
+<line x1="316" y1="618" x2="344" y2="618" stroke="#333333" stroke-width="2.5"/>
+<line x1="321" y1="622" x2="339" y2="622" stroke="#333333" stroke-width="2.5"/>
+<line x1="326" y1="626" x2="334" y2="626" stroke="#333333" stroke-width="2.5"/>
+<rect x="660" y="440" width="230" height="200" rx="8" fill="#fff" stroke="#444" stroke-width="1.5"/>
+<text x="775" y="462" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">BME280 module (GY-BME280)</text>
+<circle cx="660" cy="490" r="4" fill="#444"/>
+<text x="672" y="494" font-size="12" text-anchor="start" fill="#222" font-weight="normal">VIN</text>
+<circle cx="660" cy="515" r="4" fill="#444"/>
+<text x="672" y="519" font-size="12" text-anchor="start" fill="#222" font-weight="normal">GND</text>
+<circle cx="660" cy="540" r="4" fill="#444"/>
+<text x="672" y="544" font-size="12" text-anchor="start" fill="#222" font-weight="normal">SCL</text>
+<circle cx="660" cy="565" r="4" fill="#444"/>
+<text x="672" y="569" font-size="12" text-anchor="start" fill="#222" font-weight="normal">SDA</text>
+<circle cx="660" cy="590" r="4" fill="#444"/>
+<text x="672" y="594" font-size="12" text-anchor="start" fill="#222" font-weight="normal">CSB</text>
+<circle cx="660" cy="615" r="4" fill="#444"/>
+<text x="672" y="619" font-size="12" text-anchor="start" fill="#222" font-weight="normal">SDO</text>
+<polyline points="630,490 660,490" fill="none" stroke="#e07b00" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="624" y="494" font-size="12" text-anchor="end" fill="#e07b00" font-weight="bold">3V3</text>
+<polyline points="630,515 660,515" fill="none" stroke="#333333" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="630,515 630,523" fill="none" stroke="#333333" stroke-width="2.5" stroke-linejoin="round"/>
+<line x1="616" y1="523" x2="644" y2="523" stroke="#333333" stroke-width="2.5"/>
+<line x1="621" y1="527" x2="639" y2="527" stroke="#333333" stroke-width="2.5"/>
+<line x1="626" y1="531" x2="634" y2="531" stroke="#333333" stroke-width="2.5"/>
+<polyline points="520,500 520,540 660,540" fill="none" stroke="#0a8f96" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="590" y="534" font-size="11" text-anchor="middle" fill="#0a8f96" font-weight="normal">SCL</text>
+<polyline points="470,500 470,565 660,565" fill="none" stroke="#8250df" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="560" y="580" font-size="11" text-anchor="middle" fill="#8250df" font-weight="normal">SDA</text>
+<polyline points="630,590 660,590" fill="none" stroke="#e07b00" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="624" y="594" font-size="12" text-anchor="end" fill="#e07b00" font-weight="bold">3V3</text>
+<polyline points="630,615 660,615" fill="none" stroke="#333333" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="630,615 630,623" fill="none" stroke="#333333" stroke-width="2.5" stroke-linejoin="round"/>
+<line x1="616" y1="623" x2="644" y2="623" stroke="#333333" stroke-width="2.5"/>
+<line x1="621" y1="627" x2="639" y2="627" stroke="#333333" stroke-width="2.5"/>
+<line x1="626" y1="631" x2="634" y2="631" stroke="#333333" stroke-width="2.5"/>
+<text x="740" y="590" font-size="11" text-anchor="start" fill="#555" font-weight="normal">CSB to 3V3 = I2C mode</text>
+<text x="740" y="615" font-size="11" text-anchor="start" fill="#555" font-weight="normal">SDO to GND = 0x76</text>
+</g>
+<line x1="40" y1="738" x2="960" y2="738" stroke="#ddd"/>
+<text x="40" y="760" font-size="12.5" fill="#333" xml:space="preserve">• Draft from the pin map in firmware/desk_fan/desk_fan.ino. Untested on hardware. All GND symbols are one common net.</text><text x="40" y="780" font-size="12.5" fill="#333" xml:space="preserve">• Pot: 3V3 on one outer lug, GND on the other, wiper to D3 (GPIO4, ADC1, fine with Wi-Fi on). Not D2: that is a strapping pin. The</text><text x="40" y="800" font-size="12.5" fill="#333" xml:space="preserve">  firmware in firmware/desk_fan/src/main.cpp reads the pot on D3.</text><text x="40" y="820" font-size="12.5" fill="#333" xml:space="preserve">• Fan power comes from the XIAO's 5V pad (USB 5 V; the fan draws about 0.17 A max). Check the pad's current limit. Put</text><text x="40" y="840" font-size="12.5" fill="#333" xml:space="preserve">  100-470 uF across the fan's 5 V and GND, with the right polarity.</text><text x="40" y="860" font-size="12.5" fill="#333" xml:space="preserve">• PWM: D0 drives the fan's blue wire directly. NF-A20 5V PWM spec sheet: input high = 3.3 to 6 V, low = 0 to 0.4 V, 18 to 30 kHz,</text><text x="40" y="880" font-size="12.5" fill="#333" xml:space="preserve">  duty range 20 to 100%. So no transistor is needed; we run 25 kHz. PWM_INVERTED = false.</text><text x="40" y="900" font-size="12.5" fill="#333" xml:space="preserve">• Keep the BME280 on a short lead, away from the XIAO's heat. Check its chip ID: 0x60 is a BME280, 0x58 is a BMP280 (no</text><text x="40" y="920" font-size="12.5" fill="#333" xml:space="preserve">  humidity). Solder wires direct, no headers.</text>
+<text x="40" y="950" font-size="12.5" fill="#333" xml:space="preserve">• Passives: 330 ohm in series on PWM (protection), 2.2 k tach pull-up to 3V3 (Noctua: tach sinks 1-5 mA, 5.5 V max), 0.1 uF on the pot wiper (steadies the ADC), 0.1 uF beside the fan cap.</text>
+</svg>
+</div>
+</main>
+</body>
+</html>
