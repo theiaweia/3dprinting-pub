@@ -6,10 +6,10 @@
 
 ## Projects
 
-- [Desk fan](projects/desk-fan/)
-- [Dyson rug clip (Gen5detect)](projects/dyson-rug-clip/)
-- [Parametric Jar & Container Studio (Bambu Lab X2D)](projects/parametric-jar/)
-- [Parametric Precision Sanding Tool Kit](projects/precision-sanding-kit/)
+- [Desk Fan](projects/desk-fan/)
+- [Dyson Rug Clip](projects/dyson-rug-clip/)
+- [Parametric Jar Studio](projects/parametric-jar/)
+- [Precision Sanding Kit](projects/precision-sanding-kit/)
 
 ## Running the CAD scripts
 
