@@ -1,0 +1,762 @@
+{
+ "part": {
+  "step": "build/bracket.step",
+  "slice": "bracket.bambu.3mf",
+  "object": "bracket.stl",
+  "up_in_use": [
+   0,
+   1,
+   0
+  ],
+  "print_up": null,
+  "notes": "Part axes (bracket.py): x = distance from the wall, y = up (the table face is y = 0), z = along the wall. Printed flat on the z = 0 face. Bench: 7 ft (2134 mm), two brackets at the thirds (711 mm apart); depth TODO measure (610 mm = 24 in assumed for the corner-shove case)."
+ },
+ "material": {
+  "type": null,
+  "override": {}
+ },
+ "safety_factor_target": 2.0,
+ "mesh": {
+  "size_max": 2.0,
+  "size_min": 0.7
+ },
+ "sweep": {
+  "force_N": 100,
+  "min_face_area": 30,
+  "exclude": [
+   "wall_back"
+  ]
+ },
+ "faces": {
+  "wall_back": [
+   {
+    "kind": "plane",
+    "centroid": [
+     -0.0,
+     -58.94,
+     15.0
+    ],
+    "normal": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "area": 3437.54
+   }
+  ],
+  "upper_slot_countersink": [
+   {
+    "kind": "cone",
+    "centroid": [
+     7.073,
+     -51.497,
+     15.0
+    ],
+    "normal": [
+     0.6915,
+     0.4486,
+     0.0006
+    ],
+    "area": 30.8,
+    "axis": [
+     -0.5724,
+     0.82,
+     0.0022
+    ],
+    "radius": 4.492
+   },
+   {
+    "kind": "cone",
+    "centroid": [
+     7.073,
+     -37.303,
+     15.0
+    ],
+    "normal": [
+     0.6915,
+     -0.4486,
+     -0.0006
+    ],
+    "area": 30.8,
+    "axis": [
+     0.5724,
+     0.82,
+     0.0022
+    ],
+    "radius": 4.492
+   },
+   {
+    "kind": "plane",
+    "centroid": [
+     6.965,
+     -44.405,
+     18.36
+    ],
+    "normal": [
+     0.7054,
+     -0.0,
+     -0.7088
+    ],
+    "area": 27.95
+   },
+   {
+    "kind": "plane",
+    "centroid": [
+     6.965,
+     -44.395,
+     11.64
+    ],
+    "normal": [
+     0.7054,
+     0.0,
+     0.7088
+    ],
+    "area": 27.95
+   }
+  ],
+  "lower_slot_countersink": [
+   {
+    "kind": "cone",
+    "centroid": [
+     7.073,
+     -106.497,
+     15.0
+    ],
+    "normal": [
+     0.6915,
+     0.4486,
+     0.0006
+    ],
+    "area": 30.8,
+    "axis": [
+     -0.5724,
+     0.82,
+     0.0022
+    ],
+    "radius": 4.492
+   },
+   {
+    "kind": "cone",
+    "centroid": [
+     7.073,
+     -92.303,
+     15.0
+    ],
+    "normal": [
+     0.6915,
+     -0.4486,
+     -0.0006
+    ],
+    "area": 30.8,
+    "axis": [
+     0.5724,
+     0.82,
+     0.0022
+    ],
+    "radius": 4.492
+   },
+   {
+    "kind": "plane",
+    "centroid": [
+     6.965,
+     -99.395,
+     11.64
+    ],
+    "normal": [
+     0.7054,
+     0.0,
+     0.7088
+    ],
+    "area": 27.95
+   },
+   {
+    "kind": "plane",
+    "centroid": [
+     6.965,
+     -99.405,
+     18.36
+    ],
+    "normal": [
+     0.7054,
+     -0.0,
+     -0.7088
+    ],
+    "area": 27.95
+   }
+  ],
+  "inner_tower_rail_face": [
+   {
+    "kind": "plane",
+    "centroid": [
+     41.0,
+     -8.0,
+     15.0
+    ],
+    "normal": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "area": 480.0
+   }
+  ],
+  "outer_tower_rail_face": [
+   {
+    "kind": "plane",
+    "centroid": [
+     106.0,
+     -8.0,
+     15.0
+    ],
+    "normal": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "area": 480.0
+   }
+  ],
+  "notch_floor": [
+   {
+    "kind": "plane",
+    "centroid": [
+     73.5,
+     -19.0,
+     15.0
+    ],
+    "normal": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "area": 1770.0
+   }
+  ],
+  "inner_tower_top": [
+   {
+    "kind": "plane",
+    "centroid": [
+     20.5,
+     0.0,
+     15.0
+    ],
+    "normal": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "area": 1230.0
+   }
+  ],
+  "outer_tower_top": [
+   {
+    "kind": "plane",
+    "centroid": [
+     136.0,
+     0.0,
+     15.0
+    ],
+    "normal": [
+     0.0,
+     1.0,
+     -0.0
+    ],
+    "area": 1721.73
+   }
+  ]
+ },
+ "held": [
+  {
+   "faces": [
+    "upper_slot_countersink",
+    "lower_slot_countersink"
+   ],
+   "how": "fixed",
+   "status": "proposed",
+   "note": "two #8 x 1-3/4 in screws into a stud; the screw heads hold the countersinks"
+  },
+  {
+   "faces": [
+    "wall_back"
+   ],
+   "how": "normal",
+   "status": "proposed",
+   "note": "plate pressed on the wall: held against moving into the wall (modelled two-way: lift-off not modelled)"
+  }
+ ],
+ "cases": [
+  {
+   "name": "pulled away from the wall",
+   "status": "proposed",
+   "note": "this bracket takes the whole 30 kg shove (the other is loose or missing)",
+   "loads": [
+    {
+     "type": "push",
+     "faces": [
+      "inner_tower_top",
+      "outer_tower_top"
+     ],
+     "rigid": true,
+     "force_N": 300,
+     "direction": [
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "group": "part alone"
+  },
+  {
+   "name": "shoved toward the wall",
+   "status": "proposed",
+   "note": "",
+   "loads": [
+    {
+     "type": "push",
+     "faces": [
+      "inner_tower_top",
+      "outer_tower_top"
+     ],
+     "rigid": true,
+     "force_N": 300,
+     "direction": [
+      -1,
+      0,
+      0
+     ]
+    }
+   ],
+   "group": "part alone"
+  },
+  {
+   "name": "shoved sideways",
+   "status": "proposed",
+   "note": "",
+   "loads": [
+    {
+     "type": "push",
+     "faces": [
+      "inner_tower_top",
+      "outer_tower_top"
+     ],
+     "rigid": true,
+     "force_N": 300,
+     "direction": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "group": "part alone"
+  },
+  {
+   "name": "heavy load + shoved sideways",
+   "status": "proposed",
+   "note": "",
+   "loads": [
+    {
+     "type": "push",
+     "faces": [
+      "inner_tower_top",
+      "outer_tower_top"
+     ],
+     "rigid": true,
+     "force_N": 300,
+     "direction": [
+      0,
+      -1,
+      0
+     ]
+    },
+    {
+     "type": "push",
+     "faces": [
+      "inner_tower_top",
+      "outer_tower_top"
+     ],
+     "rigid": true,
+     "force_N": 300,
+     "direction": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "group": "part alone"
+  },
+  {
+   "name": "twisted clockwise (seen from above)",
+   "status": "proposed",
+   "note": "the whole bench twist on this bracket: 30 kg at the front corner x 0.61 m = 183 N m (like 19 kg on a 1 m bar)",
+   "loads": [
+    {
+     "type": "torque",
+     "faces": [
+      "inner_tower_top",
+      "outer_tower_top"
+     ],
+     "rigid": true,
+     "torque_Nm": 183,
+     "axis": [
+      0,
+      -1,
+      0
+     ]
+    }
+   ],
+   "group": "part alone"
+  },
+  {
+   "name": "twisted counterclockwise (seen from above)",
+   "status": "proposed",
+   "note": "",
+   "loads": [
+    {
+     "type": "torque",
+     "faces": [
+      "inner_tower_top",
+      "outer_tower_top"
+     ],
+     "rigid": true,
+     "torque_Nm": 183,
+     "axis": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "group": "part alone"
+  },
+  {
+   "name": "bench pulled away from the wall",
+   "status": "proposed",
+   "note": "30 kg shove on the whole bench, half on each bracket (15 kg)",
+   "loads": [
+    {
+     "type": "push",
+     "faces": [
+      "inner_tower_top",
+      "outer_tower_top"
+     ],
+     "rigid": true,
+     "force_N": 150,
+     "direction": [
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "group": "system: 2 brackets on a 7 ft bench"
+  },
+  {
+   "name": "bench shoved toward the wall",
+   "status": "proposed",
+   "note": "30 kg shove on the whole bench, half on each bracket",
+   "loads": [
+    {
+     "type": "push",
+     "faces": [
+      "inner_tower_top",
+      "outer_tower_top"
+     ],
+     "rigid": true,
+     "force_N": 150,
+     "direction": [
+      -1,
+      0,
+      0
+     ]
+    }
+   ],
+   "group": "system: 2 brackets on a 7 ft bench"
+  },
+  {
+   "name": "bench shoved sideways (+z)",
+   "status": "proposed",
+   "note": "30 kg shove along the wall, half on each bracket",
+   "loads": [
+    {
+     "type": "push",
+     "faces": [
+      "inner_tower_top",
+      "outer_tower_top"
+     ],
+     "rigid": true,
+     "force_N": 150,
+     "direction": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "group": "system: 2 brackets on a 7 ft bench"
+  },
+  {
+   "name": "bench shoved sideways (-z)",
+   "status": "proposed",
+   "note": "",
+   "loads": [
+    {
+     "type": "push",
+     "faces": [
+      "inner_tower_top",
+      "outer_tower_top"
+     ],
+     "rigid": true,
+     "force_N": 150,
+     "direction": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "group": "system: 2 brackets on a 7 ft bench"
+  },
+  {
+   "name": "heavy load on the bench",
+   "status": "proposed",
+   "note": "30 kg per bracket pressing down; the legs take most of the weight, so this is generous - discuss",
+   "loads": [
+    {
+     "type": "push",
+     "faces": [
+      "inner_tower_top",
+      "outer_tower_top"
+     ],
+     "rigid": true,
+     "force_N": 300,
+     "direction": [
+      0,
+      -1,
+      0
+     ]
+    }
+   ],
+   "group": "system: 2 brackets on a 7 ft bench"
+  },
+  {
+   "name": "heavy load + pulled away",
+   "status": "proposed",
+   "note": "both at once",
+   "loads": [
+    {
+     "type": "push",
+     "faces": [
+      "inner_tower_top",
+      "outer_tower_top"
+     ],
+     "rigid": true,
+     "force_N": 300,
+     "direction": [
+      0,
+      -1,
+      0
+     ]
+    },
+    {
+     "type": "push",
+     "faces": [
+      "inner_tower_top",
+      "outer_tower_top"
+     ],
+     "rigid": true,
+     "force_N": 150,
+     "direction": [
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "group": "system: 2 brackets on a 7 ft bench"
+  },
+  {
+   "name": "heavy load + shoved sideways",
+   "status": "proposed",
+   "note": "both at once",
+   "loads": [
+    {
+     "type": "push",
+     "faces": [
+      "inner_tower_top",
+      "outer_tower_top"
+     ],
+     "rigid": true,
+     "force_N": 300,
+     "direction": [
+      0,
+      -1,
+      0
+     ]
+    },
+    {
+     "type": "push",
+     "faces": [
+      "inner_tower_top",
+      "outer_tower_top"
+     ],
+     "rigid": true,
+     "force_N": 150,
+     "direction": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "group": "system: 2 brackets on a 7 ft bench"
+  },
+  {
+   "name": "shoved sideways at a front corner (this bracket pulled)",
+   "status": "proposed",
+   "note": "30 kg along the wall at the front corner: half along the wall per bracket, and the twist (183 N m = 30 kg x 0.61 m) taken as a push-pull pair between the brackets: 257 N (26 kg) away from the wall on this one",
+   "loads": [
+    {
+     "type": "push",
+     "faces": [
+      "inner_tower_top",
+      "outer_tower_top"
+     ],
+     "rigid": true,
+     "force_N": 150,
+     "direction": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "type": "push",
+     "faces": [
+      "inner_tower_top",
+      "outer_tower_top"
+     ],
+     "rigid": true,
+     "force_N": 257,
+     "direction": [
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "group": "system: 2 brackets on a 7 ft bench"
+  },
+  {
+   "name": "shoved sideways at a front corner (this bracket pushed)",
+   "status": "proposed",
+   "note": "same shove, this bracket on the pushed side",
+   "loads": [
+    {
+     "type": "push",
+     "faces": [
+      "inner_tower_top",
+      "outer_tower_top"
+     ],
+     "rigid": true,
+     "force_N": 150,
+     "direction": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "type": "push",
+     "faces": [
+      "inner_tower_top",
+      "outer_tower_top"
+     ],
+     "rigid": true,
+     "force_N": 257,
+     "direction": [
+      -1,
+      0,
+      0
+     ]
+    }
+   ],
+   "group": "system: 2 brackets on a 7 ft bench"
+  }
+ ],
+ "install": [
+  {
+   "name": "upper wall screw tightened (2 N m)",
+   "status": "proposed",
+   "held": [
+    {
+     "faces": [
+      "wall_back"
+     ],
+     "how": "fixed"
+    }
+   ],
+   "loads": [
+    {
+     "type": "screw",
+     "faces": [
+      "upper_slot_countersink"
+     ],
+     "size": "#8",
+     "torque_Nm": 2.0
+    }
+   ],
+   "note": "driver at about 2 N m: clamp force T / (0.2 d) on the countersink"
+  },
+  {
+   "name": "lower wall screw tightened (2 N m)",
+   "status": "proposed",
+   "held": [
+    {
+     "faces": [
+      "wall_back"
+     ],
+     "how": "fixed"
+    }
+   ],
+   "loads": [
+    {
+     "type": "screw",
+     "faces": [
+      "lower_slot_countersink"
+     ],
+     "size": "#8",
+     "torque_Nm": 2.0
+    }
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "date": "2026-12-26",
+   "text": "Dry run by Claude: every hold, load and force here is proposed, none confirmed with Mike."
+  },
+  {
+   "date": "2026-12-26",
+   "text": "Target lowered from 3 to 2 (proposed): averages are fine, aim for the cheapest print that does not break (Mike)."
+  },
+  {
+   "date": "2026-12-26",
+   "text": "Mike: both tower tops are fixed to the bench (not the rail, not only the outer top); the bracket is screwed to the wall; the bench moves in any direction in the plane of the tops, plus down under heavy loads. Loads now act on both tops as one rigid bench (rigid tie) so the split between towers comes from stiffness. Forces still proposed."
+  },
+  {
+   "date": "2026-12-26",
+   "text": "Mike: 7 ft bench, two brackets at the thirds. Horizontal shoves split between the two brackets; a twist of the bench reaches each bracket as a push or pull (the pair resists it), not as a twist of one bracket. Forces shown in kg on the page. Still proposed."
+  },
+  {
+   "date": "2026-12-26",
+   "text": "Mike: model individual brackets and torque too. Added 'alone' cases (this bracket takes the whole load, including the full bench twist as a torque) beside the shared ones. Mesh 2 mm for this part (twist results were mesh-sensitive at 4 mm). Still proposed."
+  },
+  {
+   "date": "2026-12-26",
+   "text": "Mike: look at the part individually first, then bring it into the larger system. Groups: 'part alone' (this bracket takes every load, including the whole bench twist) first, then 'system: 2 brackets on a 7 ft bench' (shared loads)."
+  }
+ ]
+}

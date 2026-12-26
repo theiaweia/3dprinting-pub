@@ -10,6 +10,9 @@
 - [Dyson Rug Clip](projects/dyson-rug-clip/)
 - [Parametric Jar Studio](projects/parametric-jar/)
 - [Precision Sanding Kit](projects/precision-sanding-kit/)
+- [Workbench Anchor Bracket](projects/workbench-anchor/)
+
+Each project with part scripts also has `downloads/` (STL, STEP and plain 3MF, rebuilt on every update) and may have `analysis/` (a stress analysis page: view-only here; open it from a local copy to edit).
 
 ## Running the CAD scripts
 
@@ -30,6 +33,6 @@ Each project's README has its measurements, print settings and revision history.
 
 ## License
 
-MIT (see `LICENSE`). The parametric jar page embeds Bambu Lab X2D profile data from Bambu Studio (AGPL-3.0) to write its starter .3mf.
+Two licenses by kind of file (details in `LICENSE`): designs, models, downloads, images and docs are CC BY-NC-SA 4.0 (credit, non-commercial, share alike); code (.py, .scad, .js and page scripts) is GPL-3.0-or-later. Copies published before 2026-12-26 were MIT. The workbench anchor bracket's layout is based on ProjectSkyDroid's Seville UltraHD anchor bracket (MakerWorld 126638, CC BY-NC-SA). The parametric jar and sanding kit pages embed Bambu Lab X2D profile data from Bambu Studio (AGPL-3.0), so those two pages are AGPL-3.0.
 
 This repository is generated automatically from a private working repo; changes made here are overwritten.
