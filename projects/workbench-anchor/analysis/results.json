@@ -682,7 +682,7 @@
   "system: 2 brackets on a 7 ft bench: cheapest setting that passes is 3 walls (+12 g, +10 min), worst SF 2.33."
  ],
  "meta": {
-  "date": "2026-12-26 17:36",
+  "date": "2026-12-26 18:13",
   "step": "build/bracket.step",
   "slice": {
    "file": "bracket.bambu.3mf",
@@ -736,90 +736,90 @@
   "timing": [
    {
     "step": "mesh (gmsh HXT)",
-    "wall_s": 0.152,
-    "cpu_s": 2.074,
-    "cores": 13.6,
+    "wall_s": 0.149,
+    "cpu_s": 2.05,
+    "cores": 13.7,
     "peak_GB": 0.21
    },
    {
     "step": "orientation match",
-    "wall_s": 0.087,
-    "cpu_s": 1.501,
-    "cores": 17.3,
+    "wall_s": 0.084,
+    "cpu_s": 1.466,
+    "cores": 17.4,
     "peak_GB": 0.22
    },
    {
     "step": "basis + shell field",
-    "wall_s": 0.388,
-    "cpu_s": 1.435,
-    "cores": 3.7,
+    "wall_s": 0.371,
+    "cpu_s": 1.541,
+    "cores": 4.2,
     "peak_GB": 0.51
    },
    {
     "step": "assemble (8 threads, 161 chunks)",
-    "wall_s": 4.136,
-    "cpu_s": 31.807,
-    "cores": 7.7,
-    "peak_GB": 4.18
+    "wall_s": 4.042,
+    "cpu_s": 31.621,
+    "cores": 7.8,
+    "peak_GB": 4.63
    },
    {
     "step": "strain operator (corners)",
-    "wall_s": 0.89,
-    "cpu_s": 2.74,
+    "wall_s": 0.854,
+    "cpu_s": 2.679,
     "cores": 3.1,
-    "peak_GB": 4.98
+    "peak_GB": 4.99
    },
    {
     "step": "factor (435598 unknowns, rigid tie)",
-    "wall_s": 7.109,
-    "cpu_s": 37.179,
+    "wall_s": 6.917,
+    "cpu_s": 36.102,
     "cores": 5.2,
-    "peak_GB": 6.42
+    "peak_GB": 6.47
    },
    {
     "step": "solve + stress (15 cases)",
-    "wall_s": 2.108,
-    "cpu_s": 7.752,
-    "cores": 3.7,
-    "peak_GB": 8.18
+    "wall_s": 2.056,
+    "cpu_s": 7.332,
+    "cores": 3.6,
+    "peak_GB": 8.19
    },
    {
     "step": "factor (439584 unknowns)",
-    "wall_s": 6.907,
-    "cpu_s": 38.431,
-    "cores": 5.6,
-    "peak_GB": 9.69
+    "wall_s": 6.685,
+    "cpu_s": 36.311,
+    "cores": 5.4,
+    "peak_GB": 9.67
    },
    {
     "step": "solve + stress (2 install)",
-    "wall_s": 0.414,
-    "cpu_s": 1.128,
-    "cores": 2.7,
-    "peak_GB": 9.93
+    "wall_s": 0.408,
+    "cpu_s": 1.124,
+    "cores": 2.8,
+    "peak_GB": 9.91
    },
    {
     "step": "sweep (216 cases, 3 batches at a time)",
-    "wall_s": 20.324,
-    "cpu_s": 130.54,
-    "cores": 6.4,
-    "peak_GB": 16.55
+    "wall_s": 20.54,
+    "cpu_s": 140.702,
+    "cores": 6.9,
+    "peak_GB": 15.25
    },
    {
     "step": "slice 6 variants (Studio CLI)",
-    "wall_s": 2.356,
-    "cpu_s": 0.095,
+    "wall_s": 2.282,
+    "cpu_s": 0.094,
     "cores": 0.0,
-    "peak_GB": 16.55
+    "peak_GB": 15.25
    },
    {
     "step": "settings trade-off (5 re-solves)",
-    "wall_s": 78.995,
-    "cpu_s": 416.81,
-    "cores": 5.3,
-    "peak_GB": 16.55
+    "wall_s": 77.386,
+    "cpu_s": 404.1,
+    "cores": 5.2,
+    "peak_GB": 15.25
    }
   ],
-  "total_s": 133.2,
+  "total_s": 131.0,
   "model_caveats": [
    "linear elastic, small deflection",
    "walls and skins near-solid, infill as a soft core",
