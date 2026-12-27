@@ -410,7 +410,7 @@ function sfArrOf(v) {
   return v.startsWith("case:") || v.startsWith("install:") ? SF[(v.startsWith("case:") ? "cases:" : "install:") + v.split(":").slice(1).join(":")] : v === "sweep" ? SF.sweep : v === "weak" ? SF.weak_layers : v.startsWith("orient:") ? SF[v] : v.startsWith("all:") ? envOf(v.slice(4)).q : null;
 }
 // "to failure": colour each view against its own breaking point (linear model: every spot scales with the load together)
-let mapMode = "load";      // "load": safety factor vs target; "break": vs this view's own breaking point; "stress": von Mises MPa
+let mapMode = "stress";    // default: where the force flows (falls back to At load where no stress is stored); "load": safety factor vs target; "break": vs this view's own breaking point; "stress": von Mises MPa
 let toFail = false;
 function stArrOf(v) {      // stress per triangle for a case view, or the most stressed of a group's cases at each spot
   if (v.startsWith("case:") || v.startsWith("install:")) return ST[(v.startsWith("case:") ? "cases:" : "install:") + v.slice(v.indexOf(":") + 1)] || null;
@@ -421,7 +421,14 @@ function stArrOf(v) {      // stress per triangle for a case view, or the most s
   return null;
 }
 const MAXST = {};
-function maxSt(v) { if (v in MAXST) return MAXST[v]; const a = stArrOf(v); let q = 0; if (a) for (let t = 0; t < a.length; t++) if (a[t] > q) q = a[t]; return (MAXST[v] = q ? stVal(q) : null); }
+function stRange(v) {      // { hi: 99th percentile of the surface (top of the colour scale), peak: the highest }
+  if (v in MAXST) return MAXST[v]; const a = stArrOf(v); if (!a) return (MAXST[v] = null);
+  const h = new Uint32Array(65536); let n = 0, top = 0; for (let t = 0; t < a.length; t++) if (a[t]) { h[a[t]]++; n++; if (a[t] > top) top = a[t]; }
+  if (!n) return (MAXST[v] = null);
+  let c = 0, q = top; for (let k = 65535; k > 0; k--) { c += h[k]; if (c >= 0.01 * n) { q = k; break; } }
+  return (MAXST[v] = { hi: stVal(q), peak: stVal(top) });
+}
+function maxSt(v) { const r = stRange(v); return r ? r.hi : null; }
 function stressColor(r) {   // r = stress / the view's highest: 1 = most stressed
   if (r === null) return C.off;
   const stops = [[0, [0.16, 0.22, 0.36]], [0.25, C.great], [0.5, C.good], [0.75, C.warn], [1, C.bad]];
@@ -1102,10 +1109,11 @@ function legend() {
   else h = (view === "weak" ? `<div><b>Layer lines bonding ${Math.round(LAY.adhesion_check * 100)} % as well</b>: worst of all load cases</div>` : "") + `<div>Safety factor (target ${TARGET()})</div><div class="bar"></div><div class="ticks"><span>under 1: breaks</span><span>${TARGET()}</span><span>${(TARGET() * 4).toFixed(0)}+</span></div><div class="sub"><span class="sw" style="background:#454c5c"></span>not checked (next to a hold or attachment) · + marks the weakest point</div>`;
   const tap = tapHTML();
   if (mapMode === "stress" && stArrOf(view) && maxSt(view)) {
-    h = `<div><b>Stress map</b>: how hard the plastic is worked at each spot (von Mises stress, force per area), red = the most, <b>${maxSt(view).toFixed(1)} MPa</b></div>
+    const rg = stRange(view);
+    h = `<div title="Von Mises stress: force per area, whatever the direction. Red is the most stressed 1 % of the surface. Breaking point divides each direction's stress by the strength for that direction, so a less stressed spot can still break first if it pulls the layers apart."><b>Stress map</b>: where the plastic is worked hardest (MPa). Red = top 1 %, peak <b>${rg.peak.toFixed(1)} MPa</b></div>
       <div class="bar" style="background:linear-gradient(90deg, #29385c 0%, #2a8c79 25%, var(--good) 50%, var(--warn) 75%, var(--bad) 100%)"></div>
-      <div class="ticks"><span>0</span><span>${(maxSt(view) / 2).toFixed(1)}</span><span>${maxSt(view).toFixed(1)} MPa</span></div>
-      <div class="sub">Von Mises of the whole stress, so its number differs from the rows in Details, which split it by layer direction. Ignores which way the layers run. Breaking point divides each direction's stress by the strength for that direction (PETG ${RES.meta.layers ? `${RES.meta.layers.along_MPa} along, ${RES.meta.layers.apart_MPa} apart, ${RES.meta.layers.sliding_MPa} sliding` : ""} MPa), so a spot can be less stressed here and still break first if it pulls the layers apart.</div>` +
+      <div class="ticks"><span>0</span><span>${(rg.hi / 2).toFixed(1)}</span><span>${rg.hi.toFixed(1)}+ MPa</span></div>
+      <div class="sub">Tap a spot for its numbers · <b>?</b> How this works explains the views.</div>` +
       (viewCase() ? forcesHTML(viewCase()) : "") + tap;
   }
   else if (mapMode === "break" && sfArrOf(view) && minSf(view)) {
@@ -1169,6 +1177,11 @@ $("#pname").textContent = DATA.project;
 }
 document.title = `Stress bench · ${DATA.project}`;
 if (new URLSearchParams(location.search).get("view")) { view = new URLSearchParams(location.search).get("view"); if (view.startsWith("orient:")) { tab = "results"; pitch = 0.22; } else if (view.startsWith("all:")) { tab = "results"; } else if (view === "sweep") { selSweep = 0; tab = "results"; } else if (view !== "setup") { activeCase = view; tab = "results"; } }
+// a page people look at (website, phone copy) opens on the worst case, stress map on: the part, its forces and the hot spot
+else if (tab === "results" && RES.cases.length) {
+  const w = RES.cases.reduce((a, b) => (a.sf_min <= b.sf_min ? a : b));
+  view = "case:" + w.name; activeCase = view; detailOpen = false;
+}
 { const m = new URLSearchParams(location.search).get("map") || (new URLSearchParams(location.search).get("fail") === "1" ? "break" : null); if (m) mapMode = m; }
 recolor(); render();
 
