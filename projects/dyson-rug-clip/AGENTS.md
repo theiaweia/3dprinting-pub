@@ -32,7 +32,15 @@ sucked into the roller. Script: `rug_clip.py` (build + verify).
 **Status (2026-12-24):** Rev M printed (PETG): extremely close; wobbled (~2 mm short) and the brush rubbed lightly at the front window's +Y tip. Rev N: 2.5 mm longer at the back (LEN_ADD), local 1.5 mm outward bulge at x = -12 (RUB_X); apex unchanged (inside face 2.1 mm out). 
 **Rev N printed and fits perfectly** (snug, no rub; Mike, 2026-12-24).
 
-**Open risks**
+**Stress analysis (2026-12-27, first look, loads proposed, not confirmed):** `make stress P=dyson-rug-clip`, page `analysis/index.html`.
+Mike: in use it sees the head riding on it, rug edges snagging it, and frequent fitting; the front holds only by the crush-rib
+preload (modelled fixed: optimistic). With a 3 kg ride plus 2 kg drag, the weak spot is the middle hook's side corners where its stem
+meets the plate (the whole 45 mm plate feeds through the 19.6 mm hook): SF about 1.6-1.8 against 2, about 1.4 at half bonding;
+no setting helps (the 3 mm plate is solid walls already), so a fix is geometry there (round the corner where the hook sides meet the
+plate, or widen the hook). Snags: 7-8x. Fitting: hand calc 3.0 % strain vs PETG 3.5 % single-use; taken off often, so expect whitening
+there first over time. Orientation: on its side is as strong as any direction with good bonding. Mesh 1.0 mm (needs <= T/3).
+Sweep surprise: 3 kg pulling one finger tip toward the floor gives 0.36, failing at the same middle-hook side corner (layers pulled apart), not in the finger: don't pry it off by the fingers.
+
 - Front skin ~2 mm by eye: coupons 1.5/2.0/2.5 settle it.
 - Fitting a 3 mm plate: 3.4 % strain (Rev L 2.8 % on the same model) and much more force. If it won't go on or
   whitens, go 2.5 mm (2.9 %).

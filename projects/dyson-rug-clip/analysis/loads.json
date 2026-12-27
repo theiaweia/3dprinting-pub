@@ -1,0 +1,756 @@
+{
+ "part": {
+  "step": "build/rug_clip.step",
+  "slice": "dyson_clip.3mf",
+  "object": null,
+  "up_in_use": [
+   0,
+   -1,
+   0
+  ],
+  "print_up": [
+   0,
+   0,
+   1
+  ],
+  "notes": "Axes are the exported STEP's (print orientation, on its side): x = travel across the brush opening, front (-) to back (+); y = out of the head, -y is into the head (up in use), +y toward the floor; z = along the brush bar (0..44.8, the clip's width). Rev N (fits, Mike 2026-12-24). Held at both ends on the head: front middle hook over a ~2 mm skin, back Y over a ~5 mm lip, 60 mm apart. The curve's floor face sits ~5 mm below the sole. Slice: dyson_clip.3mf (Rev M project, same orientation; Rev N's exact settings not recorded)."
+ },
+ "material": {
+  "type": "PETG",
+  "override": {}
+ },
+ "safety_factor_target": 2,
+ "mesh": {
+  "size_max": 1,
+  "size_min": 0.3,
+  "ignore_near_holds_mm": 1.5
+ },
+ "sweep": {
+  "force_N": 30,
+  "min_face_area": 10,
+  "exclude": [
+   "back_tab_top",
+   "back_catch_under",
+   "back_crotch",
+   "front_seat",
+   "front_arm_under"
+  ]
+ },
+ "faces": {
+  "back_tab_top": [
+   {
+    "kind": "plane",
+    "centroid": [
+     35.437,
+     0.95,
+     22.4
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "area": 307.71
+   }
+  ],
+  "back_catch_under": [
+   {
+    "kind": "plane",
+    "centroid": [
+     32.945,
+     -4.25,
+     22.4
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "area": 0.44
+   },
+   {
+    "kind": "plane",
+    "centroid": [
+     32.745,
+     -4.05,
+     22.4
+    ],
+    "normal": [
+     0.7158,
+     0.6983,
+     0
+    ],
+    "area": 25.04
+   },
+   {
+    "kind": "plane",
+    "centroid": [
+     32.355,
+     -4.05,
+     22.4
+    ],
+    "normal": [
+     -0.7158,
+     0.6983,
+     0
+    ],
+    "area": 25.04
+   },
+   {
+    "kind": "plane",
+    "centroid": [
+     32.08,
+     -4.25,
+     22.4
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "area": 7.16
+   }
+  ],
+  "back_crotch": [
+   {
+    "kind": "cylinder",
+    "centroid": [
+     30.382,
+     -1.65,
+     22.4
+    ],
+    "normal": [
+     0.6439,
+     0,
+     0
+    ],
+    "area": 361.8,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "radius": 2.518
+   }
+  ],
+  "front_seat": [
+   {
+    "kind": "plane",
+    "centroid": [
+     -31.309,
+     0.619,
+     22.4
+    ],
+    "normal": [
+     -0.9979,
+     0.0654,
+     0
+    ],
+    "area": 5.08
+   },
+   {
+    "kind": "plane",
+    "centroid": [
+     -31.343,
+     0.361,
+     22.4
+    ],
+    "normal": [
+     -0.9808,
+     0.1951,
+     0
+    ],
+    "area": 5.08
+   },
+   {
+    "kind": "plane",
+    "centroid": [
+     -31.41,
+     0.108,
+     22.4
+    ],
+    "normal": [
+     -0.9469,
+     0.3214,
+     0
+    ],
+    "area": 5.08
+   },
+   {
+    "kind": "plane",
+    "centroid": [
+     -31.51,
+     -0.133,
+     22.4
+    ],
+    "normal": [
+     -0.8969,
+     0.4423,
+     0
+    ],
+    "area": 5.08
+   },
+   {
+    "kind": "plane",
+    "centroid": [
+     -31.641,
+     -0.359,
+     22.4
+    ],
+    "normal": [
+     -0.8315,
+     0.5556,
+     0
+    ],
+    "area": 5.08
+   },
+   {
+    "kind": "plane",
+    "centroid": [
+     -31.8,
+     -0.566,
+     22.4
+    ],
+    "normal": [
+     -0.7518,
+     0.6593,
+     0
+    ],
+    "area": 5.08
+   },
+   {
+    "kind": "plane",
+    "centroid": [
+     -31.984,
+     -0.75,
+     22.4
+    ],
+    "normal": [
+     -0.6593,
+     0.7518,
+     0
+    ],
+    "area": 5.08
+   },
+   {
+    "kind": "plane",
+    "centroid": [
+     -32.191,
+     -0.909,
+     22.4
+    ],
+    "normal": [
+     -0.5556,
+     0.8315,
+     0
+    ],
+    "area": 5.08
+   },
+   {
+    "kind": "plane",
+    "centroid": [
+     -32.417,
+     -1.04,
+     22.4
+    ],
+    "normal": [
+     -0.4423,
+     0.8969,
+     0
+    ],
+    "area": 5.08
+   },
+   {
+    "kind": "plane",
+    "centroid": [
+     -32.658,
+     -1.14,
+     22.4
+    ],
+    "normal": [
+     -0.3214,
+     0.9469,
+     0
+    ],
+    "area": 5.08
+   },
+   {
+    "kind": "plane",
+    "centroid": [
+     -32.911,
+     -1.207,
+     22.4
+    ],
+    "normal": [
+     -0.1951,
+     0.9808,
+     0
+    ],
+    "area": 5.08
+   },
+   {
+    "kind": "plane",
+    "centroid": [
+     -33.169,
+     -1.241,
+     22.4
+    ],
+    "normal": [
+     -0.0654,
+     0.9979,
+     0
+    ],
+    "area": 5.08
+   }
+  ],
+  "front_arm_under": [
+   {
+    "kind": "plane",
+    "centroid": [
+     -33.55,
+     -1.25,
+     22.4
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "area": 9.7
+   },
+   {
+    "kind": "plane",
+    "centroid": [
+     -34,
+     -1.05,
+     22.4
+    ],
+    "normal": [
+     0.7071,
+     0.7071,
+     0
+    ],
+    "area": 10.97
+   },
+   {
+    "kind": "plane",
+    "centroid": [
+     -34.4,
+     -1.05,
+     22.4
+    ],
+    "normal": [
+     -0.7071,
+     0.7071,
+     0
+    ],
+    "area": 10.97
+   },
+   {
+    "kind": "plane",
+    "centroid": [
+     -34.85,
+     -1.25,
+     22.4
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "area": 9.7
+   }
+  ],
+  "floor_curve": [
+   {
+    "kind": "other",
+    "centroid": [
+     -1.031,
+     4.343,
+     22.4
+    ],
+    "normal": [
+     -0.0589,
+     0.9873,
+     0
+    ],
+    "area": 1112.56
+   }
+  ],
+  "floor_front": [
+   {
+    "kind": "plane",
+    "centroid": [
+     -30.986,
+     0.95,
+     22.4
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "area": 392.32
+   }
+  ],
+  "floor_tab": [
+   {
+    "kind": "plane",
+    "centroid": [
+     29.4,
+     3.95,
+     22.4
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "area": 492.8
+   }
+  ],
+  "finger_tip_hi": [
+   {
+    "kind": "cylinder",
+    "centroid": [
+     -39.129,
+     -0.879,
+     40
+    ],
+    "normal": [
+     -0.6647,
+     -0.6647,
+     0
+    ],
+    "area": 5.78,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "radius": 0.175
+   },
+   {
+    "kind": "plane",
+    "centroid": [
+     -39.3,
+     -0.05,
+     40
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "area": 11.52
+   },
+   {
+    "kind": "cylinder",
+    "centroid": [
+     -39.129,
+     0.779,
+     40
+    ],
+    "normal": [
+     -0.6647,
+     0.6647,
+     0
+    ],
+    "area": 5.78,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "radius": 0.175
+   }
+  ],
+  "finger_tip_lo": [
+   {
+    "kind": "cylinder",
+    "centroid": [
+     -39.129,
+     -0.879,
+     4.8
+    ],
+    "normal": [
+     -0.6647,
+     -0.6647,
+     0
+    ],
+    "area": 5.78,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "radius": 0.175
+   },
+   {
+    "kind": "plane",
+    "centroid": [
+     -39.3,
+     -0.05,
+     4.8
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "area": 11.52
+   },
+   {
+    "kind": "cylinder",
+    "centroid": [
+     -39.129,
+     0.779,
+     4.8
+    ],
+    "normal": [
+     -0.6647,
+     0.6647,
+     0
+    ],
+    "area": 5.78,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "radius": 0.175
+   }
+  ],
+  "tab_nose": [
+   {
+    "kind": "plane",
+    "centroid": [
+     36.889,
+     2.856,
+     22.4
+    ],
+    "normal": [
+     0.4819,
+     0.8762,
+     0
+    ],
+    "area": 202.91
+   },
+   {
+    "kind": "cylinder",
+    "centroid": [
+     39.098,
+     1.36,
+     22.403
+    ],
+    "normal": [
+     0.7061,
+     0,
+     0
+    ],
+    "area": 47.83,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "radius": 0.301
+   }
+  ]
+ },
+ "held": [
+  {
+   "faces": [
+    "front_seat",
+    "front_arm_under"
+   ],
+   "how": "fixed",
+   "status": "proposed",
+   "note": "middle hook clamped on the front skin by its crush rib. Mike (2026-12-27): only the rib preload and friction hold it, so fixed is optimistic for loads that push the plate into the head (the arm could lift off the skin)"
+  },
+  {
+   "faces": [
+    "back_tab_top",
+    "back_catch_under",
+    "back_crotch"
+   ],
+   "how": "fixed",
+   "status": "proposed",
+   "note": "back lip captured between the tab (outside) and the catch with its rib (inside), seated in the crotch"
+  }
+ ],
+ "cases": [
+  {
+   "name": "head rides on the clip",
+   "group": "in use",
+   "status": "proposed",
+   "note": "3 kg up into the head over the curve's floor face: the clip is ~5 mm proud of the sole, so on a thick rug it may carry the head's weight plus a firm push down (guess; the head's own sole and wheels take some)",
+   "loads": [
+    {
+     "type": "push",
+     "faces": [
+      "floor_curve"
+     ],
+     "force_N": 29.4,
+     "direction": [
+      0,
+      -1,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "pushed forward over a rug",
+   "group": "in use",
+   "status": "proposed",
+   "note": "the 3 kg ride plus rug friction dragging it back, 2 kg (friction ~0.7 on pile, guess)",
+   "loads": [
+    {
+     "type": "push",
+     "faces": [
+      "floor_curve"
+     ],
+     "force_N": 29.4,
+     "direction": [
+      0,
+      -1,
+      0
+     ]
+    },
+    {
+     "type": "push",
+     "faces": [
+      "floor_curve"
+     ],
+     "force_N": 19.6,
+     "direction": [
+      1,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "pulled back over a rug",
+   "group": "in use",
+   "status": "proposed",
+   "note": "the 3 kg ride plus 2 kg drag toward the front",
+   "loads": [
+    {
+     "type": "push",
+     "faces": [
+      "floor_curve"
+     ],
+     "force_N": 29.4,
+     "direction": [
+      0,
+      -1,
+      0
+     ]
+    },
+    {
+     "type": "push",
+     "faces": [
+      "floor_curve"
+     ],
+     "force_N": 19.6,
+     "direction": [
+      -1,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "front edge snags a rug edge",
+   "group": "in use",
+   "status": "proposed",
+   "note": "pushing forward into a rug edge: 5 kg on both finger tips before the rug slides or you stop (one-hand push, guess)",
+   "loads": [
+    {
+     "type": "push",
+     "faces": [
+      "finger_tip_hi",
+      "finger_tip_lo"
+     ],
+     "force_N": 49.1,
+     "direction": [
+      1,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "one front finger snags",
+   "group": "in use",
+   "status": "proposed",
+   "note": "a tassel or corner catches one finger: 3 kg on its tip",
+   "loads": [
+    {
+     "type": "push",
+     "faces": [
+      "finger_tip_hi"
+     ],
+     "force_N": 29.4,
+     "direction": [
+      1,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "back end snags pulling back",
+   "group": "in use",
+   "status": "proposed",
+   "note": "pulling back into a rug edge: 5 kg on the tab nose",
+   "loads": [
+    {
+     "type": "push",
+     "faces": [
+      "tab_nose"
+     ],
+     "force_N": 49.1,
+     "direction": [
+      -1,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "fitting: middle pulled out (stand-in)",
+   "group": "fitting",
+   "status": "proposed",
+   "note": "static stand-in for bowing it on: 1 kg pulling the curve toward the floor with both ends held. Shows where the bend concentrates and the plate's stiffness; the real fit is a large-deflection snap (fit_bow hand calc in rug_clip.py: 3.0 % strain), done often (Mike)",
+   "loads": [
+    {
+     "type": "push",
+     "faces": [
+      "floor_curve"
+     ],
+     "force_N": 9.8,
+     "direction": [
+      0,
+      1,
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "install": [],
+ "decisions": [
+  {
+   "date": "2026-12-27",
+   "text": "Mike: in use the clip sees the head riding on it, rug edges snagging it, and frequent fitting/removal; rug suction onto the plate left out. Front held only by the crush-rib preload."
+  }
+ ]
+}
