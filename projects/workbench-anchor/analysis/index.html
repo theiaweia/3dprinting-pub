@@ -498,7 +498,7 @@ function buildLines() {
     else if (dspec === "down") dir = UP.map(x => -x); else dir = UP;
     if (ld.rigid || ld.type === "screw") { arrow(cen, dir, radius * 0.35, C.load); continue; }
     // spread evenly over the faces: several arrows at area-spaced triangles, each touching the surface
-    const tris = idx.flatMap(i => faceTris(i)), area = tris.map(triArea), tot2 = area.reduce((a, b) => a + b, 0), N = Math.min(9, tris.length);
+    const tris = itemTris(ld), area = tris.map(triArea), tot2 = area.reduce((a, b) => a + b, 0), N = Math.min(9, tris.length);
     let acc = 0, k = 0; const len = radius * 0.17;
     for (let t = 0; t < tris.length && k < N; t++) { acc += area[t]; if (acc >= (k + 0.5) / N * tot2) { k++;
       const c = triCen(tris[t]), n = [0, 1, 2].map(j => vnrm[9 * tris[t] + j]), away = dir[0] * n[0] + dir[1] * n[1] + dir[2] * n[2] > 0.2;
@@ -519,6 +519,19 @@ function faceTris(fi) { if (!FT.done) { for (let t = 0; t < nT; t++) (FT[TFACE[t
 const triCen = t => [0, 1, 2].map(j => (vpos[9 * t + j] + vpos[9 * t + 3 + j] + vpos[9 * t + 6 + j]) / 3);
 const triArea = t => { const a = [0, 1, 2].map(j => vpos[9 * t + 3 + j] - vpos[9 * t + j]), b = [0, 1, 2].map(j => vpos[9 * t + 6 + j] - vpos[9 * t + j]); return Math.hypot(...cross(a, b)) / 2; };
 const FE = {};            // face index -> boundary edges [p, q, normal]
+const inBox = (w, t) => { if (!w) return true; const c = triCen(t), rr = Math.hypot(c[0], c[1]); return [0, 1, 2].every(k => { const r = w["xyz"[k]]; return !r || (c[k] >= r[0] && c[k] <= r[1]); }) && (!w.r || (rr >= w.r[0] && rr <= w.r[1])); };
+function itemTris(it) {   // a load's or hold's triangles: its faces, limited to its "where" box (part of a face)
+  const idx = (it.faces || []).includes("*") ? FACES.map((_, i) => i) : (it.faces || []).flatMap(n => n.startsWith("#") ? [FACES.findIndex(f => `#${f.id}` === n)] : faceIdxOfName(n)).filter(i => i >= 0);
+  return [...new Set(idx)].flatMap(i => faceTris(i)).filter(t => inBox(it.where, t));
+}
+const whereTxt = w => w ? " (the surface " + Object.entries(w).map(([k, r]) => `${k === "r" ? "radius" : k} ${r[0]} to ${r[1]} mm`).join(", ") + ")" : "";
+function trisEdges(tris) {
+  const cnt = new Map();
+  for (const t of tris) for (let k = 0; k < 3; k++) { const a = TRI[3 * t + k], b = TRI[3 * t + (k + 1) % 3], key = a < b ? a + "," + b : b + "," + a; const e = cnt.get(key); if (e) e.n++; else cnt.set(key, { n: 1, a, b, t }); }
+  const out = [];
+  for (const e of cnt.values()) if (e.n === 1) out.push([[POS[3 * e.a], POS[3 * e.a + 1], POS[3 * e.a + 2]], [POS[3 * e.b], POS[3 * e.b + 1], POS[3 * e.b + 2]], [vnrm[9 * e.t], vnrm[9 * e.t + 1], vnrm[9 * e.t + 2]]]);
+  return out;
+}
 function faceEdges(fi) {
   if (FE[fi]) return FE[fi];
   const cnt = new Map();
@@ -532,8 +545,9 @@ function buildOutlines(cases, on) {   // over a heat map: loaded faces outlined 
   const P = [], Cc = [];
   if (on && cases.length) {
     const idxOf = n => n.startsWith("#") ? [FACES.findIndex(f => `#${f.id}` === n)] : faceIdxOfName(n);
-    const put = (names, col) => { for (const i of new Set(names.flatMap(idxOf).filter(i => i >= 0))) for (const [a, b, n] of faceEdges(i)) { const o = radius * 0.004; P.push(...a.map((x, j) => x + n[j] * o), ...b.map((x, j) => x + n[j] * o)); Cc.push(...col, ...col); } };
-    for (const c of cases) { put(heldOf(c).flatMap(h => h.faces || []), C.hold); put((c.loads || []).flatMap(l => l.faces || []), C.load); }
+    const edge = ([a, b, n], col) => { const o = radius * 0.004; P.push(...a.map((x, j) => x + n[j] * o), ...b.map((x, j) => x + n[j] * o)); Cc.push(...col, ...col); };
+    const put = (items, col) => { for (const it of items) { if (it.where) { for (const e of trisEdges(itemTris(it))) edge(e, col); } else for (const i of new Set((it.faces || []).flatMap(idxOf).filter(i => i >= 0))) for (const e of faceEdges(i)) edge(e, col); } };
+    for (const c of cases) { put(heldOf(c), C.hold); put(c.loads || [], C.load); }
   }
   gl.bindBuffer(gl.ARRAY_BUFFER, B.op); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(P), gl.DYNAMIC_DRAW);
   gl.bindBuffer(gl.ARRAY_BUFFER, B.oc); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(Cc), gl.DYNAMIC_DRAW);
@@ -598,7 +612,7 @@ const kgm = Nm => (Nm / G).toFixed(Nm / G < 10 ? 1 : 0);             // torque a
 function saveState() { if (dirty) $("#saveSt").textContent = "Unsaved changes. Results below are from the last run."; }
 function loadText(ld) {
   const fs = (ld.faces || []).join(" + ");
-  if (ld.type === "push") return `<span class="pill load">push ${kg(ld.force_N)} kg</span> ${esc(dirLabel(ld.direction))} on <b>${esc(fs)}</b> <span class="sub">(${Math.round(ld.force_N)} N)</span>${ld.rigid ? '<div class="sub">through the attached part: these faces move together</div>' : ""}`;
+  if (ld.type === "push") return `<span class="pill load">push ${kg(ld.force_N)} kg</span> ${esc(dirLabel(ld.direction))} on <b>${esc(fs)}</b>${esc(whereTxt(ld.where))} <span class="sub">(${Math.round(ld.force_N)} N)</span>${ld.rigid ? '<div class="sub">through the attached part: these faces move together</div>' : ""}`;
   if (ld.type === "torque") return `<span class="pill load">twist ${ld.torque_Nm} N·m</span> <span class="sub">(like ${kgm(ld.torque_Nm)} kg on a 1 m bar)</span> ${ld.axis ? "about " + esc(dirLabel(ld.axis)) : "about its axis"} on <b>${esc(fs)}</b>${ld.rigid ? '<div class="sub">through the attached part: these faces turn together</div>' : ""}`;
   if (ld.type === "screw") return `<span class="pill load">screw ${esc(ld.size || "#8")} tightened to ${ld.torque_Nm} N·m</span> in <b>${esc(fs)}</b>`;
   return esc(JSON.stringify(ld));
@@ -697,7 +711,7 @@ function staleBanner() { return dirty ? `<div class="banner">You changed the set
 function heldHTML() {
   let h = staleBanner() + faceBox();
   h += intro(EDITABLE ? "Where is the part fixed to the world? Click a face on the part, then choose how it is held. Blue faces are held." : "Where the part is fixed to the world. Blue faces are held.");
-  h += `<section>${L.held.map((x, i) => `<div class="card ${x.status || "proposed"}"><div class="row"><span class="pill hold">${x.how === "normal" ? "rests against" : "fixed"}</span><span class="grow"><b>${esc((x.faces || []).join(" + "))}</b></span>${confirmBtn(x, `held.${i}`)}<button class="x" data-del="held.${i}" title="remove">×</button></div>${x.note ? `<div class="sub">${esc(x.note)}</div>` : ""}</div>`).join("") || `<div class="empty">Nothing holds the part yet.</div>`}</section>`;
+  h += `<section>${L.held.map((x, i) => `<div class="card ${x.status || "proposed"}"><div class="row"><span class="pill hold">${x.how === "normal" ? "rests against" : "fixed"}</span><span class="grow"><b>${esc((x.faces || []).join(" + "))}</b>${esc(whereTxt(x.where))}</span>${confirmBtn(x, `held.${i}`)}<button class="x" data-del="held.${i}" title="remove">×</button></div>${x.note ? `<div class="sub">${esc(x.note)}</div>` : ""}</div>`).join("") || `<div class="empty">Nothing holds the part yet.</div>`}</section>`;
   return h;
 }
 function caseCards(list, bucket) {
@@ -981,7 +995,7 @@ function viewbar() {
 }
 function forcesHTML(c) {   // the forces and holds drawn on the part, in words
   if (!c) return "";
-  const hn = [...new Set(heldOf(c).flatMap(h => h.faces || []))].join(", ");
+  const hn = heldOf(c).map(h => (h.faces || []).join(", ") + whereTxt(h.where)).join("; ");
   return `<div class="fl"><div class="sub">Forces: amber arrows, loaded faces outlined amber</div>` + (c.loads || []).map(ld => `<div>${loadText(ld)}</div>`).join("") +
     `<div><span class="sw" style="background:var(--hold)"></span>held (outlined blue): <b>${esc(hn)}</b>${c.held && c.held.length ? " (this case's own holds)" : ""}</div></div>`;
 }
@@ -1008,7 +1022,7 @@ function whereHTML(r) {
 function loadRowsHTML(c) {
   return `<table>` + (c.loads || []).map(ld => { const A = areaOf(ld.faces || []);
     return `<tr><td>${loadText(ld)}</td><td class="n">${ld.type === "push" ? `${A.toFixed(0)} mm²<br>${(ld.force_N / Math.max(A, 1e-9)).toFixed(3)} MPa` : `${A.toFixed(0)} mm²`}</td></tr>`; }).join("") +
-    heldOf(c).map(h => `<tr><td><span class="pill hold">${h.how === "normal" ? "rests on" : "held fixed"}</span> <b>${esc((h.faces || []).join(", "))}</b>${h.note ? `<div class="sub">${esc(h.note)}</div>` : ""}</td><td class="n">${areaOf(h.faces || []).toFixed(0)} mm²</td></tr>`).join("") + `</table>`;
+    heldOf(c).map(h => `<tr><td><span class="pill hold">${h.how === "normal" ? "rests on" : "held fixed"}</span> <b>${esc((h.faces || []).join(", "))}</b>${esc(whereTxt(h.where))}${h.note ? `<div class="sub">${esc(h.note)}</div>` : ""}</td><td class="n">${areaOf(h.faces || []).toFixed(0)} mm²</td></tr>`).join("") + `</table>`;
 }
 function failHTML(v, sf, sfw, loads) {   // the case pushed until it breaks: the load then, and the next spots in line
   const a = sfArrOf(v); if (!a || !(sf > 0)) return "";
@@ -1171,6 +1185,7 @@ $("#seg").querySelectorAll("button").forEach(b => b.onclick = () => { mapMode = 
   window.setSideWidth = setW;
 }
 $("#pname").textContent = DATA.project;
+if (DATA.project.includes("/")) $("#pname").insertAdjacentHTML("afterend", ` <a href="../index.html" style="font:600 14px var(--body);letter-spacing:0;text-transform:none;color:var(--load);margin-left:10px" title="this project's variants side by side">← all variants</a>`);
 {
   const m = RES.meta, s = m.slice, mt = m.material;
   $("#chips").innerHTML = [[`<b>${esc(mt.type)}</b>`, "", "Filament type: its strengths come from analysis/materials.csv (datasheet)"], [`${esc(s.filament || "")}`, "minor", "Filament preset in the sliced project"], [`<b>${s.layer_height}</b> mm layers`, "", "Layer height from the slice (the stripes on the part)"], [`<b>${s.wall_loops}</b> walls`, "", "Wall loops from the slice: walls are modelled solid, infill as a softer core"], [`<b>${Math.round(s.infill_density * 100)}%</b> ${esc(s.infill_pattern)}`, "", "Infill from the slice"], [`SF target <b>${m.safety_factor_target}</b>`, "", "Safety factor the part should reach: 2 = holds twice the load (covers datasheet spread and guessed loads)"], [`run <b>${esc(m.date)}</b>`, "minor", "When make stress last ran; edits since then are not in the numbers"]].filter(([x]) => x).map(([x, c, t]) => `<span class="chip ${c}" title="${esc(t)}">${x}</span>`).join("");

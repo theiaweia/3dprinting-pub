@@ -1,0 +1,6 @@
+{
+ "title": "Jar closures: screw, bayonet, snap",
+ "intro": "One jar from the configurator (Pocket Jar size, 56 x 30 mm inside, smooth wall) with three closures, lid and body analysed separately. The loads Mike cares about: twisting the lid hard (3 N m) and dropping it lid-down. The drop is compared at the same 100 N impact (breaking point gives the impact each takes); it is not turned into a drop height. A snap lid has no twist case: it only holds a twist by friction and turns first.",
+ "variants": {"screw-lid": "Screw lid", "bayonet-lid": "Bayonet lid", "snap-lid": "Snap lid", "screw-body": "Screw body", "bayonet-body": "Bayonet body", "snap-body": "Snap body"},
+ "notes": {"screw-lid": "3-start thread; the twist becomes a ~270 N clamp.", "bayonet-lid": "3 lugs and an end stop.", "snap-lid": "Bead over the neck bead.", "screw-body": "The neck's thread and rim.", "bayonet-body": "The neck's ledges and end stop.", "snap-body": "The neck's bead."}
+}

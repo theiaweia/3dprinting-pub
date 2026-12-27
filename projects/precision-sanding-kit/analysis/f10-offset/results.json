@@ -1,0 +1,4039 @@
+{
+ "cases": [
+  {
+   "sf_min": 3.05,
+   "at": [
+    96.9,
+    2.6,
+    9.1
+   ],
+   "layer": 46,
+   "height_mm": 9.1,
+   "mode": "bending/tension along the layers",
+   "pass": true,
+   "name": "finger pressing on the pad",
+   "status": "proposed",
+   "group": "finger on top",
+   "max_deflection_mm": 1.575,
+   "through_layers": false,
+   "weak_layers": {
+    "sf_min": 3.04,
+    "mode": "bending/tension along the layers",
+    "layer": 46,
+    "at": [
+     96.9,
+     2.6,
+     9.1
+    ],
+    "through_layers": false
+   },
+   "detail": {
+    "terms": [
+     {
+      "what": "along the layers (in-layer von Mises)",
+      "stress_MPa": 11.44,
+      "strength_MPa": 35.0,
+      "ratio": 0.327,
+      "share": 0.99
+     },
+     {
+      "what": "pulling layers apart",
+      "stress_MPa": 0.0,
+      "strength_MPa": 31.0,
+      "ratio": 0.0,
+      "share": 0.0
+     },
+     {
+      "what": "crushing across layers",
+      "stress_MPa": 1.09,
+      "strength_MPa": 35.0,
+      "ratio": 0.031,
+      "share": 0.009
+     },
+     {
+      "what": "layers sliding (shear between layers)",
+      "stress_MPa": 0.25,
+      "strength_MPa": 26.0,
+      "ratio": 0.01,
+      "share": 0.001
+     }
+    ],
+    "FI": 0.1078,
+    "sf": 3.05,
+    "in_wall": true,
+    "print_frame_MPa": [
+     [
+      -11.33,
+      2.47,
+      0.09
+     ],
+     [
+      2.47,
+      -1.62,
+      0.23
+     ],
+     [
+      0.09,
+      0.23,
+      -1.09
+     ]
+    ],
+    "weak": 3.04
+   }
+  },
+  {
+   "sf_min": 1.83,
+   "at": [
+    96.9,
+    2.6,
+    9.1
+   ],
+   "layer": 46,
+   "height_mm": 9.1,
+   "mode": "bending/tension along the layers",
+   "pass": false,
+   "name": "finger pressing hard",
+   "status": "proposed",
+   "group": "finger on top",
+   "max_deflection_mm": 2.626,
+   "through_layers": false,
+   "weak_layers": {
+    "sf_min": 1.82,
+    "mode": "bending/tension along the layers",
+    "layer": 46,
+    "at": [
+     96.9,
+     2.6,
+     9.1
+    ],
+    "through_layers": false
+   },
+   "detail": {
+    "terms": [
+     {
+      "what": "along the layers (in-layer von Mises)",
+      "stress_MPa": 19.06,
+      "strength_MPa": 35.0,
+      "ratio": 0.545,
+      "share": 0.99
+     },
+     {
+      "what": "pulling layers apart",
+      "stress_MPa": 0.0,
+      "strength_MPa": 31.0,
+      "ratio": 0.0,
+      "share": 0.0
+     },
+     {
+      "what": "crushing across layers",
+      "stress_MPa": 1.82,
+      "strength_MPa": 35.0,
+      "ratio": 0.052,
+      "share": 0.009
+     },
+     {
+      "what": "layers sliding (shear between layers)",
+      "stress_MPa": 0.42,
+      "strength_MPa": 26.0,
+      "ratio": 0.016,
+      "share": 0.001
+     }
+    ],
+    "FI": 0.2996,
+    "sf": 1.83,
+    "in_wall": true,
+    "print_frame_MPa": [
+     [
+      -18.88,
+      4.11,
+      0.16
+     ],
+     [
+      4.11,
+      -2.7,
+      0.39
+     ],
+     [
+      0.16,
+      0.39,
+      -1.82
+     ]
+    ],
+    "weak": 1.82
+   }
+  },
+  {
+   "sf_min": 0.42,
+   "at": [
+    96.9,
+    2.6,
+    9.1
+   ],
+   "layer": 46,
+   "height_mm": 9.1,
+   "mode": "bending/tension along the layers",
+   "pass": false,
+   "name": "fist grip, pressing only",
+   "status": "proposed",
+   "group": "fist grip",
+   "max_deflection_mm": 13.947,
+   "through_layers": false,
+   "weak_layers": {
+    "sf_min": 0.41,
+    "mode": "bending/tension along the layers",
+    "layer": 46,
+    "at": [
+     96.9,
+     2.6,
+     9.1
+    ],
+    "through_layers": false
+   },
+   "detail": {
+    "terms": [
+     {
+      "what": "along the layers (in-layer von Mises)",
+      "stress_MPa": 83.25,
+      "strength_MPa": 35.0,
+      "ratio": 2.379,
+      "share": 0.988
+     },
+     {
+      "what": "pulling layers apart",
+      "stress_MPa": 7.85,
+      "strength_MPa": 31.0,
+      "ratio": 0.253,
+      "share": 0.011
+     },
+     {
+      "what": "crushing across layers",
+      "stress_MPa": -0.0,
+      "strength_MPa": 35.0,
+      "ratio": -0.0,
+      "share": 0.0
+     },
+     {
+      "what": "layers sliding (shear between layers)",
+      "stress_MPa": 1.83,
+      "strength_MPa": 26.0,
+      "ratio": 0.07,
+      "share": 0.001
+     }
+    ],
+    "FI": 5.7264,
+    "sf": 0.42,
+    "in_wall": true,
+    "print_frame_MPa": [
+     [
+      82.44,
+      -17.96,
+      -0.32
+     ],
+     [
+      -17.96,
+      11.82,
+      -1.8
+     ],
+     [
+      -0.32,
+      -1.8,
+      7.85
+     ]
+    ],
+    "weak": 0.41
+   }
+  },
+  {
+   "sf_min": 0.48,
+   "at": [
+    96.9,
+    2.6,
+    9.1
+   ],
+   "layer": 46,
+   "height_mm": 9.1,
+   "mode": "bending/tension along the layers",
+   "pass": false,
+   "name": "fist grip, pressing and pushing",
+   "status": "proposed",
+   "group": "fist grip",
+   "max_deflection_mm": 12.37,
+   "through_layers": false,
+   "weak_layers": {
+    "sf_min": 0.48,
+    "mode": "bending/tension along the layers",
+    "layer": 46,
+    "at": [
+     96.9,
+     2.6,
+     9.1
+    ],
+    "through_layers": false
+   },
+   "detail": {
+    "terms": [
+     {
+      "what": "along the layers (in-layer von Mises)",
+      "stress_MPa": 71.82,
+      "strength_MPa": 35.0,
+      "ratio": 2.052,
+      "share": 0.988
+     },
+     {
+      "what": "pulling layers apart",
+      "stress_MPa": 6.76,
+      "strength_MPa": 31.0,
+      "ratio": 0.218,
+      "share": 0.011
+     },
+     {
+      "what": "crushing across layers",
+      "stress_MPa": -0.0,
+      "strength_MPa": 35.0,
+      "ratio": -0.0,
+      "share": 0.0
+     },
+     {
+      "what": "layers sliding (shear between layers)",
+      "stress_MPa": 1.58,
+      "strength_MPa": 26.0,
+      "ratio": 0.061,
+      "share": 0.001
+     }
+    ],
+    "FI": 4.2625,
+    "sf": 0.48,
+    "in_wall": true,
+    "print_frame_MPa": [
+     [
+      71.13,
+      -15.5,
+      -0.23
+     ],
+     [
+      -15.5,
+      10.2,
+      -1.56
+     ],
+     [
+      -0.23,
+      -1.56,
+      6.76
+     ]
+    ],
+    "weak": 0.48
+   }
+  },
+  {
+   "sf_min": 0.24,
+   "at": [
+    96.9,
+    2.6,
+    9.1
+   ],
+   "layer": 46,
+   "height_mm": 9.1,
+   "mode": "bending/tension along the layers",
+   "pass": false,
+   "name": "fist grip, leaning on it",
+   "status": "proposed",
+   "group": "fist grip",
+   "max_deflection_mm": 24.788,
+   "through_layers": false,
+   "weak_layers": {
+    "sf_min": 0.24,
+    "mode": "bending/tension along the layers",
+    "layer": 46,
+    "at": [
+     96.9,
+     2.6,
+     9.1
+    ],
+    "through_layers": false
+   },
+   "detail": {
+    "terms": [
+     {
+      "what": "along the layers (in-layer von Mises)",
+      "stress_MPa": 143.93,
+      "strength_MPa": 35.0,
+      "ratio": 4.112,
+      "share": 0.988
+     },
+     {
+      "what": "pulling layers apart",
+      "stress_MPa": 13.55,
+      "strength_MPa": 31.0,
+      "ratio": 0.437,
+      "share": 0.011
+     },
+     {
+      "what": "crushing across layers",
+      "stress_MPa": -0.0,
+      "strength_MPa": 35.0,
+      "ratio": -0.0,
+      "share": 0.0
+     },
+     {
+      "what": "layers sliding (shear between layers)",
+      "stress_MPa": 3.16,
+      "strength_MPa": 26.0,
+      "ratio": 0.122,
+      "share": 0.001
+     }
+    ],
+    "FI": 17.1173,
+    "sf": 0.24,
+    "in_wall": true,
+    "print_frame_MPa": [
+     [
+      142.54,
+      -31.06,
+      -0.46
+     ],
+     [
+      -31.06,
+      20.44,
+      -3.13
+     ],
+     [
+      -0.46,
+      -3.13,
+      13.55
+     ]
+    ],
+    "weak": 0.24
+   }
+  }
+ ],
+ "install": [],
+ "sweep": {
+  "force_N": 30,
+  "n_cases": 66,
+  "worst": [
+   {
+    "face": 85,
+    "face_name": null,
+    "direction": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "force_N": 30,
+    "sf_min": 0.31,
+    "at": [
+     96.9,
+     2.6,
+     9.1
+    ],
+    "layer": 46,
+    "mode": "bending/tension along the layers",
+    "detail": {
+     "terms": [
+      {
+       "what": "along the layers (in-layer von Mises)",
+       "stress_MPa": 111.27,
+       "strength_MPa": 35.0,
+       "ratio": 3.179,
+       "share": 0.99
+      },
+      {
+       "what": "pulling layers apart",
+       "stress_MPa": 0.0,
+       "strength_MPa": 31.0,
+       "ratio": 0.0,
+       "share": 0.0
+      },
+      {
+       "what": "crushing across layers",
+       "stress_MPa": 10.5,
+       "strength_MPa": 35.0,
+       "ratio": 0.3,
+       "share": 0.009
+      },
+      {
+       "what": "layers sliding (shear between layers)",
+       "stress_MPa": 2.46,
+       "strength_MPa": 26.0,
+       "ratio": 0.095,
+       "share": 0.001
+      }
+     ],
+     "FI": 10.2053,
+     "sf": 0.31,
+     "in_wall": true,
+     "print_frame_MPa": [
+      [
+       -110.17,
+       24.04,
+       0.31
+      ],
+      [
+       24.04,
+       -15.8,
+       2.44
+      ],
+      [
+       0.31,
+       2.44,
+       -10.5
+      ]
+     ]
+    },
+    "max_deflection_mm": 18.742
+   },
+   {
+    "face": 2,
+    "face_name": null,
+    "direction": [
+     0.0,
+     -0.719,
+     -0.695
+    ],
+    "force_N": 30,
+    "sf_min": 0.35,
+    "at": [
+     96.9,
+     2.6,
+     9.1
+    ],
+    "layer": 46,
+    "mode": "bending/tension along the layers",
+    "detail": {
+     "terms": [
+      {
+       "what": "along the layers (in-layer von Mises)",
+       "stress_MPa": 98.7,
+       "strength_MPa": 35.0,
+       "ratio": 2.82,
+       "share": 0.985
+      },
+      {
+       "what": "pulling layers apart",
+       "stress_MPa": 10.24,
+       "strength_MPa": 31.0,
+       "ratio": 0.33,
+       "share": 0.014
+      },
+      {
+       "what": "crushing across layers",
+       "stress_MPa": -0.0,
+       "strength_MPa": 35.0,
+       "ratio": -0.0,
+       "share": 0.0
+      },
+      {
+       "what": "layers sliding (shear between layers)",
+       "stress_MPa": 2.94,
+       "strength_MPa": 26.0,
+       "ratio": 0.113,
+       "share": 0.002
+      }
+     ],
+     "FI": 8.0745,
+     "sf": 0.35,
+     "in_wall": true,
+     "print_frame_MPa": [
+      [
+       97.66,
+       -21.69,
+       1.29
+      ],
+      [
+       -21.69,
+       14.51,
+       -2.64
+      ],
+      [
+       1.29,
+       -2.64,
+       10.24
+      ]
+     ]
+    },
+    "max_deflection_mm": 11.509
+   },
+   {
+    "face": 3,
+    "face_name": null,
+    "direction": [
+     -0.001,
+     -0.708,
+     -0.706
+    ],
+    "force_N": 30,
+    "sf_min": 0.36,
+    "at": [
+     96.9,
+     2.6,
+     9.1
+    ],
+    "layer": 46,
+    "mode": "bending/tension along the layers",
+    "detail": {
+     "terms": [
+      {
+       "what": "along the layers (in-layer von Mises)",
+       "stress_MPa": 96.67,
+       "strength_MPa": 35.0,
+       "ratio": 2.762,
+       "share": 0.986
+      },
+      {
+       "what": "pulling layers apart",
+       "stress_MPa": 9.85,
+       "strength_MPa": 31.0,
+       "ratio": 0.318,
+       "share": 0.013
+      },
+      {
+       "what": "crushing across layers",
+       "stress_MPa": -0.0,
+       "strength_MPa": 35.0,
+       "ratio": -0.0,
+       "share": 0.0
+      },
+      {
+       "what": "layers sliding (shear between layers)",
+       "stress_MPa": 2.08,
+       "strength_MPa": 26.0,
+       "ratio": 0.08,
+       "share": 0.001
+      }
+     ],
+     "FI": 7.7364,
+     "sf": 0.36,
+     "in_wall": true,
+     "print_frame_MPa": [
+      [
+       95.73,
+       -21.0,
+       -0.54
+      ],
+      [
+       -21.0,
+       13.95,
+       -2.0
+      ],
+      [
+       -0.54,
+       -2.0,
+       9.85
+      ]
+     ]
+    },
+    "max_deflection_mm": 11.49
+   },
+   {
+    "face": 5,
+    "face_name": null,
+    "direction": [
+     -0.0,
+     0.726,
+     0.688
+    ],
+    "force_N": 30,
+    "sf_min": 0.36,
+    "at": [
+     96.9,
+     2.6,
+     9.1
+    ],
+    "layer": 46,
+    "mode": "bending/tension along the layers",
+    "detail": {
+     "terms": [
+      {
+       "what": "along the layers (in-layer von Mises)",
+       "stress_MPa": 95.61,
+       "strength_MPa": 35.0,
+       "ratio": 2.732,
+       "share": 0.988
+      },
+      {
+       "what": "pulling layers apart",
+       "stress_MPa": 0.0,
+       "strength_MPa": 31.0,
+       "ratio": 0.0,
+       "share": 0.0
+      },
+      {
+       "what": "crushing across layers",
+       "stress_MPa": 9.45,
+       "strength_MPa": 35.0,
+       "ratio": 0.27,
+       "share": 0.01
+      },
+      {
+       "what": "layers sliding (shear between layers)",
+       "stress_MPa": 3.12,
+       "strength_MPa": 26.0,
+       "ratio": 0.12,
+       "share": 0.002
+      }
+     ],
+     "FI": 7.55,
+     "sf": 0.36,
+     "in_wall": true,
+     "print_frame_MPa": [
+      [
+       -94.76,
+       20.45,
+       2.88
+      ],
+      [
+       20.45,
+       -13.44,
+       1.22
+      ],
+      [
+       2.88,
+       1.22,
+       -9.45
+      ]
+     ]
+    },
+    "max_deflection_mm": 11.815
+   },
+   {
+    "face": 6,
+    "face_name": null,
+    "direction": [
+     0.004,
+     0.689,
+     0.725
+    ],
+    "force_N": 30,
+    "sf_min": 0.36,
+    "at": [
+     96.9,
+     2.6,
+     9.1
+    ],
+    "layer": 46,
+    "mode": "bending/tension along the layers",
+    "detail": {
+     "terms": [
+      {
+       "what": "along the layers (in-layer von Mises)",
+       "stress_MPa": 96.14,
+       "strength_MPa": 35.0,
+       "ratio": 2.747,
+       "share": 0.989
+      },
+      {
+       "what": "pulling layers apart",
+       "stress_MPa": 0.0,
+       "strength_MPa": 31.0,
+       "ratio": 0.0,
+       "share": 0.0
+      },
+      {
+       "what": "crushing across layers",
+       "stress_MPa": 9.75,
+       "strength_MPa": 35.0,
+       "ratio": 0.279,
+       "share": 0.01
+      },
+      {
+       "what": "layers sliding (shear between layers)",
+       "stress_MPa": 2.12,
+       "strength_MPa": 26.0,
+       "ratio": 0.082,
+       "share": 0.001
+      }
+     ],
+     "FI": 7.6293,
+     "sf": 0.36,
+     "in_wall": true,
+     "print_frame_MPa": [
+      [
+       -95.22,
+       20.81,
+       1.11
+      ],
+      [
+       20.81,
+       -13.8,
+       1.81
+      ],
+      [
+       1.11,
+       1.81,
+       -9.75
+      ]
+     ]
+    },
+    "max_deflection_mm": 11.449
+   },
+   {
+    "face": 10,
+    "face_name": null,
+    "direction": [
+     0.0,
+     1.0,
+     -0.005
+    ],
+    "force_N": 30,
+    "sf_min": 0.43,
+    "at": [
+     96.9,
+     2.6,
+     9.1
+    ],
+    "layer": 46,
+    "mode": "bending/tension along the layers",
+    "detail": {
+     "terms": [
+      {
+       "what": "along the layers (in-layer von Mises)",
+       "stress_MPa": 80.64,
+       "strength_MPa": 35.0,
+       "ratio": 2.304,
+       "share": 0.99
+      },
+      {
+       "what": "pulling layers apart",
+       "stress_MPa": 0.0,
+       "strength_MPa": 31.0,
+       "ratio": 0.0,
+       "share": 0.0
+      },
+      {
+       "what": "crushing across layers",
+       "stress_MPa": 7.43,
+       "strength_MPa": 35.0,
+       "ratio": 0.212,
+       "share": 0.008
+      },
+      {
+       "what": "layers sliding (shear between layers)",
+       "stress_MPa": 2.16,
+       "strength_MPa": 26.0,
+       "ratio": 0.083,
+       "share": 0.001
+      }
+     ],
+     "FI": 5.3601,
+     "sf": 0.43,
+     "in_wall": true,
+     "print_frame_MPa": [
+      [
+       -79.91,
+       17.2,
+       1.74
+      ],
+      [
+       17.2,
+       -11.23,
+       1.28
+      ],
+      [
+       1.74,
+       1.28,
+       -7.43
+      ]
+     ]
+    },
+    "max_deflection_mm": 13.462
+   },
+   {
+    "face": 1,
+    "face_name": null,
+    "direction": [
+     0.0,
+     -1.0,
+     0.002
+    ],
+    "force_N": 30,
+    "sf_min": 0.64,
+    "at": [
+     96.9,
+     2.6,
+     9.1
+    ],
+    "layer": 46,
+    "mode": "bending/tension along the layers",
+    "detail": {
+     "terms": [
+      {
+       "what": "along the layers (in-layer von Mises)",
+       "stress_MPa": 54.11,
+       "strength_MPa": 35.0,
+       "ratio": 1.546,
+       "share": 0.986
+      },
+      {
+       "what": "pulling layers apart",
+       "stress_MPa": 5.25,
+       "strength_MPa": 31.0,
+       "ratio": 0.169,
+       "share": 0.012
+      },
+      {
+       "what": "crushing across layers",
+       "stress_MPa": -0.0,
+       "strength_MPa": 35.0,
+       "ratio": -0.0,
+       "share": 0.0
+      },
+      {
+       "what": "layers sliding (shear between layers)",
+       "stress_MPa": 1.89,
+       "strength_MPa": 26.0,
+       "ratio": 0.073,
+       "share": 0.002
+      }
+     ],
+     "FI": 2.424,
+     "sf": 0.64,
+     "in_wall": true,
+     "print_frame_MPa": [
+      [
+       53.55,
+       -11.83,
+       1.04
+      ],
+      [
+       -11.83,
+       7.88,
+       -1.57
+      ],
+      [
+       1.04,
+       -1.57,
+       5.25
+      ]
+     ]
+    },
+    "max_deflection_mm": 8.621
+   },
+   {
+    "face": 76,
+    "face_name": null,
+    "direction": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "force_N": 30,
+    "sf_min": 0.71,
+    "at": [
+     96.9,
+     2.6,
+     9.1
+    ],
+    "layer": 46,
+    "mode": "bending/tension along the layers",
+    "detail": {
+     "terms": [
+      {
+       "what": "along the layers (in-layer von Mises)",
+       "stress_MPa": 48.75,
+       "strength_MPa": 35.0,
+       "ratio": 1.393,
+       "share": 0.99
+      },
+      {
+       "what": "pulling layers apart",
+       "stress_MPa": 0.0,
+       "strength_MPa": 31.0,
+       "ratio": 0.0,
+       "share": 0.0
+      },
+      {
+       "what": "crushing across layers",
+       "stress_MPa": 4.58,
+       "strength_MPa": 35.0,
+       "ratio": 0.131,
+       "share": 0.009
+      },
+      {
+       "what": "layers sliding (shear between layers)",
+       "stress_MPa": 1.05,
+       "strength_MPa": 26.0,
+       "ratio": 0.041,
+       "share": 0.001
+      }
+     ],
+     "FI": 1.959,
+     "sf": 0.71,
+     "in_wall": true,
+     "print_frame_MPa": [
+      [
+       -48.3,
+       10.49,
+       0.33
+      ],
+      [
+       10.49,
+       -6.9,
+       1.0
+      ],
+      [
+       0.33,
+       1.0,
+       -4.58
+      ]
+     ]
+    },
+    "max_deflection_mm": 7.862
+   }
+  ]
+ },
+ "tradeoffs": [
+  {
+   "change": "as sliced",
+   "kind": "settings",
+   "walls": 5,
+   "infill": 0.2,
+   "sf_min": 0.24,
+   "by_group": {
+    "finger on top": 1.83,
+    "fist grip": 0.24
+   },
+   "pass": false,
+   "pass_by_group": {
+    "finger on top": false,
+    "fist grip": false
+   },
+   "grams": 26.6,
+   "minutes": 76.9,
+   "cost_from": "sliced"
+  },
+  {
+   "change": "4 walls",
+   "kind": "settings",
+   "walls": 4,
+   "infill": 0.2,
+   "sf_min": 0.22,
+   "by_group": {
+    "finger on top": 1.64,
+    "fist grip": 0.22
+   },
+   "pass": false,
+   "pass_by_group": {
+    "finger on top": false,
+    "fist grip": false
+   },
+   "grams": 25.7,
+   "minutes": 76.6,
+   "cost_from": "sliced"
+  },
+  {
+   "change": "6 walls",
+   "kind": "settings",
+   "walls": 6,
+   "infill": 0.2,
+   "sf_min": 0.25,
+   "by_group": {
+    "finger on top": 1.9,
+    "fist grip": 0.25
+   },
+   "pass": false,
+   "pass_by_group": {
+    "finger on top": false,
+    "fist grip": false
+   },
+   "grams": 30.3,
+   "minutes": 78.8,
+   "cost_from": "sliced"
+  },
+  {
+   "change": "7 walls",
+   "kind": "settings",
+   "walls": 7,
+   "infill": 0.2,
+   "sf_min": 0.25,
+   "by_group": {
+    "finger on top": 1.92,
+    "fist grip": 0.25
+   },
+   "pass": false,
+   "pass_by_group": {
+    "finger on top": false,
+    "fist grip": false
+   },
+   "grams": 32.1,
+   "minutes": 80.0,
+   "cost_from": "sliced"
+  },
+  {
+   "change": "9 walls",
+   "kind": "settings",
+   "walls": 9,
+   "infill": 0.2,
+   "sf_min": 0.25,
+   "by_group": {
+    "finger on top": 1.92,
+    "fist grip": 0.25
+   },
+   "pass": false,
+   "pass_by_group": {
+    "finger on top": false,
+    "fist grip": false
+   },
+   "grams": 35.6,
+   "minutes": 82.2,
+   "cost_from": "sliced"
+  },
+  {
+   "change": "25 % infill",
+   "kind": "settings",
+   "walls": 5,
+   "infill": 0.25,
+   "sf_min": 0.24,
+   "by_group": {
+    "finger on top": 1.84,
+    "fist grip": 0.24
+   },
+   "pass": false,
+   "pass_by_group": {
+    "finger on top": false,
+    "fist grip": false
+   },
+   "grams": 29.2,
+   "minutes": 83.4,
+   "cost_from": "sliced"
+  },
+  {
+   "change": "40 % infill",
+   "kind": "settings",
+   "walls": 5,
+   "infill": 0.4,
+   "sf_min": 0.25,
+   "by_group": {
+    "finger on top": 1.88,
+    "fist grip": 0.25
+   },
+   "pass": false,
+   "pass_by_group": {
+    "finger on top": false,
+    "fist grip": false
+   },
+   "grams": 31.7,
+   "minutes": 98.7,
+   "cost_from": "sliced"
+  },
+  {
+   "change": "filament PETG",
+   "kind": "filament",
+   "sf_min": 0.35,
+   "by_group": {
+    "finger on top": 2.66,
+    "fist grip": 0.35
+   },
+   "pass": false,
+   "pass_by_group": {
+    "finger on top": true,
+    "fist grip": false
+   },
+   "grams": 27.2,
+   "minutes": null,
+   "cost_from": "density ratio",
+   "note": "strengths only; the stiffer or softer part spreads load a little differently"
+  },
+  {
+   "change": "filament ASA",
+   "kind": "filament",
+   "sf_min": 0.26,
+   "by_group": {
+    "finger on top": 1.93,
+    "fist grip": 0.26
+   },
+   "pass": false,
+   "pass_by_group": {
+    "finger on top": false,
+    "fist grip": false
+   },
+   "grams": 23.0,
+   "minutes": null,
+   "cost_from": "density ratio",
+   "note": "strengths only; the stiffer or softer part spreads load a little differently"
+  },
+  {
+   "change": "filament PLA-CF",
+   "kind": "filament",
+   "sf_min": 0.26,
+   "by_group": {
+    "finger on top": 1.98,
+    "fist grip": 0.26
+   },
+   "pass": false,
+   "pass_by_group": {
+    "finger on top": false,
+    "fist grip": false
+   },
+   "grams": 26.2,
+   "minutes": null,
+   "cost_from": "density ratio",
+   "note": "strengths only; the stiffer or softer part spreads load a little differently"
+  },
+  {
+   "change": "filament PA-CF",
+   "kind": "filament",
+   "sf_min": 0.63,
+   "by_group": {
+    "finger on top": 4.79,
+    "fist grip": 0.63
+   },
+   "pass": false,
+   "pass_by_group": {
+    "finger on top": true,
+    "fist grip": false
+   },
+   "grams": null,
+   "minutes": null,
+   "cost_from": "density ratio",
+   "note": "strengths only; the stiffer or softer part spreads load a little differently"
+  }
+ ],
+ "recommendation": "finger on top: no tried setting reaches SF 2.0 (best: 7 walls, 1.92). Change the geometry where 'finger pressing hard' fails, around [96.9, 2.6, 9.1] (layer 46), or check the load is not overstated. fist grip: no tried setting reaches SF 2.0 (best: 6 walls, 0.25). Change the geometry where 'fist grip, leaning on it' fails, around [96.9, 2.6, 9.1] (layer 46), or check the load is not overstated.",
+ "checklist": [
+  {
+   "item": "printing",
+   "text": "footprint about 120 mm long; no warp concern from size"
+  },
+  {
+   "item": "install",
+   "text": "no install cases: add a 'screw' case for each countersink or insert (hand driver 1-2 N m)"
+  },
+  {
+   "item": "environment",
+   "text": "PLA softens about 55 C; creep high - avoid constant load and hot cars"
+  },
+  {
+   "item": "layer direction",
+   "text": "declared cases load the part along its layers"
+  },
+  {
+   "item": "misuse",
+   "text": "the sweep's worst unlisted case is in 'surprises'"
+  }
+ ],
+ "warnings": [],
+ "orientation": {
+  "candidates": [
+   {
+    "label": "as sliced",
+    "also": [
+     "about the strongest for finger on top",
+     "about the strongest with no more support than now for finger on top",
+     "about the strongest for fist grip",
+     "about the strongest with no more support than now for fist grip",
+     "about the strongest with datasheet layer bonding"
+    ],
+    "up": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "describe": "part +z up",
+    "tilt_deg": 0.0,
+    "sf_min": 0.24,
+    "sf_weak": 0.24,
+    "by_group": {
+     "finger on top": 1.83,
+     "fist grip": 0.24
+    },
+    "by_group_weak": {
+     "finger on top": 1.82,
+     "fist grip": 0.24
+    },
+    "through_layers": 0,
+    "through_layers_weak": 0,
+    "n_cases": 5,
+    "pass": false,
+    "height_mm": 10.0,
+    "footprint_mm": [
+     121.8,
+     23.7
+    ],
+    "fits": true,
+    "bed_mm2": 807.0,
+    "on_edge": false,
+    "support_area_mm2": 101.0,
+    "support_cm3": 0.0,
+    "support_on": []
+   },
+   {
+    "label": "part x axis up",
+    "also": [],
+    "up": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "describe": "part +x up",
+    "tilt_deg": 90.0,
+    "sf_min": 0.21,
+    "sf_weak": 0.11,
+    "by_group": {
+     "finger on top": 1.77,
+     "fist grip": 0.21
+    },
+    "by_group_weak": {
+     "finger on top": 1.27,
+     "fist grip": 0.11
+    },
+    "through_layers": 5,
+    "through_layers_weak": 5,
+    "n_cases": 5,
+    "pass": false,
+    "height_mm": 120.0,
+    "footprint_mm": [
+     26.3,
+     10.0
+    ],
+    "fits": true,
+    "bed_mm2": 18.0,
+    "on_edge": true,
+    "support_area_mm2": 55.0,
+    "support_cm3": 0.1,
+    "support_on": []
+   },
+   {
+    "label": "part y axis up",
+    "also": [],
+    "up": [
+     -0.0,
+     -1.0,
+     -0.0
+    ],
+    "describe": "part -y up",
+    "tilt_deg": 90.0,
+    "sf_min": 0.24,
+    "sf_weak": 0.19,
+    "by_group": {
+     "finger on top": 1.84,
+     "fist grip": 0.24
+    },
+    "by_group_weak": {
+     "finger on top": 1.56,
+     "fist grip": 0.19
+    },
+    "through_layers": 0,
+    "through_layers_weak": 5,
+    "n_cases": 5,
+    "pass": false,
+    "height_mm": 26.3,
+    "footprint_mm": [
+     120.0,
+     10.0
+    ],
+    "fits": true,
+    "bed_mm2": 333.0,
+    "on_edge": false,
+    "support_area_mm2": 431.0,
+    "support_cm3": 5.1,
+    "support_on": []
+   },
+   {
+    "label": "tilted 45 deg about the bed's x axis",
+    "also": [],
+    "up": [
+     0.0,
+     -0.707,
+     0.707
+    ],
+    "describe": "part [0.00, -0.71, 0.71] up",
+    "tilt_deg": 45.0,
+    "sf_min": 0.24,
+    "sf_weak": 0.22,
+    "by_group": {
+     "finger on top": 1.81,
+     "fist grip": 0.24
+    },
+    "by_group_weak": {
+     "finger on top": 1.67,
+     "fist grip": 0.22
+    },
+    "through_layers": 0,
+    "through_layers_weak": 0,
+    "n_cases": 5,
+    "pass": false,
+    "height_mm": 24.5,
+    "footprint_mm": [
+     121.3,
+     21.7
+    ],
+    "fits": true,
+    "bed_mm2": 105.0,
+    "on_edge": false,
+    "support_area_mm2": 120.0,
+    "support_cm3": 0.4,
+    "support_on": []
+   },
+   {
+    "label": "tilted 45 deg about the bed's x axis, other way",
+    "also": [],
+    "up": [
+     -0.0,
+     -0.707,
+     -0.707
+    ],
+    "describe": "part [-0.00, -0.71, -0.71] up",
+    "tilt_deg": 45.0,
+    "sf_min": 0.24,
+    "sf_weak": 0.23,
+    "by_group": {
+     "finger on top": 1.85,
+     "fist grip": 0.24
+    },
+    "by_group_weak": {
+     "finger on top": 1.73,
+     "fist grip": 0.23
+    },
+    "through_layers": 0,
+    "through_layers_weak": 0,
+    "n_cases": 5,
+    "pass": false,
+    "height_mm": 24.0,
+    "footprint_mm": [
+     121.4,
+     22.0
+    ],
+    "fits": true,
+    "bed_mm2": 101.0,
+    "on_edge": false,
+    "support_area_mm2": 151.0,
+    "support_cm3": 0.5,
+    "support_on": []
+   },
+   {
+    "label": "tilted 45 deg about the bed's y axis",
+    "also": [],
+    "up": [
+     0.707,
+     0.0,
+     0.707
+    ],
+    "describe": "part [0.71, 0.00, 0.71] up",
+    "tilt_deg": 45.0,
+    "sf_min": 0.23,
+    "sf_weak": 0.13,
+    "by_group": {
+     "finger on top": 1.83,
+     "fist grip": 0.23
+    },
+    "by_group_weak": {
+     "finger on top": 1.23,
+     "fist grip": 0.13
+    },
+    "through_layers": 5,
+    "through_layers_weak": 5,
+    "n_cases": 5,
+    "pass": false,
+    "height_mm": 91.9,
+    "footprint_mm": [
+     93.5,
+     23.8
+    ],
+    "fits": true,
+    "bed_mm2": 0.0,
+    "on_edge": true,
+    "support_area_mm2": 7.0,
+    "support_cm3": 0.3,
+    "support_on": []
+   },
+   {
+    "label": "tilted 45 deg about the bed's y axis, other way",
+    "also": [],
+    "up": [
+     0.707,
+     -0.0,
+     -0.707
+    ],
+    "describe": "part [0.71, -0.00, -0.71] up",
+    "tilt_deg": 45.0,
+    "sf_min": 0.23,
+    "sf_weak": 0.13,
+    "by_group": {
+     "finger on top": 1.82,
+     "fist grip": 0.23
+    },
+    "by_group_weak": {
+     "finger on top": 1.24,
+     "fist grip": 0.13
+    },
+    "through_layers": 5,
+    "through_layers_weak": 5,
+    "n_cases": 5,
+    "pass": false,
+    "height_mm": 91.4,
+    "footprint_mm": [
+     94.1,
+     23.7
+    ],
+    "fits": true,
+    "bed_mm2": 1.0,
+    "on_edge": true,
+    "support_area_mm2": 19.0,
+    "support_cm3": 0.5,
+    "support_on": []
+   }
+  ],
+  "map": [
+   {
+    "up": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.24,
+    "g": {
+     "finger on top": 1.83,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.82,
+     "fist grip": 0.24
+    },
+    "support_cm3": 0.0,
+    "fits": true
+   },
+   {
+    "up": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "sf": 0.21,
+    "sf_weak": 0.11,
+    "g": {
+     "finger on top": 1.77,
+     "fist grip": 0.21
+    },
+    "gw": {
+     "finger on top": 1.27,
+     "fist grip": 0.11
+    },
+    "support_cm3": 0.1,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.0,
+     -1.0,
+     -0.0
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.19,
+    "g": {
+     "finger on top": 1.84,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.56,
+     "fist grip": 0.19
+    },
+    "support_cm3": 5.1,
+    "fits": true
+   },
+   {
+    "up": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.24,
+    "g": {
+     "finger on top": 1.83,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.82,
+     "fist grip": 0.24
+    },
+    "support_cm3": 0.0,
+    "fits": true
+   },
+   {
+    "up": [
+     0.0,
+     -0.707,
+     0.707
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.22,
+    "g": {
+     "finger on top": 1.81,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.67,
+     "fist grip": 0.22
+    },
+    "support_cm3": 0.4,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.0,
+     -0.707,
+     -0.707
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.23,
+    "g": {
+     "finger on top": 1.85,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.73,
+     "fist grip": 0.23
+    },
+    "support_cm3": 0.5,
+    "fits": true
+   },
+   {
+    "up": [
+     0.707,
+     0.0,
+     0.707
+    ],
+    "sf": 0.23,
+    "sf_weak": 0.13,
+    "g": {
+     "finger on top": 1.83,
+     "fist grip": 0.23
+    },
+    "gw": {
+     "finger on top": 1.23,
+     "fist grip": 0.13
+    },
+    "support_cm3": 0.3,
+    "fits": true
+   },
+   {
+    "up": [
+     0.707,
+     -0.0,
+     -0.707
+    ],
+    "sf": 0.23,
+    "sf_weak": 0.13,
+    "g": {
+     "finger on top": 1.82,
+     "fist grip": 0.23
+    },
+    "gw": {
+     "finger on top": 1.24,
+     "fist grip": 0.13
+    },
+    "support_cm3": 0.5,
+    "fits": true
+   },
+   {
+    "up": [
+     0.035,
+     -0.089,
+     0.995
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.23,
+    "g": {
+     "finger on top": 1.82,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.81,
+     "fist grip": 0.23
+    },
+    "support_cm3": 2.2,
+    "fits": true
+   },
+   {
+    "up": [
+     0.148,
+     -0.073,
+     -0.986
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.22,
+    "g": {
+     "finger on top": 1.83,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.72,
+     "fist grip": 0.22
+    },
+    "support_cm3": 7.3,
+    "fits": true
+   },
+   {
+    "up": [
+     0.204,
+     0.059,
+     0.977
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.22,
+    "g": {
+     "finger on top": 1.83,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.7,
+     "fist grip": 0.22
+    },
+    "support_cm3": 9.6,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.13,
+     -0.214,
+     0.968
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.23,
+    "g": {
+     "finger on top": 1.82,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.79,
+     "fist grip": 0.23
+    },
+    "support_cm3": 4.8,
+    "fits": true
+   },
+   {
+    "up": [
+     0.055,
+     -0.278,
+     -0.959
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.23,
+    "g": {
+     "finger on top": 1.84,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.77,
+     "fist grip": 0.23
+    },
+    "support_cm3": 4.4,
+    "fits": true
+   },
+   {
+    "up": [
+     0.252,
+     -0.185,
+     0.95
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.2,
+    "g": {
+     "finger on top": 1.83,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.57,
+     "fist grip": 0.2
+    },
+    "support_cm3": 12.2,
+    "fits": true
+   },
+   {
+    "up": [
+     0.337,
+     0.037,
+     -0.941
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.19,
+    "g": {
+     "finger on top": 1.83,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.52,
+     "fist grip": 0.19
+    },
+    "support_cm3": 14.9,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.24,
+     -0.273,
+     -0.932
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.22,
+    "g": {
+     "finger on top": 1.84,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.73,
+     "fist grip": 0.22
+    },
+    "support_cm3": 10.9,
+    "fits": true
+   },
+   {
+    "up": [
+     0.008,
+     -0.385,
+     0.923
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.23,
+    "g": {
+     "finger on top": 1.81,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.78,
+     "fist grip": 0.23
+    },
+    "support_cm3": 2.8,
+    "fits": true
+   },
+   {
+    "up": [
+     0.281,
+     -0.294,
+     -0.914
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.19,
+    "g": {
+     "finger on top": 1.84,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.49,
+     "fist grip": 0.19
+    },
+    "support_cm3": 14.1,
+    "fits": true
+   },
+   {
+    "up": [
+     0.425,
+     -0.028,
+     0.905
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.17,
+    "g": {
+     "finger on top": 1.84,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.41,
+     "fist grip": 0.17
+    },
+    "support_cm3": 18.1,
+    "fits": true
+   },
+   {
+    "up": [
+     0.348,
+     0.278,
+     -0.895
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.2,
+    "g": {
+     "finger on top": 1.82,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.58,
+     "fist grip": 0.2
+    },
+    "support_cm3": 14.8,
+    "fits": true
+   },
+   {
+    "up": [
+     0.071,
+     0.457,
+     0.886
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.24,
+    "g": {
+     "finger on top": 1.85,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.84,
+     "fist grip": 0.24
+    },
+    "support_cm3": 3.8,
+    "fits": true
+   },
+   {
+    "up": [
+     0.266,
+     -0.4,
+     0.877
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.18,
+    "g": {
+     "finger on top": 1.82,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.49,
+     "fist grip": 0.18
+    },
+    "support_cm3": 13.7,
+    "fits": true
+   },
+   {
+    "up": [
+     0.482,
+     -0.119,
+     -0.868
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.16,
+    "g": {
+     "finger on top": 1.84,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.33,
+     "fist grip": 0.16
+    },
+    "support_cm3": 19.2,
+    "fits": true
+   },
+   {
+    "up": [
+     0.449,
+     0.245,
+     0.859
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.18,
+    "g": {
+     "finger on top": 1.85,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.45,
+     "fist grip": 0.18
+    },
+    "support_cm3": 18.0,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.17,
+     -0.498,
+     0.85
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.23,
+    "g": {
+     "finger on top": 1.81,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.8,
+     "fist grip": 0.23
+    },
+    "support_cm3": 6.0,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.217,
+     0.496,
+     0.841
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.19,
+    "g": {
+     "finger on top": 1.85,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.51,
+     "fist grip": 0.19
+    },
+    "support_cm3": 4.4,
+    "fits": true
+   },
+   {
+    "up": [
+     0.507,
+     -0.225,
+     0.832
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.15,
+    "g": {
+     "finger on top": 1.83,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.3,
+     "fist grip": 0.15
+    },
+    "support_cm3": 1.0,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.539,
+     -0.181,
+     0.823
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.16,
+    "g": {
+     "finger on top": 1.83,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.35,
+     "fist grip": 0.16
+    },
+    "support_cm3": 1.5,
+    "fits": true
+   },
+   {
+    "up": [
+     0.281,
+     0.509,
+     0.814
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.23,
+    "g": {
+     "finger on top": 1.85,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.75,
+     "fist grip": 0.23
+    },
+    "support_cm3": 2.6,
+    "fits": true
+   },
+   {
+    "up": [
+     0.139,
+     -0.577,
+     0.805
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.2,
+    "g": {
+     "finger on top": 1.82,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.56,
+     "fist grip": 0.2
+    },
+    "support_cm3": 1.6,
+    "fits": true
+   },
+   {
+    "up": [
+     0.503,
+     -0.338,
+     -0.795
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.15,
+    "g": {
+     "finger on top": 1.84,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.27,
+     "fist grip": 0.15
+    },
+    "support_cm3": 1.2,
+    "fits": true
+   },
+   {
+    "up": [
+     0.611,
+     0.092,
+     0.786
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.15,
+    "g": {
+     "finger on top": 1.84,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.27,
+     "fist grip": 0.15
+    },
+    "support_cm3": 0.8,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.395,
+     -0.489,
+     0.777
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.2,
+    "g": {
+     "finger on top": 1.81,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.58,
+     "fist grip": 0.2
+    },
+    "support_cm3": 3.4,
+    "fits": true
+   },
+   {
+    "up": [
+     0.04,
+     -0.639,
+     -0.768
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.22,
+    "g": {
+     "finger on top": 1.85,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.7,
+     "fist grip": 0.22
+    },
+    "support_cm3": 0.9,
+    "fits": true
+   },
+   {
+    "up": [
+     0.469,
+     -0.452,
+     0.759
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.15,
+    "g": {
+     "finger on top": 1.82,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.29,
+     "fist grip": 0.15
+    },
+    "support_cm3": 2.2,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.661,
+     0.017,
+     0.75
+    ],
+    "sf": 0.23,
+    "sf_weak": 0.14,
+    "g": {
+     "finger on top": 1.83,
+     "fist grip": 0.23
+    },
+    "gw": {
+     "finger on top": 1.24,
+     "fist grip": 0.14
+    },
+    "support_cm3": 0.5,
+    "fits": true
+   },
+   {
+    "up": [
+     0.507,
+     0.441,
+     0.741
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.18,
+    "g": {
+     "finger on top": 1.85,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.44,
+     "fist grip": 0.18
+    },
+    "support_cm3": 2.7,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.077,
+     -0.677,
+     0.732
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.23,
+    "g": {
+     "finger on top": 1.81,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.78,
+     "fist grip": 0.23
+    },
+    "support_cm3": 0.8,
+    "fits": true
+   },
+   {
+    "up": [
+     0.406,
+     -0.559,
+     -0.723
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.15,
+    "g": {
+     "finger on top": 1.85,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.3,
+     "fist grip": 0.15
+    },
+    "support_cm3": 2.8,
+    "fits": true
+   },
+   {
+    "up": [
+     0.686,
+     -0.14,
+     0.714
+    ],
+    "sf": 0.23,
+    "sf_weak": 0.13,
+    "g": {
+     "finger on top": 1.83,
+     "fist grip": 0.23
+    },
+    "gw": {
+     "finger on top": 1.23,
+     "fist grip": 0.13
+    },
+    "support_cm3": 0.1,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.608,
+     -0.365,
+     0.705
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.16,
+    "g": {
+     "finger on top": 1.82,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.33,
+     "fist grip": 0.16
+    },
+    "support_cm3": 1.2,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.204,
+     -0.689,
+     -0.695
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.24,
+    "g": {
+     "finger on top": 1.85,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.84,
+     "fist grip": 0.24
+    },
+    "support_cm3": 1.9,
+    "fits": true
+   },
+   {
+    "up": [
+     0.319,
+     -0.654,
+     0.686
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.16,
+    "g": {
+     "finger on top": 1.82,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.37,
+     "fist grip": 0.16
+    },
+    "support_cm3": 2.4,
+    "fits": true
+   },
+   {
+    "up": [
+     0.684,
+     -0.27,
+     -0.677
+    ],
+    "sf": 0.23,
+    "sf_weak": 0.13,
+    "g": {
+     "finger on top": 1.83,
+     "fist grip": 0.23
+    },
+    "gw": {
+     "finger on top": 1.23,
+     "fist grip": 0.13
+    },
+    "support_cm3": 0.2,
+    "fits": true
+   },
+   {
+    "up": [
+     0.695,
+     0.266,
+     0.668
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.14,
+    "g": {
+     "finger on top": 1.85,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.24,
+     "fist grip": 0.14
+    },
+    "support_cm3": 1.5,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.336,
+     -0.673,
+     0.659
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.22,
+    "g": {
+     "finger on top": 1.81,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.7,
+     "fist grip": 0.22
+    },
+    "support_cm3": 2.2,
+    "fits": true
+   },
+   {
+    "up": [
+     0.209,
+     -0.731,
+     -0.65
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.18,
+    "g": {
+     "finger on top": 1.86,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.45,
+     "fist grip": 0.18
+    },
+    "support_cm3": 2.3,
+    "fits": true
+   },
+   {
+    "up": [
+     0.654,
+     -0.402,
+     0.641
+    ],
+    "sf": 0.23,
+    "sf_weak": 0.13,
+    "g": {
+     "finger on top": 1.82,
+     "fist grip": 0.23
+    },
+    "gw": {
+     "finger on top": 1.24,
+     "fist grip": 0.13
+    },
+    "support_cm3": 0.1,
+    "fits": true
+   },
+   {
+    "up": [
+     0.761,
+     0.147,
+     -0.632
+    ],
+    "sf": 0.23,
+    "sf_weak": 0.13,
+    "g": {
+     "finger on top": 1.82,
+     "fist grip": 0.23
+    },
+    "gw": {
+     "finger on top": 1.24,
+     "fist grip": 0.13
+    },
+    "support_cm3": 0.7,
+    "fits": true
+   },
+   {
+    "up": [
+     0.466,
+     0.628,
+     0.623
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.2,
+    "g": {
+     "finger on top": 1.85,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.54,
+     "fist grip": 0.2
+    },
+    "support_cm3": 4.0,
+    "fits": true
+   },
+   {
+    "up": [
+     0.081,
+     -0.785,
+     0.614
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.2,
+    "g": {
+     "finger on top": 1.81,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.53,
+     "fist grip": 0.2
+    },
+    "support_cm3": 1.2,
+    "fits": true
+   },
+   {
+    "up": [
+     0.596,
+     -0.529,
+     -0.605
+    ],
+    "sf": 0.23,
+    "sf_weak": 0.13,
+    "g": {
+     "finger on top": 1.84,
+     "fist grip": 0.23
+    },
+    "gw": {
+     "finger on top": 1.22,
+     "fist grip": 0.13
+    },
+    "support_cm3": 0.4,
+    "fits": true
+   },
+   {
+    "up": [
+     0.803,
+     0.013,
+     0.595
+    ],
+    "sf": 0.23,
+    "sf_weak": 0.12,
+    "g": {
+     "finger on top": 1.82,
+     "fist grip": 0.23
+    },
+    "gw": {
+     "finger on top": 1.23,
+     "fist grip": 0.12
+    },
+    "support_cm3": 0.2,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.589,
+     -0.557,
+     0.586
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.17,
+    "g": {
+     "finger on top": 1.82,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.38,
+     "fist grip": 0.17
+    },
+    "support_cm3": 1.2,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.059,
+     -0.814,
+     -0.577
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.23,
+    "g": {
+     "finger on top": 1.85,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.77,
+     "fist grip": 0.23
+    },
+    "support_cm3": 0.9,
+    "fits": true
+   },
+   {
+    "up": [
+     0.511,
+     -0.645,
+     0.568
+    ],
+    "sf": 0.23,
+    "sf_weak": 0.14,
+    "g": {
+     "finger on top": 1.82,
+     "fist grip": 0.23
+    },
+    "gw": {
+     "finger on top": 1.25,
+     "fist grip": 0.14
+    },
+    "support_cm3": 1.9,
+    "fits": true
+   },
+   {
+    "up": [
+     0.819,
+     -0.132,
+     -0.559
+    ],
+    "sf": 0.22,
+    "sf_weak": 0.12,
+    "g": {
+     "finger on top": 1.81,
+     "fist grip": 0.22
+    },
+    "gw": {
+     "finger on top": 1.28,
+     "fist grip": 0.12
+    },
+    "support_cm3": 0.1,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.698,
+     -0.459,
+     -0.55
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.15,
+    "g": {
+     "finger on top": 1.85,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.27,
+     "fist grip": 0.15
+    },
+    "support_cm3": 1.5,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.205,
+     -0.816,
+     0.541
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.23,
+    "g": {
+     "finger on top": 1.81,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.81,
+     "fist grip": 0.23
+    },
+    "support_cm3": 1.8,
+    "fits": true
+   },
+   {
+    "up": [
+     0.402,
+     -0.745,
+     -0.532
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.15,
+    "g": {
+     "finger on top": 1.85,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.27,
+     "fist grip": 0.15
+    },
+    "support_cm3": 2.7,
+    "fits": true
+   },
+   {
+    "up": [
+     0.805,
+     -0.28,
+     0.523
+    ],
+    "sf": 0.22,
+    "sf_weak": 0.11,
+    "g": {
+     "finger on top": 1.8,
+     "fist grip": 0.22
+    },
+    "gw": {
+     "finger on top": 1.29,
+     "fist grip": 0.11
+    },
+    "support_cm3": 0.0,
+    "fits": true
+   },
+   {
+    "up": [
+     0.788,
+     0.34,
+     -0.514
+    ],
+    "sf": 0.23,
+    "sf_weak": 0.13,
+    "g": {
+     "finger on top": 1.82,
+     "fist grip": 0.23
+    },
+    "gw": {
+     "finger on top": 1.24,
+     "fist grip": 0.13
+    },
+    "support_cm3": 1.8,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.354,
+     -0.788,
+     -0.505
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.23,
+    "g": {
+     "finger on top": 1.85,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.74,
+     "fist grip": 0.23
+    },
+    "support_cm3": 2.8,
+    "fits": true
+   },
+   {
+    "up": [
+     0.273,
+     -0.825,
+     0.495
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.16,
+    "g": {
+     "finger on top": 1.82,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.37,
+     "fist grip": 0.16
+    },
+    "support_cm3": 2.6,
+    "fits": true
+   },
+   {
+    "up": [
+     0.763,
+     -0.426,
+     -0.486
+    ],
+    "sf": 0.22,
+    "sf_weak": 0.12,
+    "g": {
+     "finger on top": 1.81,
+     "fist grip": 0.22
+    },
+    "gw": {
+     "finger on top": 1.28,
+     "fist grip": 0.12
+    },
+    "support_cm3": 0.1,
+    "fits": true
+   },
+   {
+    "up": [
+     0.855,
+     0.202,
+     0.477
+    ],
+    "sf": 0.23,
+    "sf_weak": 0.12,
+    "g": {
+     "finger on top": 1.83,
+     "fist grip": 0.23
+    },
+    "gw": {
+     "finger on top": 1.23,
+     "fist grip": 0.12
+    },
+    "support_cm3": 0.8,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.497,
+     -0.731,
+     0.468
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.19,
+    "g": {
+     "finger on top": 1.82,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.53,
+     "fist grip": 0.19
+    },
+    "support_cm3": 3.7,
+    "fits": true
+   },
+   {
+    "up": [
+     0.128,
+     -0.879,
+     -0.459
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.19,
+    "g": {
+     "finger on top": 1.85,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.51,
+     "fist grip": 0.19
+    },
+    "support_cm3": 8.7,
+    "fits": true
+   },
+   {
+    "up": [
+     0.692,
+     -0.565,
+     0.45
+    ],
+    "sf": 0.22,
+    "sf_weak": 0.12,
+    "g": {
+     "finger on top": 1.8,
+     "fist grip": 0.22
+    },
+    "gw": {
+     "finger on top": 1.27,
+     "fist grip": 0.12
+    },
+    "support_cm3": 0.1,
+    "fits": true
+   },
+   {
+    "up": [
+     0.896,
+     0.051,
+     -0.441
+    ],
+    "sf": 0.22,
+    "sf_weak": 0.11,
+    "g": {
+     "finger on top": 1.79,
+     "fist grip": 0.22
+    },
+    "gw": {
+     "finger on top": 1.32,
+     "fist grip": 0.11
+    },
+    "support_cm3": 0.2,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.629,
+     -0.646,
+     -0.432
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.17,
+    "g": {
+     "finger on top": 1.85,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.36,
+     "fist grip": 0.17
+    },
+    "support_cm3": 3.1,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.028,
+     -0.906,
+     0.423
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.21,
+    "g": {
+     "finger on top": 1.82,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.61,
+     "fist grip": 0.21
+    },
+    "support_cm3": 5.0,
+    "fits": true
+   },
+   {
+    "up": [
+     0.594,
+     -0.69,
+     -0.414
+    ],
+    "sf": 0.23,
+    "sf_weak": 0.13,
+    "g": {
+     "finger on top": 1.83,
+     "fist grip": 0.23
+    },
+    "gw": {
+     "finger on top": 1.22,
+     "fist grip": 0.13
+    },
+    "support_cm3": 0.3,
+    "fits": true
+   },
+   {
+    "up": [
+     0.908,
+     -0.108,
+     0.405
+    ],
+    "sf": 0.22,
+    "sf_weak": 0.11,
+    "g": {
+     "finger on top": 1.79,
+     "fist grip": 0.22
+    },
+    "gw": {
+     "finger on top": 1.31,
+     "fist grip": 0.11
+    },
+    "support_cm3": 0.1,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.746,
+     -0.536,
+     0.395
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.14,
+    "g": {
+     "finger on top": 1.82,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.27,
+     "fist grip": 0.14
+    },
+    "support_cm3": 3.7,
+    "fits": true
+   },
+   {
+    "up": [
+     0.188,
+     0.903,
+     0.386
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.24,
+    "g": {
+     "finger on top": 1.85,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.84,
+     "fist grip": 0.24
+    },
+    "support_cm3": 6.2,
+    "fits": true
+   },
+   {
+    "up": [
+     0.473,
+     -0.796,
+     0.377
+    ],
+    "sf": 0.23,
+    "sf_weak": 0.14,
+    "g": {
+     "finger on top": 1.82,
+     "fist grip": 0.23
+    },
+    "gw": {
+     "finger on top": 1.25,
+     "fist grip": 0.14
+    },
+    "support_cm3": 1.6,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.89,
+     0.269,
+     0.368
+    ],
+    "sf": 0.21,
+    "sf_weak": 0.11,
+    "g": {
+     "finger on top": 1.78,
+     "fist grip": 0.21
+    },
+    "gw": {
+     "finger on top": 1.3,
+     "fist grip": 0.11
+    },
+    "support_cm3": 0.1,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.841,
+     -0.405,
+     -0.359
+    ],
+    "sf": 0.23,
+    "sf_weak": 0.13,
+    "g": {
+     "finger on top": 1.84,
+     "fist grip": 0.23
+    },
+    "gw": {
+     "finger on top": 1.22,
+     "fist grip": 0.13
+    },
+    "support_cm3": 3.9,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.348,
+     -0.87,
+     0.35
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.23,
+    "g": {
+     "finger on top": 1.82,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.74,
+     "fist grip": 0.23
+    },
+    "support_cm3": 8.2,
+    "fits": true
+   },
+   {
+    "up": [
+     0.332,
+     -0.879,
+     -0.341
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.15,
+    "g": {
+     "finger on top": 1.85,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.3,
+     "fist grip": 0.15
+    },
+    "support_cm3": 14.6,
+    "fits": true
+   },
+   {
+    "up": [
+     0.842,
+     -0.426,
+     0.332
+    ],
+    "sf": 0.21,
+    "sf_weak": 0.11,
+    "g": {
+     "finger on top": 1.78,
+     "fist grip": 0.21
+    },
+    "gw": {
+     "finger on top": 1.29,
+     "fist grip": 0.11
+    },
+    "support_cm3": 0.1,
+    "fits": true
+   },
+   {
+    "up": [
+     0.911,
+     0.256,
+     -0.323
+    ],
+    "sf": 0.22,
+    "sf_weak": 0.12,
+    "g": {
+     "finger on top": 1.8,
+     "fist grip": 0.22
+    },
+    "gw": {
+     "finger on top": 1.28,
+     "fist grip": 0.12
+    },
+    "support_cm3": 1.1,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.501,
+     -0.807,
+     -0.314
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.2,
+    "g": {
+     "finger on top": 1.85,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.55,
+     "fist grip": 0.2
+    },
+    "support_cm3": 2.8,
+    "fits": true
+   },
+   {
+    "up": [
+     0.176,
+     -0.936,
+     0.305
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.17,
+    "g": {
+     "finger on top": 1.83,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.41,
+     "fist grip": 0.17
+    },
+    "support_cm3": 11.5,
+    "fits": true
+   },
+   {
+    "up": [
+     0.764,
+     -0.573,
+     -0.295
+    ],
+    "sf": 0.22,
+    "sf_weak": 0.11,
+    "g": {
+     "finger on top": 1.8,
+     "fist grip": 0.22
+    },
+    "gw": {
+     "finger on top": 1.32,
+     "fist grip": 0.11
+    },
+    "support_cm3": 0.1,
+    "fits": true
+   },
+   {
+    "up": [
+     0.953,
+     0.094,
+     0.286
+    ],
+    "sf": 0.22,
+    "sf_weak": 0.11,
+    "g": {
+     "finger on top": 1.79,
+     "fist grip": 0.22
+    },
+    "gw": {
+     "finger on top": 1.32,
+     "fist grip": 0.11
+    },
+    "support_cm3": 0.1,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.641,
+     -0.715,
+     0.277
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.17,
+    "g": {
+     "finger on top": 1.83,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.37,
+     "fist grip": 0.17
+    },
+    "support_cm3": 3.5,
+    "fits": true
+   },
+   {
+    "up": [
+     0.011,
+     -0.963,
+     -0.268
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.2,
+    "g": {
+     "finger on top": 1.85,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.59,
+     "fist grip": 0.2
+    },
+    "support_cm3": 5.6,
+    "fits": true
+   },
+   {
+    "up": [
+     0.66,
+     -0.705,
+     0.259
+    ],
+    "sf": 0.22,
+    "sf_weak": 0.12,
+    "g": {
+     "finger on top": 1.81,
+     "fist grip": 0.22
+    },
+    "gw": {
+     "finger on top": 1.26,
+     "fist grip": 0.12
+    },
+    "support_cm3": 0.1,
+    "fits": true
+   },
+   {
+    "up": [
+     0.965,
+     -0.074,
+     -0.25
+    ],
+    "sf": 0.21,
+    "sf_weak": 0.11,
+    "g": {
+     "finger on top": 1.77,
+     "fist grip": 0.21
+    },
+    "gw": {
+     "finger on top": 1.28,
+     "fist grip": 0.11
+    },
+    "support_cm3": 0.2,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.764,
+     -0.599,
+     -0.241
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.14,
+    "g": {
+     "finger on top": 1.85,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.25,
+     "fist grip": 0.14
+    },
+    "support_cm3": 4.2,
+    "fits": true
+   },
+   {
+    "up": [
+     0.159,
+     0.96,
+     -0.232
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.23,
+    "g": {
+     "finger on top": 1.82,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.76,
+     "fist grip": 0.23
+    },
+    "support_cm3": 4.3,
+    "fits": true
+   },
+   {
+    "up": [
+     0.532,
+     -0.817,
+     -0.223
+    ],
+    "sf": 0.23,
+    "sf_weak": 0.13,
+    "g": {
+     "finger on top": 1.84,
+     "fist grip": 0.23
+    },
+    "gw": {
+     "finger on top": 1.22,
+     "fist grip": 0.13
+    },
+    "support_cm3": 1.9,
+    "fits": true
+   },
+   {
+    "up": [
+     0.946,
+     -0.243,
+     0.214
+    ],
+    "sf": 0.21,
+    "sf_weak": 0.1,
+    "g": {
+     "finger on top": 1.76,
+     "fist grip": 0.21
+    },
+    "gw": {
+     "finger on top": 1.25,
+     "fist grip": 0.1
+    },
+    "support_cm3": 0.1,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.864,
+     -0.461,
+     0.205
+    ],
+    "sf": 0.23,
+    "sf_weak": 0.13,
+    "g": {
+     "finger on top": 1.82,
+     "fist grip": 0.23
+    },
+    "gw": {
+     "finger on top": 1.23,
+     "fist grip": 0.13
+    },
+    "support_cm3": 4.6,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.326,
+     -0.925,
+     -0.195
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.23,
+    "g": {
+     "finger on top": 1.84,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.79,
+     "fist grip": 0.23
+    },
+    "support_cm3": 7.8,
+    "fits": true
+   },
+   {
+    "up": [
+     0.385,
+     -0.904,
+     0.186
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.14,
+    "g": {
+     "finger on top": 1.83,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.27,
+     "fist grip": 0.14
+    },
+    "support_cm3": 16.1,
+    "fits": true
+   },
+   {
+    "up": [
+     0.896,
+     -0.407,
+     -0.177
+    ],
+    "sf": 0.21,
+    "sf_weak": 0.11,
+    "g": {
+     "finger on top": 1.77,
+     "fist grip": 0.21
+    },
+    "gw": {
+     "finger on top": 1.26,
+     "fist grip": 0.11
+    },
+    "support_cm3": 0.1,
+    "fits": true
+   },
+   {
+    "up": [
+     0.937,
+     0.305,
+     0.168
+    ],
+    "sf": 0.22,
+    "sf_weak": 0.12,
+    "g": {
+     "finger on top": 1.81,
+     "fist grip": 0.22
+    },
+    "gw": {
+     "finger on top": 1.27,
+     "fist grip": 0.12
+    },
+    "support_cm3": 1.6,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.486,
+     -0.86,
+     0.159
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.2,
+    "g": {
+     "finger on top": 1.83,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.58,
+     "fist grip": 0.2
+    },
+    "support_cm3": 9.2,
+    "fits": true
+   },
+   {
+    "up": [
+     0.223,
+     -0.963,
+     -0.15
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.16,
+    "g": {
+     "finger on top": 1.85,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.38,
+     "fist grip": 0.16
+    },
+    "support_cm3": 13.0,
+    "fits": true
+   },
+   {
+    "up": [
+     0.816,
+     -0.561,
+     0.141
+    ],
+    "sf": 0.21,
+    "sf_weak": 0.11,
+    "g": {
+     "finger on top": 1.78,
+     "fist grip": 0.21
+    },
+    "gw": {
+     "finger on top": 1.28,
+     "fist grip": 0.11
+    },
+    "support_cm3": 0.1,
+    "fits": true
+   },
+   {
+    "up": [
+     0.982,
+     0.138,
+     -0.132
+    ],
+    "sf": 0.21,
+    "sf_weak": 0.11,
+    "g": {
+     "finger on top": 1.78,
+     "fist grip": 0.21
+    },
+    "gw": {
+     "finger on top": 1.32,
+     "fist grip": 0.11
+    },
+    "support_cm3": 0.2,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.631,
+     -0.766,
+     -0.123
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.17,
+    "g": {
+     "finger on top": 1.85,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.38,
+     "fist grip": 0.17
+    },
+    "support_cm3": 3.1,
+    "fits": true
+   },
+   {
+    "up": [
+     0.052,
+     -0.992,
+     0.114
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.18,
+    "g": {
+     "finger on top": 1.83,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.5,
+     "fist grip": 0.18
+    },
+    "support_cm3": 7.1,
+    "fits": true
+   },
+   {
+    "up": [
+     0.709,
+     -0.697,
+     -0.105
+    ],
+    "sf": 0.22,
+    "sf_weak": 0.11,
+    "g": {
+     "finger on top": 1.81,
+     "fist grip": 0.22
+    },
+    "gw": {
+     "finger on top": 1.29,
+     "fist grip": 0.11
+    },
+    "support_cm3": 0.1,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.995,
+     0.035,
+     -0.095
+    ],
+    "sf": 0.21,
+    "sf_weak": 0.1,
+    "g": {
+     "finger on top": 1.76,
+     "fist grip": 0.21
+    },
+    "gw": {
+     "finger on top": 1.26,
+     "fist grip": 0.1
+    },
+    "support_cm3": 0.1,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.758,
+     -0.647,
+     0.086
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.14,
+    "g": {
+     "finger on top": 1.84,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.27,
+     "fist grip": 0.14
+    },
+    "support_cm3": 4.0,
+    "fits": true
+   },
+   {
+    "up": [
+     0.122,
+     0.989,
+     0.077
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.22,
+    "g": {
+     "finger on top": 1.84,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.72,
+     "fist grip": 0.22
+    },
+    "support_cm3": 4.5,
+    "fits": true
+   },
+   {
+    "up": [
+     0.579,
+     -0.813,
+     0.068
+    ],
+    "sf": 0.23,
+    "sf_weak": 0.12,
+    "g": {
+     "finger on top": 1.82,
+     "fist grip": 0.23
+    },
+    "gw": {
+     "finger on top": 1.23,
+     "fist grip": 0.12
+    },
+    "support_cm3": 1.5,
+    "fits": true
+   },
+   {
+    "up": [
+     0.976,
+     -0.208,
+     -0.059
+    ],
+    "sf": 0.21,
+    "sf_weak": 0.1,
+    "g": {
+     "finger on top": 1.75,
+     "fist grip": 0.21
+    },
+    "gw": {
+     "finger on top": 1.24,
+     "fist grip": 0.1
+    },
+    "support_cm3": 0.1,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.861,
+     -0.506,
+     -0.05
+    ],
+    "sf": 0.23,
+    "sf_weak": 0.13,
+    "g": {
+     "finger on top": 1.83,
+     "fist grip": 0.23
+    },
+    "gw": {
+     "finger on top": 1.22,
+     "fist grip": 0.13
+    },
+    "support_cm3": 4.5,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.293,
+     -0.955,
+     0.041
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.24,
+    "g": {
+     "finger on top": 1.83,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.81,
+     "fist grip": 0.24
+    },
+    "support_cm3": 7.6,
+    "fits": true
+   },
+   {
+    "up": [
+     0.429,
+     -0.903,
+     -0.032
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.14,
+    "g": {
+     "finger on top": 1.84,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.24,
+     "fist grip": 0.14
+    },
+    "support_cm3": 17.1,
+    "fits": true
+   },
+   {
+    "up": [
+     0.926,
+     -0.376,
+     0.023
+    ],
+    "sf": 0.21,
+    "sf_weak": 0.1,
+    "g": {
+     "finger on top": 1.76,
+     "fist grip": 0.21
+    },
+    "gw": {
+     "finger on top": 1.24,
+     "fist grip": 0.1
+    },
+    "support_cm3": 0.1,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.937,
+     -0.349,
+     0.014
+    ],
+    "sf": 0.22,
+    "sf_weak": 0.12,
+    "g": {
+     "finger on top": 1.81,
+     "fist grip": 0.22
+    },
+    "gw": {
+     "finger on top": 1.27,
+     "fist grip": 0.12
+    },
+    "support_cm3": 4.3,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.456,
+     -0.89,
+     -0.005
+    ],
+    "sf": 0.24,
+    "sf_weak": 0.21,
+    "g": {
+     "finger on top": 1.84,
+     "fist grip": 0.24
+    },
+    "gw": {
+     "finger on top": 1.63,
+     "fist grip": 0.21
+    },
+    "support_cm3": 8.2,
+    "fits": true
+   }
+  ],
+  "per_case": {
+   "finger pressing on the pad": {
+    "lo": 2.92,
+    "hi": 3.09,
+    "lo_weak": 2.03,
+    "hi_weak": 3.07
+   },
+   "finger pressing hard": {
+    "lo": 1.75,
+    "hi": 1.86,
+    "lo_weak": 1.22,
+    "hi_weak": 1.84
+   },
+   "fist grip, pressing only": {
+    "lo": 0.36,
+    "hi": 0.42,
+    "lo_weak": 0.18,
+    "hi_weak": 0.42
+   },
+   "fist grip, pressing and pushing": {
+    "lo": 0.41,
+    "hi": 0.49,
+    "lo_weak": 0.21,
+    "hi_weak": 0.48
+   },
+   "fist grip, leaning on it": {
+    "lo": 0.21,
+    "hi": 0.24,
+    "lo_weak": 0.1,
+    "hi_weak": 0.24
+   }
+  },
+  "sliced_alternatives": 0,
+  "support_threshold_deg": 30.0,
+  "current_up": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "bed_x": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bed_y": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "notes": [
+   "strength: the same stresses with the layers turned; the strongest pick is re-solved with the stiffness turned too",
+   "support: overhangs steeper than Studio's threshold, each column down to the part or the bed (an estimate); Studio slices a pick (one copy turned, supports on) only when it is at least 5 % stronger than as sliced",
+   "walls follow the outline in every orientation, so the shell is the same; which faces get top and bottom skins changes and is not modelled"
+  ]
+ },
+ "groups": [
+  "finger on top",
+  "fist grip"
+ ],
+ "recommendations": [
+  "finger on top: no tried setting reaches SF 2.0 (best: 7 walls, 1.92). Change the geometry where 'finger pressing hard' fails, around [96.9, 2.6, 9.1] (layer 46), or check the load is not overstated.",
+  "fist grip: no tried setting reaches SF 2.0 (best: 6 walls, 0.25). Change the geometry where 'fist grip, leaning on it' fails, around [96.9, 2.6, 9.1] (layer 46), or check the load is not overstated."
+ ],
+ "findings": [
+  {
+   "severity": "fail",
+   "title": "fist grip: 3 of 3 cases below target",
+   "detail": "Worst: fist grip, leaning on it, safety factor 0.24 (bending/tension along the layers, layer 46).",
+   "action": "no tried setting reaches SF 2.0 (best: 6 walls, 0.25). Change the geometry where 'fist grip, leaning on it' fails, around [96.9, 2.6, 9.1] (layer 46), or check the load is not overstated.",
+   "view": "case:fist grip, leaning on it",
+   "sf": 0.24
+  },
+  {
+   "severity": "warn",
+   "title": "Surprise: a 3 kg push nobody listed gets to 0.31",
+   "detail": "Face #85, pushed [0.0, 1.0, 0.0] (bending/tension along the layers).",
+   "action": "Decide whether that push can happen; if so add it as a case.",
+   "view": "sweep",
+   "sf": 0.31
+  },
+  {
+   "severity": "warn",
+   "title": "finger on top: 1 of 2 cases below target",
+   "detail": "Worst: finger pressing hard, safety factor 1.83 (bending/tension along the layers, layer 46).",
+   "action": "no tried setting reaches SF 2.0 (best: 7 walls, 1.92). Change the geometry where 'finger pressing hard' fails, around [96.9, 2.6, 9.1] (layer 46), or check the load is not overstated.",
+   "view": "case:finger pressing hard",
+   "sf": 1.83
+  },
+  {
+   "severity": "info",
+   "title": "6 holds and loads are still proposed",
+   "detail": "The numbers above rest on them; confirm or change them on steps 1 and 2.",
+   "action": "",
+   "view": "setup",
+   "sf": null
+  },
+  {
+   "severity": "ok",
+   "title": "Layer lines are not the weak point",
+   "detail": "Every case fails along the layers first, even with weaker bonding.",
+   "action": "",
+   "view": "weak",
+   "sf": null
+  },
+  {
+   "severity": "ok",
+   "title": "Print orientation: as sliced is within 5 % of the strongest way up",
+   "detail": "Worst case with half layer bonding, any way up: 0.10 to 0.24; as sliced 0.24. Every case fails along the layers as printed.",
+   "action": "",
+   "view": "orient:0",
+   "sf": null
+  }
+ ],
+ "bottom_line": [
+  {
+   "tone": "warn",
+   "text": "Finger on top: holds everything listed, but 'finger pressing hard' has only 1.83x in reserve (target 2.0x). No print setting gets it there: that takes a geometry change, or the load is smaller than we assumed."
+  },
+  {
+   "tone": "bad",
+   "text": "Fist grip: 'fist grip, leaning on it' would break: it holds about 24 % of the load we assumed. 2 other cases also below target. No print setting gets it there: that takes a geometry change, or the load is smaller than we assumed."
+  },
+  {
+   "tone": "ok",
+   "text": "Layer lines: as printed, nothing fails through a layer line, even at 50 % bonding."
+  },
+  {
+   "tone": "ok",
+   "text": "Orientation: as printed is the right way up; no other direction is meaningfully stronger, and it needs almost no support."
+  },
+  {
+   "tone": "info",
+   "text": "All of this rests on 6 holds and loads we have not confirmed yet."
+  }
+ ],
+ "meta": {
+  "date": "2026-12-27 06:52",
+  "step": "build/stress/f10-offset.stl",
+  "slice": {
+   "file": "build/stress/stress_variants.3mf",
+   "object": "f10-offset",
+   "filament_type": "PLA",
+   "filament": "Bambu PLA Basic @BBL X2D 0.4 nozzle",
+   "nozzle_mm": 0.4,
+   "layer_height": 0.2,
+   "wall_loops": 5,
+   "line_width": 0.42,
+   "top_shell_layers": 5,
+   "bottom_shell_layers": 3,
+   "top_shell_thickness": 1.0,
+   "infill_density": 0.2,
+   "infill_pattern": "gyroid",
+   "support": false,
+   "support_type": "tree(auto)",
+   "support_threshold_deg": 30.0,
+   "process": "0.20mm High Quality @BBL X2D",
+   "printer": "Bambu Lab X2D 0.4 nozzle",
+   "wall_thickness": 2.22,
+   "skin_thickness": 1.0,
+   "bottom_thickness": 0.6,
+   "item_rotation": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "material": {
+   "type": "PLA",
+   "E": 2580.0,
+   "E_z": 2060.0,
+   "nu": 0.36,
+   "S_xy": 35.0,
+   "S_z": 31.0,
+   "S_zs": 26.0,
+   "strain_allow": 0.02,
+   "soften_C": 55.0,
+   "creep": "high",
+   "density": 1.24,
+   "source": "Bambu PLA Basic TDS V3.0 (E, S along and across layers); S_zs = 0.85 S_z (fit to CNC Kitchen's angled PLA tensile bars, 2025: 30/45/60 deg; see analysis/README.md); strain allowance typical snap-fit practice",
+   "verified": false,
+   "requested": "PLA",
+   "E_core_ratio": 0.05518918645844859
+  },
+  "print_up": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "print_up_from": "matched to the sliced object (90th-percentile fit 0.4 mm)",
+  "layers": {
+   "adhesion_check": 0.5,
+   "along_MPa": 35.0,
+   "apart_MPa": 31.0,
+   "sliding_MPa": 26.0,
+   "sliding_estimated": true,
+   "layer_height": 0.2,
+   "stack_axis": "z"
+  },
+  "mesh": {
+   "tets": 62297,
+   "unknowns": 288321,
+   "size_max": 1.0
+  },
+  "safety_factor_target": 2.0,
+  "timing": [
+   {
+    "step": "mesh (gmsh HXT)",
+    "wall_s": 1.313,
+    "cpu_s": 16.164,
+    "cores": 12.3,
+    "peak_GB": 0.23
+   },
+   {
+    "step": "orientation match",
+    "wall_s": 0.053,
+    "cpu_s": 0.937,
+    "cores": 17.6,
+    "peak_GB": 0.23
+   },
+   {
+    "step": "basis + shell field",
+    "wall_s": 0.24,
+    "cpu_s": 1.971,
+    "cores": 8.2,
+    "peak_GB": 0.44
+   },
+   {
+    "step": "assemble (8 threads, 103 chunks)",
+    "wall_s": 2.466,
+    "cpu_s": 19.725,
+    "cores": 8.0,
+    "peak_GB": 3.34
+   },
+   {
+    "step": "strain operator (corners)",
+    "wall_s": 0.515,
+    "cpu_s": 1.869,
+    "cores": 3.6,
+    "peak_GB": 3.42
+   },
+   {
+    "step": "factor (271047 unknowns, rigid tie)",
+    "wall_s": 4.073,
+    "cpu_s": 20.348,
+    "cores": 5.0,
+    "peak_GB": 4.67
+   },
+   {
+    "step": "solve + stress (2 cases)",
+    "wall_s": 0.31,
+    "cpu_s": 0.588,
+    "cores": 1.9,
+    "peak_GB": 4.68
+   },
+   {
+    "step": "factor (242661 unknowns, rigid tie)",
+    "wall_s": 3.481,
+    "cpu_s": 16.64,
+    "cores": 4.8,
+    "peak_GB": 6.22
+   },
+   {
+    "step": "solve + stress (3 cases)",
+    "wall_s": 0.404,
+    "cpu_s": 0.759,
+    "cores": 1.9,
+    "peak_GB": 6.27
+   },
+   {
+    "step": "sweep (66 cases, 3 batches at a time)",
+    "wall_s": 3.533,
+    "cpu_s": 20.625,
+    "cores": 5.8,
+    "peak_GB": 11.26
+   },
+   {
+    "step": "slice 7 variants (Studio CLI)",
+    "wall_s": 2.648,
+    "cpu_s": 0.184,
+    "cores": 0.1,
+    "peak_GB": 11.27
+   },
+   {
+    "step": "settings trade-off (6 re-solves)",
+    "wall_s": 73.872,
+    "cpu_s": 381.841,
+    "cores": 5.2,
+    "peak_GB": 11.85
+   },
+   {
+    "step": "orientation study",
+    "wall_s": 1.173,
+    "cpu_s": 1.172,
+    "cores": 1.0,
+    "peak_GB": 11.85
+   }
+  ],
+  "total_s": 96.4,
+  "model_caveats": [
+   "linear elastic, small deflection",
+   "walls and skins near-solid, infill as a soft core",
+   "failure checked at surface nodes, in the wall material, anisotropic in the print frame (infill failure not modelled)",
+   "interlayer shear strength 0.85 x across-layer tensile strength (fit to angled tensile bars, CNC Kitchen 2025)",
+   "held faces are rigid; contact (a face that can lift off) is not modelled",
+   "stress within 3.0 mm of a held face is ignored (a rigid hold makes an artificial peak there)"
+  ]
+ }
+}

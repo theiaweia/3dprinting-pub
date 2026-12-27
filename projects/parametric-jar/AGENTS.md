@@ -54,6 +54,10 @@ A flexible, future-proof parametric jar/container studio for the Bambu Lab X2D:
   drop-in 0.20, click -0.15; snap push-on = grip setting). Headless Chrome screenshots via `?preset=...&view=...`.
 - **Physical Print Status:** nothing printed yet.
 
+## Stress analysis (2026-12-27, Claude; loads proposed, not confirmed)
+
+Pocket Jar size (56 x 30 inside), smooth wall, screw 3-start / bayonet / snap, lid and body separately: `analysis/<closure>-<part>/`, side by side on `analysis/index.html` (`stress.py compare parametric-jar`). Geometry from this page run headless: `node scripts/stress_variants.mjs` writes `build/stress/*.stl` and a .3mf per closure with the page's print settings. Mike's loads: twisting the lid hard (3 N m) and dropping it. Twist: the screw thread turns it into about a 270 N clamp that pries the lid top off its skirt along a layer seam (lid 3.7); the bayonet barely notices (lid 38, neck ledge root 10.5); a snap lid only turns. Drop: compared at the same 100 N impact on the lid edge (7 to 10 for every part); not converted to a drop height (edge crushing and floor softness are not modelled).
+
 ## Open Risks & Next Steps
 
 - **First print is the test:** print the 5 mm Fit Coupon for each closure in use (screw 3-start, bayonet, snap) and log

@@ -1,0 +1,3770 @@
+{
+ "cases": [
+  {
+   "sf_min": 9.9,
+   "at": [
+    -16.3,
+    -19.3,
+    31.0
+   ],
+   "layer": 194,
+   "height_mm": 31.0,
+   "mode": "crushing across the layers",
+   "pass": true,
+   "name": "twisted hard (3 N m)",
+   "status": "proposed",
+   "group": "twisting",
+   "max_deflection_mm": 0.008,
+   "through_layers": true,
+   "weak_layers": {
+    "sf_min": 9.12,
+    "mode": "crushing across the layers",
+    "layer": 194,
+    "at": [
+     -16.3,
+     -19.3,
+     31.0
+    ],
+    "through_layers": true
+   },
+   "detail": {
+    "terms": [
+     {
+      "what": "along the layers (in-layer von Mises)",
+      "stress_MPa": 1.42,
+      "strength_MPa": 35.0,
+      "ratio": 0.041,
+      "share": 0.161
+     },
+     {
+      "what": "pulling layers apart",
+      "stress_MPa": 0.0,
+      "strength_MPa": 31.0,
+      "ratio": 0.0,
+      "share": 0.0
+     },
+     {
+      "what": "crushing across layers",
+      "stress_MPa": 3.12,
+      "strength_MPa": 35.0,
+      "ratio": 0.089,
+      "share": 0.779
+     },
+     {
+      "what": "layers sliding (shear between layers)",
+      "stress_MPa": 0.64,
+      "strength_MPa": 26.0,
+      "ratio": 0.025,
+      "share": 0.06
+     }
+    ],
+    "FI": 0.0102,
+    "sf": 9.9,
+    "in_wall": true,
+    "print_frame_MPa": [
+     [
+      -1.18,
+      0.49,
+      -0.19
+     ],
+     [
+      0.49,
+      -1.1,
+      -0.61
+     ],
+     [
+      -0.19,
+      -0.61,
+      -3.12
+     ]
+    ],
+    "weak": 9.12
+   }
+  },
+  {
+   "sf_min": 8.77,
+   "at": [
+    -22.3,
+    13.3,
+    2.4
+   ],
+   "layer": 16,
+   "height_mm": 2.4,
+   "mode": "bending/tension along the layers",
+   "pass": true,
+   "name": "dropped lid-down (100 N impact)",
+   "status": "proposed",
+   "group": "dropped",
+   "max_deflection_mm": 0.132,
+   "through_layers": false,
+   "weak_layers": {
+    "sf_min": 5.97,
+    "mode": "through the layer lines: layers pulled apart",
+    "layer": 21,
+    "at": [
+     21.6,
+     -21.6,
+     3.3
+    ],
+    "through_layers": true
+   },
+   "detail": {
+    "terms": [
+     {
+      "what": "along the layers (in-layer von Mises)",
+      "stress_MPa": 3.45,
+      "strength_MPa": 35.0,
+      "ratio": 0.099,
+      "share": 0.749
+     },
+     {
+      "what": "pulling layers apart",
+      "stress_MPa": 0.0,
+      "strength_MPa": 31.0,
+      "ratio": 0.0,
+      "share": 0.0
+     },
+     {
+      "what": "crushing across layers",
+      "stress_MPa": 1.61,
+      "strength_MPa": 35.0,
+      "ratio": 0.046,
+      "share": 0.162
+     },
+     {
+      "what": "layers sliding (shear between layers)",
+      "stress_MPa": 0.88,
+      "strength_MPa": 26.0,
+      "ratio": 0.034,
+      "share": 0.089
+     }
+    ],
+    "FI": 0.013,
+    "sf": 8.77,
+    "in_wall": true,
+    "print_frame_MPa": [
+     [
+      -3.41,
+      1.0,
+      0.79
+     ],
+     [
+      1.0,
+      -2.14,
+      -0.4
+     ],
+     [
+      0.79,
+      -0.4,
+      -1.61
+     ]
+    ],
+    "weak": 7.8
+   }
+  }
+ ],
+ "install": [],
+ "sweep": {
+  "force_N": 30,
+  "n_cases": 72,
+  "worst": [
+   {
+    "face": 995,
+    "face_name": null,
+    "direction": [
+     0.0,
+     -0.0,
+     -1.0
+    ],
+    "force_N": 30,
+    "sf_min": 15.57,
+    "at": [
+     -22.3,
+     13.3,
+     2.4
+    ],
+    "layer": 16,
+    "mode": "bending/tension along the layers",
+    "detail": {
+     "terms": [
+      {
+       "what": "along the layers (in-layer von Mises)",
+       "stress_MPa": 1.89,
+       "strength_MPa": 35.0,
+       "ratio": 0.054,
+       "share": 0.706
+      },
+      {
+       "what": "pulling layers apart",
+       "stress_MPa": 0.89,
+       "strength_MPa": 31.0,
+       "ratio": 0.029,
+       "share": 0.201
+      },
+      {
+       "what": "crushing across layers",
+       "stress_MPa": -0.0,
+       "strength_MPa": 35.0,
+       "ratio": -0.0,
+       "share": 0.0
+      },
+      {
+       "what": "layers sliding (shear between layers)",
+       "stress_MPa": 0.51,
+       "strength_MPa": 26.0,
+       "ratio": 0.02,
+       "share": 0.093
+      }
+     ],
+     "FI": 0.0041,
+     "sf": 15.57,
+     "in_wall": true,
+     "print_frame_MPa": [
+      [
+       1.91,
+       -0.5,
+       -0.45
+      ],
+      [
+       -0.5,
+       1.28,
+       0.24
+      ],
+      [
+       -0.45,
+       0.24,
+       0.89
+      ]
+     ]
+    },
+    "max_deflection_mm": 0.047
+   },
+   {
+    "face": 1,
+    "face_name": null,
+    "direction": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "force_N": 30,
+    "sf_min": 19.34,
+    "at": [
+     -22.3,
+     13.3,
+     2.4
+    ],
+    "layer": 16,
+    "mode": "bending/tension along the layers",
+    "detail": {
+     "terms": [
+      {
+       "what": "along the layers (in-layer von Mises)",
+       "stress_MPa": 1.53,
+       "strength_MPa": 35.0,
+       "ratio": 0.044,
+       "share": 0.71
+      },
+      {
+       "what": "pulling layers apart",
+       "stress_MPa": 0.71,
+       "strength_MPa": 31.0,
+       "ratio": 0.023,
+       "share": 0.197
+      },
+      {
+       "what": "crushing across layers",
+       "stress_MPa": -0.0,
+       "strength_MPa": 35.0,
+       "ratio": -0.0,
+       "share": 0.0
+      },
+      {
+       "what": "layers sliding (shear between layers)",
+       "stress_MPa": 0.41,
+       "strength_MPa": 26.0,
+       "ratio": 0.016,
+       "share": 0.092
+      }
+     ],
+     "FI": 0.0027,
+     "sf": 19.34,
+     "in_wall": true,
+     "print_frame_MPa": [
+      [
+       1.54,
+       -0.4,
+       -0.36
+      ],
+      [
+       -0.4,
+       1.03,
+       0.19
+      ],
+      [
+       -0.36,
+       0.19,
+       0.71
+      ]
+     ]
+    },
+    "max_deflection_mm": 0.038
+   },
+   {
+    "face": 994,
+    "face_name": null,
+    "direction": [
+     1.0,
+     -0.0,
+     0.004
+    ],
+    "force_N": 30,
+    "sf_min": 19.34,
+    "at": [
+     24.4,
+     -6.3,
+     27.3
+    ],
+    "layer": 171,
+    "mode": "through the layer lines: layers pulled apart",
+    "detail": {
+     "terms": [
+      {
+       "what": "along the layers (in-layer von Mises)",
+       "stress_MPa": 0.68,
+       "strength_MPa": 35.0,
+       "ratio": 0.019,
+       "share": 0.14
+      },
+      {
+       "what": "pulling layers apart",
+       "stress_MPa": 1.4,
+       "strength_MPa": 31.0,
+       "ratio": 0.045,
+       "share": 0.763
+      },
+      {
+       "what": "crushing across layers",
+       "stress_MPa": -0.0,
+       "strength_MPa": 35.0,
+       "ratio": -0.0,
+       "share": 0.0
+      },
+      {
+       "what": "layers sliding (shear between layers)",
+       "stress_MPa": 0.42,
+       "strength_MPa": 26.0,
+       "ratio": 0.016,
+       "share": 0.098
+      }
+     ],
+     "FI": 0.0027,
+     "sf": 19.34,
+     "in_wall": true,
+     "print_frame_MPa": [
+      [
+       0.67,
+       0.05,
+       -0.42
+      ],
+      [
+       0.05,
+       0.67,
+       0.03
+      ],
+      [
+       -0.42,
+       0.03,
+       1.4
+      ]
+     ]
+    },
+    "max_deflection_mm": 0.008
+   },
+   {
+    "face": 999,
+    "face_name": null,
+    "direction": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "force_N": 30,
+    "sf_min": 21.79,
+    "at": [
+     24.4,
+     -6.3,
+     27.3
+    ],
+    "layer": 171,
+    "mode": "through the layer lines: layers pulled apart",
+    "detail": {
+     "terms": [
+      {
+       "what": "along the layers (in-layer von Mises)",
+       "stress_MPa": 0.6,
+       "strength_MPa": 35.0,
+       "ratio": 0.017,
+       "share": 0.142
+      },
+      {
+       "what": "pulling layers apart",
+       "stress_MPa": 1.24,
+       "strength_MPa": 31.0,
+       "ratio": 0.04,
+       "share": 0.759
+      },
+      {
+       "what": "crushing across layers",
+       "stress_MPa": -0.0,
+       "strength_MPa": 35.0,
+       "ratio": -0.0,
+       "share": 0.0
+      },
+      {
+       "what": "layers sliding (shear between layers)",
+       "stress_MPa": 0.38,
+       "strength_MPa": 26.0,
+       "ratio": 0.014,
+       "share": 0.099
+      }
+     ],
+     "FI": 0.0021,
+     "sf": 21.79,
+     "in_wall": true,
+     "print_frame_MPa": [
+      [
+       0.6,
+       0.04,
+       -0.37
+      ],
+      [
+       0.04,
+       0.6,
+       0.03
+      ],
+      [
+       -0.37,
+       0.03,
+       1.24
+      ]
+     ]
+    },
+    "max_deflection_mm": 0.007
+   },
+   {
+    "face": 998,
+    "face_name": null,
+    "direction": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "force_N": 30,
+    "sf_min": 39.39,
+    "at": [
+     -24.1,
+     12.0,
+     21.8
+    ],
+    "layer": 137,
+    "mode": "through the layer lines: layers pulled apart",
+    "detail": {
+     "terms": [
+      {
+       "what": "along the layers (in-layer von Mises)",
+       "stress_MPa": 0.37,
+       "strength_MPa": 35.0,
+       "ratio": 0.011,
+       "share": 0.172
+      },
+      {
+       "what": "pulling layers apart",
+       "stress_MPa": 0.68,
+       "strength_MPa": 31.0,
+       "ratio": 0.022,
+       "share": 0.753
+      },
+      {
+       "what": "crushing across layers",
+       "stress_MPa": -0.0,
+       "strength_MPa": 35.0,
+       "ratio": -0.0,
+       "share": 0.0
+      },
+      {
+       "what": "layers sliding (shear between layers)",
+       "stress_MPa": 0.18,
+       "strength_MPa": 26.0,
+       "ratio": 0.007,
+       "share": 0.075
+      }
+     ],
+     "FI": 0.0006,
+     "sf": 39.39,
+     "in_wall": true,
+     "print_frame_MPa": [
+      [
+       0.36,
+       -0.01,
+       0.14
+      ],
+      [
+       -0.01,
+       0.38,
+       -0.12
+      ],
+      [
+       0.14,
+       -0.12,
+       0.68
+      ]
+     ]
+    },
+    "max_deflection_mm": 0.001
+   },
+   {
+    "face": 1000,
+    "face_name": null,
+    "direction": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "force_N": 30,
+    "sf_min": 41.66,
+    "at": [
+     -24.1,
+     12.0,
+     21.8
+    ],
+    "layer": 137,
+    "mode": "through the layer lines: layers pulled apart",
+    "detail": {
+     "terms": [
+      {
+       "what": "along the layers (in-layer von Mises)",
+       "stress_MPa": 0.55,
+       "strength_MPa": 35.0,
+       "ratio": 0.016,
+       "share": 0.436
+      },
+      {
+       "what": "pulling layers apart",
+       "stress_MPa": 0.5,
+       "strength_MPa": 31.0,
+       "ratio": 0.016,
+       "share": 0.458
+      },
+      {
+       "what": "crushing across layers",
+       "stress_MPa": -0.0,
+       "strength_MPa": 35.0,
+       "ratio": -0.0,
+       "share": 0.0
+      },
+      {
+       "what": "layers sliding (shear between layers)",
+       "stress_MPa": 0.2,
+       "strength_MPa": 26.0,
+       "ratio": 0.008,
+       "share": 0.107
+      }
+     ],
+     "FI": 0.0006,
+     "sf": 41.66,
+     "in_wall": true,
+     "print_frame_MPa": [
+      [
+       0.64,
+       -0.03,
+       0.2
+      ],
+      [
+       -0.03,
+       0.34,
+       -0.03
+      ],
+      [
+       0.2,
+       -0.03,
+       0.5
+      ]
+     ]
+    },
+    "max_deflection_mm": 0.002
+   },
+   {
+    "face": 1003,
+    "face_name": null,
+    "direction": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "force_N": 30,
+    "sf_min": 62.26,
+    "at": [
+     17.6,
+     -21.8,
+     4.4
+    ],
+    "layer": 28,
+    "mode": "through the layer lines: layers pulled apart",
+    "detail": {
+     "terms": [
+      {
+       "what": "along the layers (in-layer von Mises)",
+       "stress_MPa": 0.2,
+       "strength_MPa": 35.0,
+       "ratio": 0.006,
+       "share": 0.125
+      },
+      {
+       "what": "pulling layers apart",
+       "stress_MPa": 0.41,
+       "strength_MPa": 31.0,
+       "ratio": 0.013,
+       "share": 0.684
+      },
+      {
+       "what": "crushing across layers",
+       "stress_MPa": -0.0,
+       "strength_MPa": 35.0,
+       "ratio": -0.0,
+       "share": 0.0
+      },
+      {
+       "what": "layers sliding (shear between layers)",
+       "stress_MPa": 0.18,
+       "strength_MPa": 26.0,
+       "ratio": 0.007,
+       "share": 0.191
+      }
+     ],
+     "FI": 0.0003,
+     "sf": 62.26,
+     "in_wall": true,
+     "print_frame_MPa": [
+      [
+       0.2,
+       0.0,
+       0.12
+      ],
+      [
+       0.0,
+       0.19,
+       -0.14
+      ],
+      [
+       0.12,
+       -0.14,
+       0.41
+      ]
+     ]
+    },
+    "max_deflection_mm": 0.001
+   },
+   {
+    "face": 1001,
+    "face_name": null,
+    "direction": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "force_N": 30,
+    "sf_min": 69.96,
+    "at": [
+     -24.1,
+     12.0,
+     21.8
+    ],
+    "layer": 137,
+    "mode": "through the layer lines: layers pulled apart",
+    "detail": {
+     "terms": [
+      {
+       "what": "along the layers (in-layer von Mises)",
+       "stress_MPa": 0.25,
+       "strength_MPa": 35.0,
+       "ratio": 0.007,
+       "share": 0.252
+      },
+      {
+       "what": "pulling layers apart",
+       "stress_MPa": 0.36,
+       "strength_MPa": 31.0,
+       "ratio": 0.012,
+       "share": 0.648
+      },
+      {
+       "what": "crushing across layers",
+       "stress_MPa": -0.0,
+       "strength_MPa": 35.0,
+       "ratio": -0.0,
+       "share": 0.0
+      },
+      {
+       "what": "layers sliding (shear between layers)",
+       "stress_MPa": 0.12,
+       "strength_MPa": 26.0,
+       "ratio": 0.005,
+       "share": 0.101
+      }
+     ],
+     "FI": 0.0002,
+     "sf": 69.96,
+     "in_wall": true,
+     "print_frame_MPa": [
+      [
+       0.25,
+       -0.03,
+       0.09
+      ],
+      [
+       -0.03,
+       0.24,
+       -0.07
+      ],
+      [
+       0.09,
+       -0.07,
+       0.36
+      ]
+     ]
+    },
+    "max_deflection_mm": 0.001
+   }
+  ]
+ },
+ "tradeoffs": [
+  {
+   "change": "as sliced",
+   "kind": "settings",
+   "walls": 3,
+   "infill": 0.15,
+   "sf_min": 8.77,
+   "by_group": {
+    "twisting": 9.9,
+    "dropped": 8.77
+   },
+   "pass": true,
+   "pass_by_group": {
+    "twisting": true,
+    "dropped": true
+   },
+   "grams": 22.6,
+   "minutes": null,
+   "cost_from": "estimate"
+  },
+  {
+   "change": "2 walls",
+   "kind": "settings",
+   "walls": 2,
+   "infill": 0.15,
+   "sf_min": 6.88,
+   "by_group": {
+    "twisting": 9.88,
+    "dropped": 6.88
+   },
+   "pass": true,
+   "pass_by_group": {
+    "twisting": true,
+    "dropped": true
+   },
+   "grams": 19.8,
+   "minutes": null,
+   "cost_from": "estimate"
+  },
+  {
+   "change": "4 walls",
+   "kind": "settings",
+   "walls": 4,
+   "infill": 0.15,
+   "sf_min": 8.53,
+   "by_group": {
+    "twisting": 9.9,
+    "dropped": 8.53
+   },
+   "pass": true,
+   "pass_by_group": {
+    "twisting": true,
+    "dropped": true
+   },
+   "grams": 22.8,
+   "minutes": null,
+   "cost_from": "estimate"
+  },
+  {
+   "change": "5 walls",
+   "kind": "settings",
+   "walls": 5,
+   "infill": 0.15,
+   "sf_min": 8.59,
+   "by_group": {
+    "twisting": 9.9,
+    "dropped": 8.59
+   },
+   "pass": true,
+   "pass_by_group": {
+    "twisting": true,
+    "dropped": true
+   },
+   "grams": 23.0,
+   "minutes": null,
+   "cost_from": "estimate"
+  },
+  {
+   "change": "7 walls",
+   "kind": "settings",
+   "walls": 7,
+   "infill": 0.15,
+   "sf_min": 8.62,
+   "by_group": {
+    "twisting": 9.9,
+    "dropped": 8.62
+   },
+   "pass": true,
+   "pass_by_group": {
+    "twisting": true,
+    "dropped": true
+   },
+   "grams": 23.2,
+   "minutes": null,
+   "cost_from": "estimate"
+  },
+  {
+   "change": "25 % infill",
+   "kind": "settings",
+   "walls": 3,
+   "infill": 0.25,
+   "sf_min": 8.78,
+   "by_group": {
+    "twisting": 9.9,
+    "dropped": 8.78
+   },
+   "pass": true,
+   "pass_by_group": {
+    "twisting": true,
+    "dropped": true
+   },
+   "grams": 22.8,
+   "minutes": null,
+   "cost_from": "estimate"
+  },
+  {
+   "change": "40 % infill",
+   "kind": "settings",
+   "walls": 3,
+   "infill": 0.4,
+   "sf_min": 8.89,
+   "by_group": {
+    "twisting": 9.9,
+    "dropped": 8.89
+   },
+   "pass": true,
+   "pass_by_group": {
+    "twisting": true,
+    "dropped": true
+   },
+   "grams": 23.2,
+   "minutes": null,
+   "cost_from": "estimate"
+  },
+  {
+   "change": "filament PETG",
+   "kind": "filament",
+   "sf_min": 11.82,
+   "by_group": {
+    "twisting": 14.17,
+    "dropped": 11.82
+   },
+   "pass": true,
+   "pass_by_group": {
+    "twisting": true,
+    "dropped": true
+   },
+   "grams": 23.1,
+   "minutes": null,
+   "cost_from": "density ratio",
+   "note": "strengths only; the stiffer or softer part spreads load a little differently"
+  },
+  {
+   "change": "filament ASA",
+   "kind": "filament",
+   "sf_min": 9.2,
+   "by_group": {
+    "twisting": 10.43,
+    "dropped": 9.2
+   },
+   "pass": true,
+   "pass_by_group": {
+    "twisting": true,
+    "dropped": true
+   },
+   "grams": 19.5,
+   "minutes": null,
+   "cost_from": "density ratio",
+   "note": "strengths only; the stiffer or softer part spreads load a little differently"
+  },
+  {
+   "change": "filament PLA-CF",
+   "kind": "filament",
+   "sf_min": 8.79,
+   "by_group": {
+    "twisting": 10.54,
+    "dropped": 8.79
+   },
+   "pass": true,
+   "pass_by_group": {
+    "twisting": true,
+    "dropped": true
+   },
+   "grams": 22.2,
+   "minutes": null,
+   "cost_from": "density ratio",
+   "note": "strengths only; the stiffer or softer part spreads load a little differently"
+  },
+  {
+   "change": "filament PA-CF",
+   "kind": "filament",
+   "sf_min": 18.39,
+   "by_group": {
+    "twisting": 24.71,
+    "dropped": 18.39
+   },
+   "pass": true,
+   "pass_by_group": {
+    "twisting": true,
+    "dropped": true
+   },
+   "grams": null,
+   "minutes": null,
+   "cost_from": "density ratio",
+   "note": "strengths only; the stiffer or softer part spreads load a little differently"
+  }
+ ],
+ "recommendation": "twisting: passes as sliced (worst SF 9.9 vs target 2.0). Cheaper and still passing: 2 walls. dropped: passes as sliced (worst SF 8.77 vs target 2.0). Cheaper and still passing: 2 walls.",
+ "checklist": [
+  {
+   "item": "printing",
+   "text": "footprint about 61 mm long; no warp concern from size"
+  },
+  {
+   "item": "install",
+   "text": "no install cases: add a 'screw' case for each countersink or insert (hand driver 1-2 N m)"
+  },
+  {
+   "item": "environment",
+   "text": "PLA softens about 55 C; creep high - avoid constant load and hot cars"
+  },
+  {
+   "item": "layer direction",
+   "text": "1 of 2 cases fail across the layers: consider turning the part"
+  },
+  {
+   "item": "misuse",
+   "text": "the sweep's worst unlisted case is in 'surprises'"
+  }
+ ],
+ "warnings": [],
+ "orientation": {
+  "candidates": [
+   {
+    "label": "as sliced",
+    "also": [
+     "about the strongest for twisting",
+     "about the strongest with no more support than now for twisting",
+     "about the strongest for dropped",
+     "about the strongest with no more support than now for dropped",
+     "about the strongest with datasheet layer bonding"
+    ],
+    "up": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "describe": "part +z up",
+    "tilt_deg": 0.0,
+    "sf_min": 8.77,
+    "sf_weak": 6.47,
+    "by_group": {
+     "twisting": 10.73,
+     "dropped": 8.77
+    },
+    "by_group_weak": {
+     "twisting": 10.55,
+     "dropped": 6.47
+    },
+    "through_layers": 1,
+    "through_layers_weak": 2,
+    "n_cases": 2,
+    "pass": true,
+    "height_mm": 31.8,
+    "footprint_mm": [
+     61.0,
+     61.0
+    ],
+    "fits": true,
+    "bed_mm2": 2626.0,
+    "on_edge": false,
+    "support_area_mm2": 0.0,
+    "support_cm3": 0.0,
+    "support_on": []
+   },
+   {
+    "label": "part x axis up",
+    "also": [],
+    "up": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "describe": "part +x up",
+    "tilt_deg": 90.0,
+    "sf_min": 7.82,
+    "sf_weak": 4.0,
+    "by_group": {
+     "twisting": 12.57,
+     "dropped": 7.82
+    },
+    "by_group_weak": {
+     "twisting": 9.87,
+     "dropped": 4.0
+    },
+    "through_layers": 1,
+    "through_layers_weak": 2,
+    "n_cases": 2,
+    "pass": true,
+    "height_mm": 61.0,
+    "footprint_mm": [
+     61.0,
+     31.8
+    ],
+    "fits": true,
+    "bed_mm2": 191.0,
+    "on_edge": false,
+    "support_area_mm2": 1113.0,
+    "support_cm3": 32.5,
+    "support_on": []
+   },
+   {
+    "label": "part y axis up",
+    "also": [],
+    "up": [
+     -0.0,
+     -1.0,
+     -0.0
+    ],
+    "describe": "part -y up",
+    "tilt_deg": 90.0,
+    "sf_min": 7.86,
+    "sf_weak": 4.28,
+    "by_group": {
+     "twisting": 11.53,
+     "dropped": 7.86
+    },
+    "by_group_weak": {
+     "twisting": 8.82,
+     "dropped": 4.28
+    },
+    "through_layers": 1,
+    "through_layers_weak": 2,
+    "n_cases": 2,
+    "pass": true,
+    "height_mm": 61.0,
+    "footprint_mm": [
+     61.0,
+     31.8
+    ],
+    "fits": true,
+    "bed_mm2": 190.0,
+    "on_edge": false,
+    "support_area_mm2": 1137.0,
+    "support_cm3": 32.5,
+    "support_on": []
+   },
+   {
+    "label": "tilted 45 deg about the bed's x axis",
+    "also": [],
+    "up": [
+     0.707,
+     0.0,
+     0.707
+    ],
+    "describe": "part [0.71, 0.00, 0.71] up",
+    "tilt_deg": 45.0,
+    "sf_min": 8.31,
+    "sf_weak": 5.16,
+    "by_group": {
+     "twisting": 11.88,
+     "dropped": 8.31
+    },
+    "by_group_weak": {
+     "twisting": 9.2,
+     "dropped": 5.16
+    },
+    "through_layers": 1,
+    "through_layers_weak": 2,
+    "n_cases": 2,
+    "pass": true,
+    "height_mm": 61.5,
+    "footprint_mm": [
+     61.5,
+     61.0
+    ],
+    "fits": true,
+    "bed_mm2": 26.0,
+    "on_edge": true,
+    "support_area_mm2": 277.0,
+    "support_cm3": 4.5,
+    "support_on": []
+   },
+   {
+    "label": "tilted 45 deg about the bed's x axis, other way",
+    "also": [],
+    "up": [
+     -0.707,
+     0.0,
+     0.707
+    ],
+    "describe": "part [-0.71, 0.00, 0.71] up",
+    "tilt_deg": 45.0,
+    "sf_min": 8.14,
+    "sf_weak": 4.86,
+    "by_group": {
+     "twisting": 11.45,
+     "dropped": 8.14
+    },
+    "by_group_weak": {
+     "twisting": 9.01,
+     "dropped": 4.86
+    },
+    "through_layers": 2,
+    "through_layers_weak": 2,
+    "n_cases": 2,
+    "pass": true,
+    "height_mm": 61.5,
+    "footprint_mm": [
+     61.5,
+     61.0
+    ],
+    "fits": true,
+    "bed_mm2": 26.0,
+    "on_edge": true,
+    "support_area_mm2": 261.0,
+    "support_cm3": 4.1,
+    "support_on": []
+   },
+   {
+    "label": "tilted 45 deg about the bed's y axis",
+    "also": [],
+    "up": [
+     0.0,
+     0.707,
+     0.707
+    ],
+    "describe": "part [0.00, 0.71, 0.71] up",
+    "tilt_deg": 45.0,
+    "sf_min": 8.04,
+    "sf_weak": 4.49,
+    "by_group": {
+     "twisting": 11.11,
+     "dropped": 8.04
+    },
+    "by_group_weak": {
+     "twisting": 8.98,
+     "dropped": 4.49
+    },
+    "through_layers": 2,
+    "through_layers_weak": 2,
+    "n_cases": 2,
+    "pass": true,
+    "height_mm": 61.5,
+    "footprint_mm": [
+     61.5,
+     61.0
+    ],
+    "fits": true,
+    "bed_mm2": 26.0,
+    "on_edge": true,
+    "support_area_mm2": 268.0,
+    "support_cm3": 4.3,
+    "support_on": []
+   },
+   {
+    "label": "tilted 45 deg about the bed's y axis, other way",
+    "also": [],
+    "up": [
+     0.0,
+     -0.707,
+     0.707
+    ],
+    "describe": "part [0.00, -0.71, 0.71] up",
+    "tilt_deg": 45.0,
+    "sf_min": 8.36,
+    "sf_weak": 5.31,
+    "by_group": {
+     "twisting": 11.24,
+     "dropped": 8.36
+    },
+    "by_group_weak": {
+     "twisting": 8.15,
+     "dropped": 5.31
+    },
+    "through_layers": 2,
+    "through_layers_weak": 2,
+    "n_cases": 2,
+    "pass": true,
+    "height_mm": 61.5,
+    "footprint_mm": [
+     61.5,
+     61.0
+    ],
+    "fits": true,
+    "bed_mm2": 26.0,
+    "on_edge": true,
+    "support_area_mm2": 268.0,
+    "support_cm3": 4.4,
+    "support_on": []
+   }
+  ],
+  "map": [
+   {
+    "up": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "sf": 8.77,
+    "sf_weak": 6.47,
+    "g": {
+     "twisting": 10.73,
+     "dropped": 8.77
+    },
+    "gw": {
+     "twisting": 10.55,
+     "dropped": 6.47
+    },
+    "support_cm3": 0.0,
+    "fits": true
+   },
+   {
+    "up": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "sf": 7.82,
+    "sf_weak": 4.0,
+    "g": {
+     "twisting": 12.57,
+     "dropped": 7.82
+    },
+    "gw": {
+     "twisting": 9.87,
+     "dropped": 4.0
+    },
+    "support_cm3": 32.5,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.0,
+     -1.0,
+     -0.0
+    ],
+    "sf": 7.86,
+    "sf_weak": 4.28,
+    "g": {
+     "twisting": 11.53,
+     "dropped": 7.86
+    },
+    "gw": {
+     "twisting": 8.82,
+     "dropped": 4.28
+    },
+    "support_cm3": 32.5,
+    "fits": true
+   },
+   {
+    "up": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "sf": 8.77,
+    "sf_weak": 6.47,
+    "g": {
+     "twisting": 10.73,
+     "dropped": 8.77
+    },
+    "gw": {
+     "twisting": 10.55,
+     "dropped": 6.47
+    },
+    "support_cm3": 0.0,
+    "fits": true
+   },
+   {
+    "up": [
+     0.707,
+     0.0,
+     0.707
+    ],
+    "sf": 8.31,
+    "sf_weak": 5.16,
+    "g": {
+     "twisting": 11.88,
+     "dropped": 8.31
+    },
+    "gw": {
+     "twisting": 9.2,
+     "dropped": 5.16
+    },
+    "support_cm3": 4.5,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.707,
+     0.0,
+     0.707
+    ],
+    "sf": 8.14,
+    "sf_weak": 4.86,
+    "g": {
+     "twisting": 11.45,
+     "dropped": 8.14
+    },
+    "gw": {
+     "twisting": 9.01,
+     "dropped": 4.86
+    },
+    "support_cm3": 4.1,
+    "fits": true
+   },
+   {
+    "up": [
+     0.0,
+     0.707,
+     0.707
+    ],
+    "sf": 8.04,
+    "sf_weak": 4.49,
+    "g": {
+     "twisting": 11.11,
+     "dropped": 8.04
+    },
+    "gw": {
+     "twisting": 8.98,
+     "dropped": 4.49
+    },
+    "support_cm3": 4.3,
+    "fits": true
+   },
+   {
+    "up": [
+     0.0,
+     -0.707,
+     0.707
+    ],
+    "sf": 8.36,
+    "sf_weak": 5.31,
+    "g": {
+     "twisting": 11.24,
+     "dropped": 8.36
+    },
+    "gw": {
+     "twisting": 8.15,
+     "dropped": 5.31
+    },
+    "support_cm3": 4.4,
+    "fits": true
+   },
+   {
+    "up": [
+     0.035,
+     -0.089,
+     0.995
+    ],
+    "sf": 8.8,
+    "sf_weak": 6.66,
+    "g": {
+     "twisting": 10.77,
+     "dropped": 8.8
+    },
+    "gw": {
+     "twisting": 10.36,
+     "dropped": 6.66
+    },
+    "support_cm3": 7.2,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.148,
+     0.073,
+     0.986
+    ],
+    "sf": 8.66,
+    "sf_weak": 6.36,
+    "g": {
+     "twisting": 10.7,
+     "dropped": 8.66
+    },
+    "gw": {
+     "twisting": 10.68,
+     "dropped": 6.36
+    },
+    "support_cm3": 12.3,
+    "fits": true
+   },
+   {
+    "up": [
+     0.204,
+     0.059,
+     0.977
+    ],
+    "sf": 8.72,
+    "sf_weak": 5.93,
+    "g": {
+     "twisting": 10.88,
+     "dropped": 8.72
+    },
+    "gw": {
+     "twisting": 9.92,
+     "dropped": 5.93
+    },
+    "support_cm3": 15.7,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.13,
+     -0.214,
+     0.968
+    ],
+    "sf": 8.74,
+    "sf_weak": 6.38,
+    "g": {
+     "twisting": 10.77,
+     "dropped": 8.74
+    },
+    "gw": {
+     "twisting": 9.25,
+     "dropped": 6.38
+    },
+    "support_cm3": 18.4,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.055,
+     0.278,
+     0.959
+    ],
+    "sf": 8.65,
+    "sf_weak": 5.7,
+    "g": {
+     "twisting": 10.75,
+     "dropped": 8.65
+    },
+    "gw": {
+     "twisting": 10.18,
+     "dropped": 5.7
+    },
+    "support_cm3": 20.6,
+    "fits": true
+   },
+   {
+    "up": [
+     0.252,
+     -0.185,
+     0.95
+    ],
+    "sf": 8.86,
+    "sf_weak": 6.38,
+    "g": {
+     "twisting": 11.02,
+     "dropped": 8.86
+    },
+    "gw": {
+     "twisting": 9.54,
+     "dropped": 6.38
+    },
+    "support_cm3": 22.6,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.337,
+     -0.037,
+     0.941
+    ],
+    "sf": 8.54,
+    "sf_weak": 6.14,
+    "g": {
+     "twisting": 10.8,
+     "dropped": 8.54
+    },
+    "gw": {
+     "twisting": 9.72,
+     "dropped": 6.14
+    },
+    "support_cm3": 24.8,
+    "fits": true
+   },
+   {
+    "up": [
+     0.24,
+     0.273,
+     0.932
+    ],
+    "sf": 8.45,
+    "sf_weak": 5.18,
+    "g": {
+     "twisting": 10.95,
+     "dropped": 8.45
+    },
+    "gw": {
+     "twisting": 9.71,
+     "dropped": 5.18
+    },
+    "support_cm3": 27.0,
+    "fits": true
+   },
+   {
+    "up": [
+     0.008,
+     -0.385,
+     0.923
+    ],
+    "sf": 8.8,
+    "sf_weak": 6.37,
+    "g": {
+     "twisting": 10.92,
+     "dropped": 8.8
+    },
+    "gw": {
+     "twisting": 8.91,
+     "dropped": 6.37
+    },
+    "support_cm3": 28.7,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.281,
+     0.294,
+     0.914
+    ],
+    "sf": 8.44,
+    "sf_weak": 5.48,
+    "g": {
+     "twisting": 10.82,
+     "dropped": 8.44
+    },
+    "gw": {
+     "twisting": 9.35,
+     "dropped": 5.48
+    },
+    "support_cm3": 30.2,
+    "fits": true
+   },
+   {
+    "up": [
+     0.425,
+     -0.028,
+     0.905
+    ],
+    "sf": 8.72,
+    "sf_weak": 5.87,
+    "g": {
+     "twisting": 11.24,
+     "dropped": 8.72
+    },
+    "gw": {
+     "twisting": 9.16,
+     "dropped": 5.87
+    },
+    "support_cm3": 31.5,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.348,
+     -0.278,
+     0.895
+    ],
+    "sf": 8.61,
+    "sf_weak": 6.05,
+    "g": {
+     "twisting": 10.9,
+     "dropped": 8.61
+    },
+    "gw": {
+     "twisting": 8.64,
+     "dropped": 6.05
+    },
+    "support_cm3": 32.6,
+    "fits": true
+   },
+   {
+    "up": [
+     0.071,
+     0.457,
+     0.886
+    ],
+    "sf": 8.33,
+    "sf_weak": 4.94,
+    "g": {
+     "twisting": 10.89,
+     "dropped": 8.33
+    },
+    "gw": {
+     "twisting": 9.81,
+     "dropped": 4.94
+    },
+    "support_cm3": 33.7,
+    "fits": true
+   },
+   {
+    "up": [
+     0.266,
+     -0.4,
+     0.877
+    ],
+    "sf": 8.82,
+    "sf_weak": 6.41,
+    "g": {
+     "twisting": 11.18,
+     "dropped": 8.82
+    },
+    "gw": {
+     "twisting": 9.3,
+     "dropped": 6.41
+    },
+    "support_cm3": 2.7,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.482,
+     0.119,
+     0.868
+    ],
+    "sf": 8.31,
+    "sf_weak": 5.58,
+    "g": {
+     "twisting": 10.99,
+     "dropped": 8.31
+    },
+    "gw": {
+     "twisting": 9.16,
+     "dropped": 5.58
+    },
+    "support_cm3": 2.8,
+    "fits": true
+   },
+   {
+    "up": [
+     0.449,
+     0.245,
+     0.859
+    ],
+    "sf": 8.34,
+    "sf_weak": 4.95,
+    "g": {
+     "twisting": 11.27,
+     "dropped": 8.34
+    },
+    "gw": {
+     "twisting": 9.16,
+     "dropped": 4.95
+    },
+    "support_cm3": 2.9,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.17,
+     -0.498,
+     0.85
+    ],
+    "sf": 8.57,
+    "sf_weak": 6.1,
+    "g": {
+     "twisting": 10.99,
+     "dropped": 8.57
+    },
+    "gw": {
+     "twisting": 8.22,
+     "dropped": 6.1
+    },
+    "support_cm3": 3.0,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.217,
+     0.496,
+     0.841
+    ],
+    "sf": 8.39,
+    "sf_weak": 5.18,
+    "g": {
+     "twisting": 10.93,
+     "dropped": 8.39
+    },
+    "gw": {
+     "twisting": 8.93,
+     "dropped": 5.18
+    },
+    "support_cm3": 3.1,
+    "fits": true
+   },
+   {
+    "up": [
+     0.507,
+     -0.225,
+     0.832
+    ],
+    "sf": 8.67,
+    "sf_weak": 6.16,
+    "g": {
+     "twisting": 11.49,
+     "dropped": 8.67
+    },
+    "gw": {
+     "twisting": 9.02,
+     "dropped": 6.16
+    },
+    "support_cm3": 3.2,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.539,
+     -0.181,
+     0.823
+    ],
+    "sf": 8.41,
+    "sf_weak": 5.63,
+    "g": {
+     "twisting": 11.1,
+     "dropped": 8.41
+    },
+    "gw": {
+     "twisting": 8.88,
+     "dropped": 5.63
+    },
+    "support_cm3": 3.3,
+    "fits": true
+   },
+   {
+    "up": [
+     0.281,
+     0.509,
+     0.814
+    ],
+    "sf": 8.04,
+    "sf_weak": 4.5,
+    "g": {
+     "twisting": 11.12,
+     "dropped": 8.04
+    },
+    "gw": {
+     "twisting": 9.43,
+     "dropped": 4.5
+    },
+    "support_cm3": 3.3,
+    "fits": true
+   },
+   {
+    "up": [
+     0.139,
+     -0.577,
+     0.805
+    ],
+    "sf": 8.6,
+    "sf_weak": 5.95,
+    "g": {
+     "twisting": 11.2,
+     "dropped": 8.6
+    },
+    "gw": {
+     "twisting": 8.73,
+     "dropped": 5.95
+    },
+    "support_cm3": 3.4,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.503,
+     0.338,
+     0.795
+    ],
+    "sf": 8.16,
+    "sf_weak": 5.05,
+    "g": {
+     "twisting": 11.13,
+     "dropped": 8.16
+    },
+    "gw": {
+     "twisting": 8.55,
+     "dropped": 5.05
+    },
+    "support_cm3": 3.5,
+    "fits": true
+   },
+   {
+    "up": [
+     0.611,
+     0.092,
+     0.786
+    ],
+    "sf": 8.45,
+    "sf_weak": 5.22,
+    "g": {
+     "twisting": 11.62,
+     "dropped": 8.45
+    },
+    "gw": {
+     "twisting": 9.01,
+     "dropped": 5.22
+    },
+    "support_cm3": 3.7,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.395,
+     -0.489,
+     0.777
+    ],
+    "sf": 8.48,
+    "sf_weak": 5.83,
+    "g": {
+     "twisting": 11.11,
+     "dropped": 8.48
+    },
+    "gw": {
+     "twisting": 8.03,
+     "dropped": 5.83
+    },
+    "support_cm3": 3.6,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.04,
+     0.639,
+     0.768
+    ],
+    "sf": 8.18,
+    "sf_weak": 4.7,
+    "g": {
+     "twisting": 11.03,
+     "dropped": 8.18
+    },
+    "gw": {
+     "twisting": 8.99,
+     "dropped": 4.7
+    },
+    "support_cm3": 3.8,
+    "fits": true
+   },
+   {
+    "up": [
+     0.469,
+     -0.452,
+     0.759
+    ],
+    "sf": 8.61,
+    "sf_weak": 6.21,
+    "g": {
+     "twisting": 11.57,
+     "dropped": 8.61
+    },
+    "gw": {
+     "twisting": 9.2,
+     "dropped": 6.21
+    },
+    "support_cm3": 3.8,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.661,
+     0.017,
+     0.75
+    ],
+    "sf": 8.17,
+    "sf_weak": 5.04,
+    "g": {
+     "twisting": 11.33,
+     "dropped": 8.17
+    },
+    "gw": {
+     "twisting": 9.03,
+     "dropped": 5.04
+    },
+    "support_cm3": 3.8,
+    "fits": true
+   },
+   {
+    "up": [
+     0.507,
+     0.441,
+     0.741
+    ],
+    "sf": 7.95,
+    "sf_weak": 4.4,
+    "g": {
+     "twisting": 11.44,
+     "dropped": 7.95
+    },
+    "gw": {
+     "twisting": 9.22,
+     "dropped": 4.4
+    },
+    "support_cm3": 3.9,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.077,
+     -0.677,
+     0.732
+    ],
+    "sf": 8.36,
+    "sf_weak": 5.43,
+    "g": {
+     "twisting": 11.18,
+     "dropped": 8.36
+    },
+    "gw": {
+     "twisting": 8.05,
+     "dropped": 5.43
+    },
+    "support_cm3": 4.1,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.406,
+     0.559,
+     0.723
+    ],
+    "sf": 8.14,
+    "sf_weak": 4.79,
+    "g": {
+     "twisting": 11.19,
+     "dropped": 8.14
+    },
+    "gw": {
+     "twisting": 8.5,
+     "dropped": 4.79
+    },
+    "support_cm3": 4.3,
+    "fits": true
+   },
+   {
+    "up": [
+     0.686,
+     -0.14,
+     0.714
+    ],
+    "sf": 8.35,
+    "sf_weak": 5.22,
+    "g": {
+     "twisting": 11.88,
+     "dropped": 8.35
+    },
+    "gw": {
+     "twisting": 9.2,
+     "dropped": 5.22
+    },
+    "support_cm3": 4.3,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.608,
+     -0.365,
+     0.705
+    ],
+    "sf": 8.42,
+    "sf_weak": 5.32,
+    "g": {
+     "twisting": 11.33,
+     "dropped": 8.42
+    },
+    "gw": {
+     "twisting": 8.3,
+     "dropped": 5.32
+    },
+    "support_cm3": 4.3,
+    "fits": true
+   },
+   {
+    "up": [
+     0.204,
+     0.689,
+     0.695
+    ],
+    "sf": 7.82,
+    "sf_weak": 4.25,
+    "g": {
+     "twisting": 11.19,
+     "dropped": 7.82
+    },
+    "gw": {
+     "twisting": 9.51,
+     "dropped": 4.25
+    },
+    "support_cm3": 4.3,
+    "fits": true
+   },
+   {
+    "up": [
+     0.319,
+     -0.654,
+     0.686
+    ],
+    "sf": 8.56,
+    "sf_weak": 5.6,
+    "g": {
+     "twisting": 11.49,
+     "dropped": 8.56
+    },
+    "gw": {
+     "twisting": 9.26,
+     "dropped": 5.6
+    },
+    "support_cm3": 4.3,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.684,
+     0.27,
+     0.677
+    ],
+    "sf": 7.98,
+    "sf_weak": 4.93,
+    "g": {
+     "twisting": 11.49,
+     "dropped": 7.98
+    },
+    "gw": {
+     "twisting": 8.34,
+     "dropped": 4.93
+    },
+    "support_cm3": 4.4,
+    "fits": true
+   },
+   {
+    "up": [
+     0.695,
+     0.266,
+     0.668
+    ],
+    "sf": 8.15,
+    "sf_weak": 4.64,
+    "g": {
+     "twisting": 11.82,
+     "dropped": 8.15
+    },
+    "gw": {
+     "twisting": 9.28,
+     "dropped": 4.64
+    },
+    "support_cm3": 4.6,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.336,
+     -0.673,
+     0.659
+    ],
+    "sf": 8.26,
+    "sf_weak": 5.21,
+    "g": {
+     "twisting": 11.24,
+     "dropped": 8.26
+    },
+    "gw": {
+     "twisting": 7.79,
+     "dropped": 5.21
+    },
+    "support_cm3": 4.6,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.209,
+     0.731,
+     0.65
+    ],
+    "sf": 8.27,
+    "sf_weak": 4.82,
+    "g": {
+     "twisting": 11.2,
+     "dropped": 8.27
+    },
+    "gw": {
+     "twisting": 8.53,
+     "dropped": 4.82
+    },
+    "support_cm3": 4.7,
+    "fits": true
+   },
+   {
+    "up": [
+     0.654,
+     -0.402,
+     0.641
+    ],
+    "sf": 8.39,
+    "sf_weak": 5.28,
+    "g": {
+     "twisting": 11.94,
+     "dropped": 8.39
+    },
+    "gw": {
+     "twisting": 9.57,
+     "dropped": 5.28
+    },
+    "support_cm3": 4.6,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.761,
+     -0.147,
+     0.632
+    ],
+    "sf": 8.18,
+    "sf_weak": 4.67,
+    "g": {
+     "twisting": 11.6,
+     "dropped": 8.18
+    },
+    "gw": {
+     "twisting": 8.84,
+     "dropped": 4.67
+    },
+    "support_cm3": 4.6,
+    "fits": true
+   },
+   {
+    "up": [
+     0.466,
+     0.628,
+     0.623
+    ],
+    "sf": 7.65,
+    "sf_weak": 4.08,
+    "g": {
+     "twisting": 11.47,
+     "dropped": 7.65
+    },
+    "gw": {
+     "twisting": 9.18,
+     "dropped": 4.08
+    },
+    "support_cm3": 4.5,
+    "fits": true
+   },
+   {
+    "up": [
+     0.081,
+     -0.785,
+     0.614
+    ],
+    "sf": 8.3,
+    "sf_weak": 5.02,
+    "g": {
+     "twisting": 11.37,
+     "dropped": 8.3
+    },
+    "gw": {
+     "twisting": 8.28,
+     "dropped": 5.02
+    },
+    "support_cm3": 4.9,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.596,
+     0.529,
+     0.605
+    ],
+    "sf": 7.94,
+    "sf_weak": 4.66,
+    "g": {
+     "twisting": 11.51,
+     "dropped": 7.94
+    },
+    "gw": {
+     "twisting": 8.17,
+     "dropped": 4.66
+    },
+    "support_cm3": 4.8,
+    "fits": true
+   },
+   {
+    "up": [
+     0.803,
+     0.013,
+     0.595
+    ],
+    "sf": 8.16,
+    "sf_weak": 4.73,
+    "g": {
+     "twisting": 12.14,
+     "dropped": 8.16
+    },
+    "gw": {
+     "twisting": 9.74,
+     "dropped": 4.73
+    },
+    "support_cm3": 5.0,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.589,
+     -0.557,
+     0.586
+    ],
+    "sf": 8.32,
+    "sf_weak": 5.04,
+    "g": {
+     "twisting": 11.45,
+     "dropped": 8.32
+    },
+    "gw": {
+     "twisting": 7.93,
+     "dropped": 5.04
+    },
+    "support_cm3": 4.8,
+    "fits": true
+   },
+   {
+    "up": [
+     0.059,
+     0.814,
+     0.577
+    ],
+    "sf": 7.81,
+    "sf_weak": 4.23,
+    "g": {
+     "twisting": 11.25,
+     "dropped": 7.81
+    },
+    "gw": {
+     "twisting": 9.07,
+     "dropped": 4.23
+    },
+    "support_cm3": 4.7,
+    "fits": true
+   },
+   {
+    "up": [
+     0.511,
+     -0.645,
+     0.568
+    ],
+    "sf": 8.49,
+    "sf_weak": 5.69,
+    "g": {
+     "twisting": 11.81,
+     "dropped": 8.49
+    },
+    "gw": {
+     "twisting": 9.95,
+     "dropped": 5.69
+    },
+    "support_cm3": 4.6,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.819,
+     0.132,
+     0.559
+    ],
+    "sf": 7.94,
+    "sf_weak": 4.45,
+    "g": {
+     "twisting": 11.82,
+     "dropped": 7.94
+    },
+    "gw": {
+     "twisting": 8.52,
+     "dropped": 4.45
+    },
+    "support_cm3": 4.9,
+    "fits": true
+   },
+   {
+    "up": [
+     0.698,
+     0.459,
+     0.55
+    ],
+    "sf": 7.8,
+    "sf_weak": 4.22,
+    "g": {
+     "twisting": 11.85,
+     "dropped": 7.8
+    },
+    "gw": {
+     "twisting": 8.81,
+     "dropped": 4.22
+    },
+    "support_cm3": 5.0,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.205,
+     -0.816,
+     0.541
+    ],
+    "sf": 8.14,
+    "sf_weak": 4.88,
+    "g": {
+     "twisting": 11.34,
+     "dropped": 8.14
+    },
+    "gw": {
+     "twisting": 7.82,
+     "dropped": 4.88
+    },
+    "support_cm3": 4.9,
+    "fits": true
+   },
+   {
+    "up": [
+     0.402,
+     -0.745,
+     -0.532
+    ],
+    "sf": 8.07,
+    "sf_weak": 4.6,
+    "g": {
+     "twisting": 11.43,
+     "dropped": 8.07
+    },
+    "gw": {
+     "twisting": 8.35,
+     "dropped": 4.6
+    },
+    "support_cm3": 4.9,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.805,
+     0.28,
+     -0.523
+    ],
+    "sf": 8.17,
+    "sf_weak": 4.65,
+    "g": {
+     "twisting": 12.26,
+     "dropped": 8.17
+    },
+    "gw": {
+     "twisting": 10.29,
+     "dropped": 4.65
+    },
+    "support_cm3": 4.8,
+    "fits": true
+   },
+   {
+    "up": [
+     0.788,
+     0.34,
+     -0.514
+    ],
+    "sf": 8.26,
+    "sf_weak": 4.61,
+    "g": {
+     "twisting": 11.76,
+     "dropped": 8.26
+    },
+    "gw": {
+     "twisting": 8.6,
+     "dropped": 4.61
+    },
+    "support_cm3": 4.7,
+    "fits": true
+   },
+   {
+    "up": [
+     0.354,
+     0.788,
+     0.505
+    ],
+    "sf": 7.5,
+    "sf_weak": 3.95,
+    "g": {
+     "twisting": 11.44,
+     "dropped": 7.5
+    },
+    "gw": {
+     "twisting": 9.4,
+     "dropped": 3.95
+    },
+    "support_cm3": 4.6,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.273,
+     0.825,
+     -0.495
+    ],
+    "sf": 8.35,
+    "sf_weak": 4.92,
+    "g": {
+     "twisting": 11.59,
+     "dropped": 8.35
+    },
+    "gw": {
+     "twisting": 8.83,
+     "dropped": 4.92
+    },
+    "support_cm3": 4.5,
+    "fits": true
+   },
+   {
+    "up": [
+     0.763,
+     -0.426,
+     -0.486
+    ],
+    "sf": 7.82,
+    "sf_weak": 4.63,
+    "g": {
+     "twisting": 11.86,
+     "dropped": 7.82
+    },
+    "gw": {
+     "twisting": 8.12,
+     "dropped": 4.63
+    },
+    "support_cm3": 4.4,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.855,
+     -0.202,
+     -0.477
+    ],
+    "sf": 8.06,
+    "sf_weak": 4.55,
+    "g": {
+     "twisting": 12.23,
+     "dropped": 8.06
+    },
+    "gw": {
+     "twisting": 9.1,
+     "dropped": 4.55
+    },
+    "support_cm3": 4.3,
+    "fits": true
+   },
+   {
+    "up": [
+     0.497,
+     0.731,
+     -0.468
+    ],
+    "sf": 8.1,
+    "sf_weak": 4.58,
+    "g": {
+     "twisting": 11.48,
+     "dropped": 8.1
+    },
+    "gw": {
+     "twisting": 7.78,
+     "dropped": 4.58
+    },
+    "support_cm3": 4.4,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.128,
+     0.879,
+     0.459
+    ],
+    "sf": 8.0,
+    "sf_weak": 4.43,
+    "g": {
+     "twisting": 11.36,
+     "dropped": 8.0
+    },
+    "gw": {
+     "twisting": 8.67,
+     "dropped": 4.43
+    },
+    "support_cm3": 7.5,
+    "fits": true
+   },
+   {
+    "up": [
+     0.692,
+     -0.565,
+     0.45
+    ],
+    "sf": 8.3,
+    "sf_weak": 5.02,
+    "g": {
+     "twisting": 12.13,
+     "dropped": 8.3
+    },
+    "gw": {
+     "twisting": 10.7,
+     "dropped": 5.02
+    },
+    "support_cm3": 9.9,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.896,
+     -0.051,
+     0.441
+    ],
+    "sf": 8.01,
+    "sf_weak": 4.24,
+    "g": {
+     "twisting": 12.05,
+     "dropped": 8.01
+    },
+    "gw": {
+     "twisting": 9.11,
+     "dropped": 4.24
+    },
+    "support_cm3": 11.7,
+    "fits": true
+   },
+   {
+    "up": [
+     0.629,
+     0.646,
+     0.432
+    ],
+    "sf": 7.51,
+    "sf_weak": 3.96,
+    "g": {
+     "twisting": 11.77,
+     "dropped": 7.51
+    },
+    "gw": {
+     "twisting": 8.7,
+     "dropped": 3.96
+    },
+    "support_cm3": 12.9,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.028,
+     -0.906,
+     0.423
+    ],
+    "sf": 8.13,
+    "sf_weak": 4.61,
+    "g": {
+     "twisting": 11.45,
+     "dropped": 8.13
+    },
+    "gw": {
+     "twisting": 8.14,
+     "dropped": 4.61
+    },
+    "support_cm3": 14.1,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.594,
+     0.69,
+     0.414
+    ],
+    "sf": 7.89,
+    "sf_weak": 4.53,
+    "g": {
+     "twisting": 11.74,
+     "dropped": 7.89
+    },
+    "gw": {
+     "twisting": 8.23,
+     "dropped": 4.53
+    },
+    "support_cm3": 15.0,
+    "fits": true
+   },
+   {
+    "up": [
+     0.908,
+     -0.108,
+     0.405
+    ],
+    "sf": 8.06,
+    "sf_weak": 4.31,
+    "g": {
+     "twisting": 12.46,
+     "dropped": 8.06
+    },
+    "gw": {
+     "twisting": 9.98,
+     "dropped": 4.31
+    },
+    "support_cm3": 16.0,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.746,
+     -0.536,
+     0.395
+    ],
+    "sf": 8.16,
+    "sf_weak": 4.67,
+    "g": {
+     "twisting": 11.78,
+     "dropped": 8.16
+    },
+    "gw": {
+     "twisting": 8.21,
+     "dropped": 4.67
+    },
+    "support_cm3": 16.8,
+    "fits": true
+   },
+   {
+    "up": [
+     0.188,
+     0.903,
+     0.386
+    ],
+    "sf": 7.54,
+    "sf_weak": 3.99,
+    "g": {
+     "twisting": 11.42,
+     "dropped": 7.54
+    },
+    "gw": {
+     "twisting": 9.71,
+     "dropped": 3.99
+    },
+    "support_cm3": 17.6,
+    "fits": true
+   },
+   {
+    "up": [
+     0.473,
+     -0.796,
+     0.377
+    ],
+    "sf": 8.38,
+    "sf_weak": 5.07,
+    "g": {
+     "twisting": 11.85,
+     "dropped": 8.38
+    },
+    "gw": {
+     "twisting": 9.35,
+     "dropped": 5.07
+    },
+    "support_cm3": 18.0,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.89,
+     0.269,
+     0.368
+    ],
+    "sf": 7.81,
+    "sf_weak": 4.24,
+    "g": {
+     "twisting": 12.17,
+     "dropped": 7.81
+    },
+    "gw": {
+     "twisting": 8.36,
+     "dropped": 4.24
+    },
+    "support_cm3": 19.2,
+    "fits": true
+   },
+   {
+    "up": [
+     0.841,
+     0.405,
+     0.359
+    ],
+    "sf": 7.87,
+    "sf_weak": 4.29,
+    "g": {
+     "twisting": 12.17,
+     "dropped": 7.87
+    },
+    "gw": {
+     "twisting": 8.69,
+     "dropped": 4.29
+    },
+    "support_cm3": 19.4,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.348,
+     -0.87,
+     0.35
+    ],
+    "sf": 7.91,
+    "sf_weak": 4.35,
+    "g": {
+     "twisting": 11.48,
+     "dropped": 7.91
+    },
+    "gw": {
+     "twisting": 7.87,
+     "dropped": 4.35
+    },
+    "support_cm3": 20.2,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.332,
+     0.879,
+     0.341
+    ],
+    "sf": 8.12,
+    "sf_weak": 4.63,
+    "g": {
+     "twisting": 11.55,
+     "dropped": 8.12
+    },
+    "gw": {
+     "twisting": 8.52,
+     "dropped": 4.63
+    },
+    "support_cm3": 20.6,
+    "fits": true
+   },
+   {
+    "up": [
+     0.842,
+     -0.426,
+     0.332
+    ],
+    "sf": 8.15,
+    "sf_weak": 4.47,
+    "g": {
+     "twisting": 12.41,
+     "dropped": 8.15
+    },
+    "gw": {
+     "twisting": 10.39,
+     "dropped": 4.47
+    },
+    "support_cm3": 21.1,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.911,
+     -0.256,
+     0.323
+    ],
+    "sf": 8.12,
+    "sf_weak": 4.23,
+    "g": {
+     "twisting": 12.14,
+     "dropped": 8.12
+    },
+    "gw": {
+     "twisting": 9.26,
+     "dropped": 4.23
+    },
+    "support_cm3": 21.6,
+    "fits": true
+   },
+   {
+    "up": [
+     0.501,
+     0.807,
+     0.314
+    ],
+    "sf": 7.37,
+    "sf_weak": 3.85,
+    "g": {
+     "twisting": 11.64,
+     "dropped": 7.37
+    },
+    "gw": {
+     "twisting": 8.94,
+     "dropped": 3.85
+    },
+    "support_cm3": 22.1,
+    "fits": true
+   },
+   {
+    "up": [
+     0.176,
+     -0.936,
+     0.305
+    ],
+    "sf": 8.23,
+    "sf_weak": 4.56,
+    "g": {
+     "twisting": 11.59,
+     "dropped": 8.23
+    },
+    "gw": {
+     "twisting": 8.59,
+     "dropped": 4.56
+    },
+    "support_cm3": 22.8,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.764,
+     0.573,
+     0.295
+    ],
+    "sf": 7.79,
+    "sf_weak": 4.62,
+    "g": {
+     "twisting": 12.07,
+     "dropped": 7.79
+    },
+    "gw": {
+     "twisting": 8.2,
+     "dropped": 4.62
+    },
+    "support_cm3": 22.9,
+    "fits": true
+   },
+   {
+    "up": [
+     0.953,
+     0.094,
+     0.286
+    ],
+    "sf": 8.03,
+    "sf_weak": 4.18,
+    "g": {
+     "twisting": 12.5,
+     "dropped": 8.03
+    },
+    "gw": {
+     "twisting": 9.4,
+     "dropped": 4.18
+    },
+    "support_cm3": 22.8,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.641,
+     -0.715,
+     0.277
+    ],
+    "sf": 7.83,
+    "sf_weak": 4.26,
+    "g": {
+     "twisting": 11.72,
+     "dropped": 7.83
+    },
+    "gw": {
+     "twisting": 8.06,
+     "dropped": 4.26
+    },
+    "support_cm3": 23.1,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.011,
+     0.963,
+     0.268
+    ],
+    "sf": 7.78,
+    "sf_weak": 4.19,
+    "g": {
+     "twisting": 11.46,
+     "dropped": 7.78
+    },
+    "gw": {
+     "twisting": 9.24,
+     "dropped": 4.19
+    },
+    "support_cm3": 22.7,
+    "fits": true
+   },
+   {
+    "up": [
+     0.66,
+     -0.705,
+     0.259
+    ],
+    "sf": 8.19,
+    "sf_weak": 5.09,
+    "g": {
+     "twisting": 12.12,
+     "dropped": 8.19
+    },
+    "gw": {
+     "twisting": 10.16,
+     "dropped": 5.09
+    },
+    "support_cm3": 22.8,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.965,
+     0.074,
+     0.25
+    ],
+    "sf": 7.91,
+    "sf_weak": 4.06,
+    "g": {
+     "twisting": 12.37,
+     "dropped": 7.91
+    },
+    "gw": {
+     "twisting": 8.95,
+     "dropped": 4.06
+    },
+    "support_cm3": 23.5,
+    "fits": true
+   },
+   {
+    "up": [
+     0.764,
+     0.599,
+     0.241
+    ],
+    "sf": 7.58,
+    "sf_weak": 4.02,
+    "g": {
+     "twisting": 12.01,
+     "dropped": 7.58
+    },
+    "gw": {
+     "twisting": 8.59,
+     "dropped": 4.02
+    },
+    "support_cm3": 23.9,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.159,
+     -0.96,
+     0.232
+    ],
+    "sf": 7.89,
+    "sf_weak": 4.32,
+    "g": {
+     "twisting": 11.49,
+     "dropped": 7.89
+    },
+    "gw": {
+     "twisting": 8.22,
+     "dropped": 4.32
+    },
+    "support_cm3": 24.4,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.532,
+     0.817,
+     0.223
+    ],
+    "sf": 7.97,
+    "sf_weak": 4.55,
+    "g": {
+     "twisting": 11.82,
+     "dropped": 7.97
+    },
+    "gw": {
+     "twisting": 8.63,
+     "dropped": 4.55
+    },
+    "support_cm3": 24.8,
+    "fits": true
+   },
+   {
+    "up": [
+     0.946,
+     -0.243,
+     0.214
+    ],
+    "sf": 8.03,
+    "sf_weak": 4.15,
+    "g": {
+     "twisting": 12.58,
+     "dropped": 8.03
+    },
+    "gw": {
+     "twisting": 10.03,
+     "dropped": 4.15
+    },
+    "support_cm3": 25.6,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.864,
+     -0.461,
+     0.205
+    ],
+    "sf": 8.08,
+    "sf_weak": 4.41,
+    "g": {
+     "twisting": 12.09,
+     "dropped": 8.08
+    },
+    "gw": {
+     "twisting": 8.91,
+     "dropped": 4.41
+    },
+    "support_cm3": 26.0,
+    "fits": true
+   },
+   {
+    "up": [
+     0.326,
+     0.925,
+     0.195
+    ],
+    "sf": 7.42,
+    "sf_weak": 3.89,
+    "g": {
+     "twisting": 11.54,
+     "dropped": 7.42
+    },
+    "gw": {
+     "twisting": 9.43,
+     "dropped": 3.89
+    },
+    "support_cm3": 26.5,
+    "fits": true
+   },
+   {
+    "up": [
+     0.385,
+     -0.904,
+     0.186
+    ],
+    "sf": 8.29,
+    "sf_weak": 4.71,
+    "g": {
+     "twisting": 11.78,
+     "dropped": 8.29
+    },
+    "gw": {
+     "twisting": 9.07,
+     "dropped": 4.71
+    },
+    "support_cm3": 26.9,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.896,
+     0.407,
+     0.177
+    ],
+    "sf": 7.8,
+    "sf_weak": 4.23,
+    "g": {
+     "twisting": 12.36,
+     "dropped": 7.8
+    },
+    "gw": {
+     "twisting": 8.45,
+     "dropped": 4.23
+    },
+    "support_cm3": 27.5,
+    "fits": true
+   },
+   {
+    "up": [
+     0.937,
+     0.305,
+     0.168
+    ],
+    "sf": 8.06,
+    "sf_weak": 4.23,
+    "g": {
+     "twisting": 12.39,
+     "dropped": 8.06
+    },
+    "gw": {
+     "twisting": 8.93,
+     "dropped": 4.23
+    },
+    "support_cm3": 27.7,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.486,
+     -0.86,
+     0.159
+    ],
+    "sf": 7.62,
+    "sf_weak": 4.05,
+    "g": {
+     "twisting": 11.62,
+     "dropped": 7.62
+    },
+    "gw": {
+     "twisting": 8.15,
+     "dropped": 4.05
+    },
+    "support_cm3": 27.7,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.223,
+     0.963,
+     0.15
+    ],
+    "sf": 8.14,
+    "sf_weak": 4.56,
+    "g": {
+     "twisting": 11.59,
+     "dropped": 8.14
+    },
+    "gw": {
+     "twisting": 9.04,
+     "dropped": 4.56
+    },
+    "support_cm3": 28.4,
+    "fits": true
+   },
+   {
+    "up": [
+     0.816,
+     -0.561,
+     0.141
+    ],
+    "sf": 8.02,
+    "sf_weak": 4.5,
+    "g": {
+     "twisting": 12.37,
+     "dropped": 8.02
+    },
+    "gw": {
+     "twisting": 9.32,
+     "dropped": 4.5
+    },
+    "support_cm3": 28.8,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.982,
+     -0.138,
+     0.132
+    ],
+    "sf": 7.89,
+    "sf_weak": 4.05,
+    "g": {
+     "twisting": 12.43,
+     "dropped": 7.89
+    },
+    "gw": {
+     "twisting": 10.02,
+     "dropped": 4.05
+    },
+    "support_cm3": 29.5,
+    "fits": true
+   },
+   {
+    "up": [
+     0.631,
+     0.766,
+     0.123
+    ],
+    "sf": 7.43,
+    "sf_weak": 3.9,
+    "g": {
+     "twisting": 11.8,
+     "dropped": 7.43
+    },
+    "gw": {
+     "twisting": 8.81,
+     "dropped": 3.9
+    },
+    "support_cm3": 29.7,
+    "fits": true
+   },
+   {
+    "up": [
+     0.052,
+     -0.992,
+     0.114
+    ],
+    "sf": 8.02,
+    "sf_weak": 4.41,
+    "g": {
+     "twisting": 11.55,
+     "dropped": 8.02
+    },
+    "gw": {
+     "twisting": 8.64,
+     "dropped": 4.41
+    },
+    "support_cm3": 30.0,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.709,
+     0.697,
+     0.105
+    ],
+    "sf": 7.89,
+    "sf_weak": 4.65,
+    "g": {
+     "twisting": 12.11,
+     "dropped": 7.89
+    },
+    "gw": {
+     "twisting": 8.6,
+     "dropped": 4.65
+    },
+    "support_cm3": 30.2,
+    "fits": true
+   },
+   {
+    "up": [
+     0.995,
+     -0.035,
+     0.095
+    ],
+    "sf": 7.86,
+    "sf_weak": 4.02,
+    "g": {
+     "twisting": 12.6,
+     "dropped": 7.86
+    },
+    "gw": {
+     "twisting": 9.91,
+     "dropped": 4.02
+    },
+    "support_cm3": 30.3,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.758,
+     -0.647,
+     0.086
+    ],
+    "sf": 7.71,
+    "sf_weak": 4.13,
+    "g": {
+     "twisting": 11.95,
+     "dropped": 7.71
+    },
+    "gw": {
+     "twisting": 8.69,
+     "dropped": 4.13
+    },
+    "support_cm3": 30.8,
+    "fits": true
+   },
+   {
+    "up": [
+     0.122,
+     0.989,
+     0.077
+    ],
+    "sf": 7.66,
+    "sf_weak": 4.08,
+    "g": {
+     "twisting": 11.51,
+     "dropped": 7.66
+    },
+    "gw": {
+     "twisting": 9.03,
+     "dropped": 4.08
+    },
+    "support_cm3": 31.4,
+    "fits": true
+   },
+   {
+    "up": [
+     0.579,
+     -0.813,
+     0.068
+    ],
+    "sf": 8.08,
+    "sf_weak": 4.79,
+    "g": {
+     "twisting": 11.99,
+     "dropped": 8.08
+    },
+    "gw": {
+     "twisting": 9.43,
+     "dropped": 4.79
+    },
+    "support_cm3": 31.7,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.976,
+     0.208,
+     0.059
+    ],
+    "sf": 7.87,
+    "sf_weak": 4.04,
+    "g": {
+     "twisting": 12.55,
+     "dropped": 7.87
+    },
+    "gw": {
+     "twisting": 9.05,
+     "dropped": 4.04
+    },
+    "support_cm3": 31.8,
+    "fits": true
+   },
+   {
+    "up": [
+     0.861,
+     0.506,
+     0.05
+    ],
+    "sf": 7.81,
+    "sf_weak": 4.23,
+    "g": {
+     "twisting": 12.17,
+     "dropped": 7.81
+    },
+    "gw": {
+     "twisting": 8.79,
+     "dropped": 4.23
+    },
+    "support_cm3": 32.1,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.293,
+     -0.955,
+     0.041
+    ],
+    "sf": 7.57,
+    "sf_weak": 4.01,
+    "g": {
+     "twisting": 11.54,
+     "dropped": 7.57
+    },
+    "gw": {
+     "twisting": 8.52,
+     "dropped": 4.01
+    },
+    "support_cm3": 32.9,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.429,
+     0.903,
+     0.032
+    ],
+    "sf": 8.13,
+    "sf_weak": 4.73,
+    "g": {
+     "twisting": 11.79,
+     "dropped": 8.13
+    },
+    "gw": {
+     "twisting": 9.14,
+     "dropped": 4.73
+    },
+    "support_cm3": 32.8,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.926,
+     0.376,
+     -0.023
+    ],
+    "sf": 7.92,
+    "sf_weak": 4.17,
+    "g": {
+     "twisting": 12.52,
+     "dropped": 7.92
+    },
+    "gw": {
+     "twisting": 9.0,
+     "dropped": 4.17
+    },
+    "support_cm3": 32.7,
+    "fits": true
+   },
+   {
+    "up": [
+     0.937,
+     0.349,
+     -0.014
+    ],
+    "sf": 8.1,
+    "sf_weak": 4.21,
+    "g": {
+     "twisting": 12.33,
+     "dropped": 8.1
+    },
+    "gw": {
+     "twisting": 9.1,
+     "dropped": 4.21
+    },
+    "support_cm3": 32.7,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.456,
+     -0.89,
+     -0.005
+    ],
+    "sf": 7.46,
+    "sf_weak": 3.92,
+    "g": {
+     "twisting": 11.63,
+     "dropped": 7.46
+    },
+    "gw": {
+     "twisting": 8.58,
+     "dropped": 3.92
+    },
+    "support_cm3": 32.6,
+    "fits": true
+   }
+  ],
+  "per_case": {
+   "twisted hard (3 N m)": {
+    "lo": 10.7,
+    "hi": 12.6,
+    "lo_weak": 7.78,
+    "hi_weak": 10.7
+   },
+   "dropped lid-down (100 N impact)": {
+    "lo": 7.37,
+    "hi": 8.86,
+    "lo_weak": 3.85,
+    "hi_weak": 6.66
+   }
+  },
+  "sliced_alternatives": 0,
+  "support_threshold_deg": 25.0,
+  "current_up": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "bed_x": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bed_y": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "notes": [
+   "strength: the same stresses with the layers turned; the strongest pick is re-solved with the stiffness turned too",
+   "support: overhangs steeper than Studio's threshold, each column down to the part or the bed (an estimate); Studio slices a pick (one copy turned, supports on) only when it is at least 5 % stronger than as sliced",
+   "walls follow the outline in every orientation, so the shell is the same; which faces get top and bottom skins changes and is not modelled"
+  ]
+ },
+ "groups": [
+  "twisting",
+  "dropped"
+ ],
+ "recommendations": [
+  "twisting: passes as sliced (worst SF 9.9 vs target 2.0). Cheaper and still passing: 2 walls.",
+  "dropped: passes as sliced (worst SF 8.77 vs target 2.0). Cheaper and still passing: 2 walls."
+ ],
+ "findings": [
+  {
+   "severity": "warn",
+   "title": "Layer bonding matters: 1 cases switch to failing through the layer lines at 50 % bonding",
+   "detail": "0 passing cases drop below target. Worst then: dropped lid-down (100 N impact) at 5.97 (through the layer lines: layers pulled apart, layer 21).",
+   "action": "Keep layers well bonded: dry filament, the material's hotter range, slower outer walls, layers no coarser than needed; or add material where it fails.",
+   "view": "weak",
+   "sf": 5.97
+  },
+  {
+   "severity": "info",
+   "title": "3 holds and loads are still proposed",
+   "detail": "The numbers above rest on them; confirm or change them on steps 1 and 2.",
+   "action": "",
+   "view": "setup",
+   "sf": null
+  },
+  {
+   "severity": "ok",
+   "title": "dropped: all 1 cases pass",
+   "detail": "Worst: dropped lid-down (100 N impact), safety factor 8.77 (bending/tension along the layers, layer 16).",
+   "action": "passes as sliced (worst SF 8.77 vs target 2.0). Cheaper and still passing: 2 walls.",
+   "view": "case:dropped lid-down (100 N impact)",
+   "sf": 8.77
+  },
+  {
+   "severity": "ok",
+   "title": "twisting: all 1 cases pass",
+   "detail": "Worst: twisted hard (3 N m), safety factor 9.9 (crushing across the layers, layer 194).",
+   "action": "passes as sliced (worst SF 9.9 vs target 2.0). Cheaper and still passing: 2 walls.",
+   "view": "case:twisted hard (3 N m)",
+   "sf": 9.9
+  },
+  {
+   "severity": "ok",
+   "title": "Print orientation: as sliced is within 5 % of the strongest way up",
+   "detail": "Worst case with half layer bonding, any way up: 3.85 to 6.66; as sliced 6.47. 1 cases still fail through the layer lines.",
+   "action": "",
+   "view": "orient:0",
+   "sf": null
+  }
+ ],
+ "bottom_line": [
+  {
+   "tone": "ok",
+   "text": "Twisting: holds everything listed with at least 9.9x the load in reserve (target 2.0x)."
+  },
+  {
+   "tone": "ok",
+   "text": "Dropped: holds everything listed with at least 8.8x the load in reserve (target 2.0x)."
+  },
+  {
+   "tone": "ok",
+   "text": "Layer lines: 1 case fail through the layers as printed (lowest 9.9x, plenty in reserve); at 50 % bonding the worst case falls 8.77 -> 5.97x, so layer bonding matters here."
+  },
+  {
+   "tone": "ok",
+   "text": "Orientation: as printed is the right way up; no other direction is meaningfully stronger, and it needs almost no support."
+  },
+  {
+   "tone": "info",
+   "text": "All of this rests on 3 holds and loads we have not confirmed yet."
+  }
+ ],
+ "meta": {
+  "date": "2026-12-27 07:00",
+  "step": "build/stress/screw_body.stl",
+  "slice": {
+   "file": "build/stress/screw.3mf",
+   "object": "jar_body",
+   "filament_type": "PLA",
+   "filament": "Bambu PLA Basic @BBL X2D 0.4 nozzle",
+   "nozzle_mm": 0.4,
+   "layer_height": 0.16,
+   "wall_loops": 3,
+   "line_width": 0.42,
+   "top_shell_layers": 6,
+   "bottom_shell_layers": 4,
+   "top_shell_thickness": 1.0,
+   "infill_density": 0.15,
+   "infill_pattern": "gyroid",
+   "support": false,
+   "support_type": "tree(auto)",
+   "support_threshold_deg": 25.0,
+   "process": "0.16mm High Quality @BBL X2D",
+   "printer": "Bambu Lab X2D 0.4 nozzle",
+   "wall_thickness": 1.32,
+   "skin_thickness": 1.0,
+   "bottom_thickness": 0.64,
+   "item_rotation": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "material": {
+   "type": "PLA",
+   "E": 2580.0,
+   "E_z": 2060.0,
+   "nu": 0.36,
+   "S_xy": 35.0,
+   "S_z": 31.0,
+   "S_zs": 26.0,
+   "strain_allow": 0.02,
+   "soften_C": 55.0,
+   "creep": "high",
+   "density": 1.24,
+   "source": "Bambu PLA Basic TDS V3.0 (E, S along and across layers); S_zs = 0.85 S_z (fit to CNC Kitchen's angled PLA tensile bars, 2025: 30/45/60 deg; see analysis/README.md); strain allowance typical snap-fit practice",
+   "verified": false,
+   "requested": "PLA",
+   "E_core_ratio": 0.032882457411493315
+  },
+  "print_up": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "print_up_from": "matched to the sliced object (90th-percentile fit 0.7 mm)",
+  "layers": {
+   "adhesion_check": 0.5,
+   "along_MPa": 35.0,
+   "apart_MPa": 31.0,
+   "sliding_MPa": 26.0,
+   "sliding_estimated": true,
+   "layer_height": 0.16,
+   "stack_axis": "z"
+  },
+  "mesh": {
+   "tets": 102606,
+   "unknowns": 536703,
+   "size_max": 1.0
+  },
+  "safety_factor_target": 2.0,
+  "timing": [
+   {
+    "step": "mesh (gmsh HXT)",
+    "wall_s": 1.663,
+    "cpu_s": 18.134,
+    "cores": 10.9,
+    "peak_GB": 0.42
+   },
+   {
+    "step": "orientation match",
+    "wall_s": 0.044,
+    "cpu_s": 0.773,
+    "cores": 17.7,
+    "peak_GB": 0.43
+   },
+   {
+    "step": "basis + shell field",
+    "wall_s": 0.477,
+    "cpu_s": 0.476,
+    "cores": 1.0,
+    "peak_GB": 0.7
+   },
+   {
+    "step": "assemble (8 threads, 171 chunks)",
+    "wall_s": 3.973,
+    "cpu_s": 19.421,
+    "cores": 4.9,
+    "peak_GB": 4.81
+   },
+   {
+    "step": "strain operator (corners)",
+    "wall_s": 0.717,
+    "cpu_s": 1.115,
+    "cores": 1.6,
+    "peak_GB": 5.35
+   },
+   {
+    "step": "factor (477810 unknowns, rigid tie)",
+    "wall_s": 6.461,
+    "cpu_s": 29.658,
+    "cores": 4.6,
+    "peak_GB": 5.89
+   },
+   {
+    "step": "solve + stress (1 cases)",
+    "wall_s": 0.243,
+    "cpu_s": 0.398,
+    "cores": 1.6,
+    "peak_GB": 5.93
+   },
+   {
+    "step": "factor (530889 unknowns)",
+    "wall_s": 7.314,
+    "cpu_s": 37.151,
+    "cores": 5.1,
+    "peak_GB": 9.03
+   },
+   {
+    "step": "solve + stress (1 cases)",
+    "wall_s": 0.291,
+    "cpu_s": 0.506,
+    "cores": 1.7,
+    "peak_GB": 9.09
+   },
+   {
+    "step": "sweep (72 cases, 3 batches at a time)",
+    "wall_s": 7.626,
+    "cpu_s": 32.56,
+    "cores": 4.3,
+    "peak_GB": 17.17
+   },
+   {
+    "step": "slice 7 variants (Studio CLI)",
+    "wall_s": 0.735,
+    "cpu_s": 0.459,
+    "cores": 0.6,
+    "peak_GB": 17.17
+   },
+   {
+    "step": "settings trade-off (6 re-solves)",
+    "wall_s": 123.377,
+    "cpu_s": 557.967,
+    "cores": 4.5,
+    "peak_GB": 17.17
+   },
+   {
+    "step": "orientation study",
+    "wall_s": 3.563,
+    "cpu_s": 3.557,
+    "cores": 1.0,
+    "peak_GB": 17.17
+   }
+  ],
+  "total_s": 163.8,
+  "model_caveats": [
+   "linear elastic, small deflection",
+   "walls and skins near-solid, infill as a soft core",
+   "failure checked at surface nodes, in the wall material, anisotropic in the print frame (infill failure not modelled)",
+   "interlayer shear strength 0.85 x across-layer tensile strength (fit to angled tensile bars, CNC Kitchen 2025)",
+   "held faces are rigid; contact (a face that can lift off) is not modelled",
+   "stress within 1.5 mm of a held face is ignored (a rigid hold makes an artificial peak there)"
+  ]
+ }
+}

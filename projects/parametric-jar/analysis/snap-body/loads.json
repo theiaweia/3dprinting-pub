@@ -1,0 +1,129 @@
+{
+ "part": {
+  "step": "build/stress/snap_body.stl",
+  "slice": "build/stress/snap.3mf",
+  "object": "jar_body",
+  "up_in_use": [
+   0,
+   0,
+   1
+  ],
+  "print_up": null,
+  "notes": "Parametric jar, Pocket Jar size (56 x 30 mm inside), smooth wall, snap closure; the body from index.html (scripts/stress_variants.mjs). Axes as printed: z along the jar axis; the body prints upright: base z = 0, rim z = 31.8; wall r 28 to 30.5; the neck (top 10 mm) steps in to r 25.2 to 27.8 with the closure features outside. Compared across closures in parametric-jar/analysis/."
+ },
+ "material": {
+  "type": "PLA",
+  "override": {}
+ },
+ "safety_factor_target": 2.0,
+ "mesh": {
+  "size_max": 1.0,
+  "size_min": 0.3,
+  "ignore_near_holds_mm": 1.5
+ },
+ "sweep": {
+  "force_N": 30,
+  "min_face_area": 30,
+  "exclude": []
+ },
+ "faces": {},
+ "held": [
+  {
+   "faces": [
+    "*"
+   ],
+   "where": {
+    "r": [
+     25.0,
+     28.0
+    ],
+    "z": [
+     31.5,
+     32.0
+    ]
+   },
+   "how": "fixed",
+   "status": "proposed",
+   "note": "the rim lands on the inside of the lid top: the lid stops the body"
+  }
+ ],
+ "cases": [
+  {
+   "name": "dropped lid-down (100 N impact)",
+   "group": "dropped",
+   "status": "proposed",
+   "note": "the same lid-down drop at 100 N impact: the contents (100 g of the 150 g jar) stop on the floor inside, 67 N toward the lid; the wall and rim carry it into the lid",
+   "loads": [
+    {
+     "type": "push",
+     "faces": [
+      "*"
+     ],
+     "where": {
+      "r": [
+       0,
+       27.9
+      ],
+      "z": [
+       2.2,
+       2.7
+      ]
+     },
+     "force_N": 66.7,
+     "direction": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "held": [
+    {
+     "faces": [
+      "*"
+     ],
+     "where": {
+      "r": [
+       25.0,
+       28.0
+      ],
+      "z": [
+       31.5,
+       32.0
+      ]
+     },
+     "how": "fixed",
+     "status": "proposed",
+     "note": "the rim lands on the inside of the lid top: the lid stops the body"
+    }
+   ]
+  }
+ ],
+ "install": [],
+ "decisions": [
+  {
+   "date": "2026-12-27",
+   "text": "Snap closure: no twist case. A snap lid only holds a twist by friction and turns long before 3 N m; its loads are the push-on (a snap fit, outside this model) and drops."
+  },
+  {
+   "date": "2026-12-27",
+   "text": "Mike: the loads that matter are twisting the lid hard and dropping it; closures compared: screw 3-start, bayonet, snap."
+  },
+  {
+   "date": "2026-12-27",
+   "text": "Snap closure: no twist case. A snap lid only holds a twist by friction and turns long before 3 N m; its loads are the push-on (a snap fit, outside this model) and drops."
+  },
+  {
+   "date": "2026-12-27",
+   "text": "Mike: the loads that matter are twisting the lid hard and dropping it; closures compared: screw 3-start, bayonet, snap."
+  },
+  {
+   "date": "2026-12-27",
+   "text": "Snap closure: no twist case. A snap lid only holds a twist by friction and turns long before 3 N m; its loads are the push-on (a snap fit, outside this model) and drops."
+  },
+  {
+   "date": "2026-12-27",
+   "text": "Mike: the loads that matter are twisting the lid hard and dropping it; closures compared: screw 3-start, bayonet, snap."
+  }
+ ]
+}

@@ -1,0 +1,276 @@
+{
+ "part": {
+  "step": "build/stress/f10-angled.stl",
+  "slice": "build/stress/stress_variants.3mf",
+  "object": "f10-angled",
+  "up_in_use": [
+   0,
+   1,
+   0
+  ],
+  "print_up": null,
+  "notes": "Precision sanding tool, Flat 10 pad (10 x 20 mm), 120 mm long, from index.html (scripts/stress_variants.mjs, no label). Axes are the page's print orientation: x = along the tool, butt (0) to tip (120); pad x 100 to 120. Printed on its side: the sanding face is y = -2.3 as printed; the handle rises 20 deg above the pad (+y) in use. Variants compared: straight, angled 20 deg, offset 18 mm (precision-sanding-kit/analysis/)."
+ },
+ "material": {
+  "type": "PLA",
+  "override": {}
+ },
+ "safety_factor_target": 2.0,
+ "mesh": {
+  "size_max": 1.0,
+  "size_min": 0.3,
+  "ignore_near_holds_mm": 3.0
+ },
+ "sweep": {
+  "force_N": 30,
+  "min_face_area": 20,
+  "exclude": []
+ },
+ "faces": {},
+ "held": [
+  {
+   "faces": [
+    "*"
+   ],
+   "where": {
+    "x": [
+     100,
+     120
+    ],
+    "y": [
+     -2.5,
+     -2.1
+    ]
+   },
+   "how": "fixed",
+   "status": "proposed",
+   "note": "the sanding face on the work: pressed on and held by the paper's grip (friction), so held every way"
+  }
+ ],
+ "cases": [
+  {
+   "name": "finger pressing on the pad",
+   "group": "finger on top",
+   "status": "proposed",
+   "note": "index finger on the back of the pad, 3 kg toward the work (Mike: 2-5 kg); thumb and middle finger pinch the front of the handle and push the stroke, 1.5 kg (paper friction about half the press)",
+   "loads": [
+    {
+     "type": "push",
+     "faces": [
+      "*"
+     ],
+     "where": {
+      "x": [
+       103,
+       117
+      ],
+      "y": [
+       2.1,
+       2.5
+      ]
+     },
+     "force_N": 29.4,
+     "direction": [
+      0,
+      -1,
+      0
+     ]
+    },
+    {
+     "type": "push",
+     "faces": [
+      "*"
+     ],
+     "where": {
+      "x": [
+       52,
+       72
+      ]
+     },
+     "force_N": 14.7,
+     "direction": [
+      1,
+      0,
+      0
+     ],
+     "rigid": true
+    }
+   ]
+  },
+  {
+   "name": "finger pressing hard",
+   "group": "finger on top",
+   "status": "proposed",
+   "note": "the top of Mike's range: 5 kg on the pad, 2.5 kg stroke through the pinch",
+   "loads": [
+    {
+     "type": "push",
+     "faces": [
+      "*"
+     ],
+     "where": {
+      "x": [
+       103,
+       117
+      ],
+      "y": [
+       2.1,
+       2.5
+      ]
+     },
+     "force_N": 49.1,
+     "direction": [
+      0,
+      -1,
+      0
+     ]
+    },
+    {
+     "type": "push",
+     "faces": [
+      "*"
+     ],
+     "where": {
+      "x": [
+       52,
+       72
+      ]
+     },
+     "force_N": 24.5,
+     "direction": [
+      1,
+      0,
+      0
+     ],
+     "rigid": true
+    }
+   ]
+  },
+  {
+   "name": "fist grip, pressing only",
+   "group": "fist grip",
+   "status": "proposed",
+   "note": "the same 3 kg through the fist, straight into the pad (perpendicular), no stroke: separates the press from the drag",
+   "loads": [
+    {
+     "type": "push",
+     "faces": [
+      "*"
+     ],
+     "where": {
+      "x": [
+       0,
+       60
+      ]
+     },
+     "force_N": 29.4,
+     "direction": [
+      0,
+      -1,
+      0
+     ],
+     "rigid": true
+    }
+   ]
+  },
+  {
+   "name": "fist grip, pressing and pushing",
+   "group": "fist grip",
+   "status": "proposed",
+   "note": "whole hand round the rear handle (stiff, so the grip moves as one): 3 kg toward the work plus 1.5 kg pushing the stroke, all through the handle",
+   "loads": [
+    {
+     "type": "push",
+     "faces": [
+      "*"
+     ],
+     "where": {
+      "x": [
+       0,
+       60
+      ]
+     },
+     "force_N": 29.4,
+     "direction": [
+      0,
+      -1,
+      0
+     ],
+     "rigid": true
+    },
+    {
+     "type": "push",
+     "faces": [
+      "*"
+     ],
+     "where": {
+      "x": [
+       0,
+       60
+      ]
+     },
+     "force_N": 14.7,
+     "direction": [
+      1,
+      0,
+      0
+     ],
+     "rigid": true
+    }
+   ]
+  },
+  {
+   "name": "fist grip, leaning on it",
+   "group": "fist grip",
+   "status": "proposed",
+   "note": "bearing down hard through the fist: 6 kg toward the work plus 3 kg stroke",
+   "loads": [
+    {
+     "type": "push",
+     "faces": [
+      "*"
+     ],
+     "where": {
+      "x": [
+       0,
+       60
+      ]
+     },
+     "force_N": 58.9,
+     "direction": [
+      0,
+      -1,
+      0
+     ],
+     "rigid": true
+    },
+    {
+     "type": "push",
+     "faces": [
+      "*"
+     ],
+     "where": {
+      "x": [
+       0,
+       60
+      ]
+     },
+     "force_N": 29.4,
+     "direction": [
+      1,
+      0,
+      0
+     ],
+     "rigid": true
+    }
+   ]
+  }
+ ],
+ "install": [],
+ "decisions": [
+  {
+   "date": "2026-12-27",
+   "text": "Mike: held with a finger on top pressing the pad, or a fist round the handle; the block is out of scope. Variants: Flat 10 straight, angled 20 deg, offset."
+  }
+ ]
+}

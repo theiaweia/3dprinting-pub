@@ -1,0 +1,6 @@
+{
+ "title": "Sanding tools: straight, angled, offset",
+ "intro": "The same Flat 10 pad (10 x 20 mm) on three handle shapes, from the configurator page. Two ways of holding it (Mike): a finger on top pressing the pad, or a fist round the handle. In both the work pushes back square on the sanding face. The straight tool prints pad-up; the angled and offset ones print on their side, so their pad is a 4.6 mm plate in the pressing direction.",
+ "variants": {"f10-straight": "Straight (F10)", "f10-angled": "Angled 20° (AD-F10)", "f10-offset": "Offset 18 mm (OD-F10)"},
+ "notes": {"f10-straight": "Printed pad-up (face-up).", "f10-angled": "Printed on its side; handle rises 20° behind the pad.", "f10-offset": "Printed on its side; handle runs 18 mm above the pad."}
+}
