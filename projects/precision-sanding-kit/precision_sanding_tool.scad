@@ -25,8 +25,8 @@ tip_dim = 1.6; // [1.2 : 0.2 : 6.0]
 // Micro Pad head shape (when profile = "pad")
 pad_shape = "round"; // [round, square]
 
-// Micro Pad orientation: outward = small circle/square facing forward (+X) to poke into recesses; side = lollipop/dental-mirror pad on slim neck
-pad_facing = "outward"; // [outward, side]
+// Micro Pad pedestal drop / clearance below slim neck (mm — gives the pad room to drop into miniature recesses)
+pad_drop = 8.0; // [4.0 : 1.0 : 16.0]
 
 // Independent curve arc span for convex (30-180 deg) and concave (30-160 deg); 0 = Auto proportional width
 curve_arc_deg = 0; // [0 : 5 : 180]
@@ -94,7 +94,7 @@ precision_sanding_tool(
     tip_dim            = tip_dim,
     curve_arc_deg      = curve_arc_deg,
     pad_shape          = pad_shape,
-    pad_facing         = pad_facing,
+    pad_drop           = pad_drop,
     handle_style       = handle_style,
     handle_bend_dir    = handle_bend_dir,
     handle_offset_side = handle_offset_side,
