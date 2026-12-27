@@ -15,6 +15,8 @@ Design, measurements and print settings: README.md. This file is the handoff.
 
 - 2026-12-26 single-bracket cases (Mike: model individual brackets and torque), group 'one bracket alone' beside 'both brackets'; 2 mm mesh (run 136 s). Both brackets: 3 walls passes (2.33, +12 g, +10 min). One bracket alone: sideways 30 kg 1.44, + 30 kg down 1.16, whole bench twist 180 N m (30 kg at the front corner x 0.61 m) 0.40, no setting fixes it (40 % infill 0.54); the twist peak sits by the bench-tied top and wall-held back corner (least reliable spot; finer meshes read about 0.5-0.6). Results and recommendations are now reported per scenario group.
 
+- 2026-12-27 orientation study (Mike: layer orientation matters, CNC Kitchen's 45 deg article): 118 print directions scored, 7 picks sliced by Studio (one copy, supports on). Flat (as sliced) is already the strongest way up for both scenarios, with datasheet and weak layer bonding: no direction beats it by 5 %. The 45 deg tilts score lower (system 1.75-1.81 vs 1.94; 1.07-1.21 vs 1.91 with weak bonding), balance on an edge and cost 170-186 g / 344-384 min vs 77 g / 86 min. Why: the bench loads bend the plate and arm in the plane of the layers. Same run with the layer-shear strength recalibrated (0.85 x across-layer, was 0.6): part alone twist 0.49 (was 0.40), system worst 1.94 (3 walls 2.34), half bonding hurts less (system worst 1.91, was 1.58); 7 cases switch to failing through the layers at half bonding.
+
 ## Next steps
 
 - Mike: confirm or change the loads on the analysis page; say whether the printed bracket is installed and what it has survived.

@@ -1,7 +1,7 @@
 {
  "cases": [
   {
-   "sf_min": 39.76,
+   "sf_min": 44.12,
    "at": [
     3.4,
     -4.0,
@@ -14,10 +14,22 @@
    "name": "pulled away from the wall",
    "status": "proposed",
    "group": "part alone",
-   "max_deflection_mm": 0.031
+   "max_deflection_mm": 0.031,
+   "through_layers": false,
+   "weak_layers": {
+    "sf_min": 39.06,
+    "mode": "bending/tension along the layers",
+    "layer": 101,
+    "at": [
+     3.4,
+     -4.0,
+     30.0
+    ],
+    "through_layers": false
+   }
   },
   {
-   "sf_min": 40.25,
+   "sf_min": 45.12,
    "at": [
     3.4,
     -4.0,
@@ -30,7 +42,19 @@
    "name": "shoved toward the wall",
    "status": "proposed",
    "group": "part alone",
-   "max_deflection_mm": 0.031
+   "max_deflection_mm": 0.031,
+   "through_layers": false,
+   "weak_layers": {
+    "sf_min": 44.47,
+    "mode": "bending/tension along the layers",
+    "layer": 101,
+    "at": [
+     3.4,
+     -4.0,
+     30.0
+    ],
+    "through_layers": false
+   }
   },
   {
    "sf_min": 1.44,
@@ -46,7 +70,19 @@
    "name": "shoved sideways",
    "status": "proposed",
    "group": "part alone",
-   "max_deflection_mm": 2.263
+   "max_deflection_mm": 2.261,
+   "through_layers": false,
+   "weak_layers": {
+    "sf_min": 1.18,
+    "mode": "through the layer lines: layers sliding",
+    "layer": 57,
+    "at": [
+     8.0,
+     -32.2,
+     17.0
+    ],
+    "through_layers": true
+   }
   },
   {
    "sf_min": 1.16,
@@ -62,26 +98,50 @@
    "name": "heavy load + shoved sideways",
    "status": "proposed",
    "group": "part alone",
-   "max_deflection_mm": 2.62
+   "max_deflection_mm": 2.618,
+   "through_layers": false,
+   "weak_layers": {
+    "sf_min": 1.08,
+    "mode": "through the layer lines: layers pulled apart",
+    "layer": 71,
+    "at": [
+     8.4,
+     -29.3,
+     21.0
+    ],
+    "through_layers": true
+   }
   },
   {
-   "sf_min": 0.41,
+   "sf_min": 0.49,
    "at": [
     3.4,
     -4.0,
-    30.0
+    0.0
    ],
-   "layer": 101,
-   "height_mm": 30.0,
+   "layer": 1,
+   "height_mm": 0.0,
    "mode": "bending/tension along the layers",
    "pass": false,
    "name": "twisted clockwise (seen from above)",
    "status": "proposed",
    "group": "part alone",
-   "max_deflection_mm": 7.217
+   "max_deflection_mm": 7.201,
+   "through_layers": false,
+   "weak_layers": {
+    "sf_min": 0.46,
+    "mode": "bending/tension along the layers",
+    "layer": 1,
+    "at": [
+     3.4,
+     -4.0,
+     0.0
+    ],
+    "through_layers": false
+   }
   },
   {
-   "sf_min": 0.4,
+   "sf_min": 0.49,
    "at": [
     3.4,
     -4.0,
@@ -94,10 +154,22 @@
    "name": "twisted counterclockwise (seen from above)",
    "status": "proposed",
    "group": "part alone",
-   "max_deflection_mm": 7.217
+   "max_deflection_mm": 7.201,
+   "through_layers": false,
+   "weak_layers": {
+    "sf_min": 0.44,
+    "mode": "bending/tension along the layers",
+    "layer": 101,
+    "at": [
+     3.4,
+     -4.0,
+     30.0
+    ],
+    "through_layers": false
+   }
   },
   {
-   "sf_min": 79.51,
+   "sf_min": 88.25,
    "at": [
     3.4,
     -4.0,
@@ -110,10 +182,22 @@
    "name": "bench pulled away from the wall",
    "status": "proposed",
    "group": "system: 2 brackets on a 7 ft bench",
-   "max_deflection_mm": 0.015
+   "max_deflection_mm": 0.015,
+   "through_layers": false,
+   "weak_layers": {
+    "sf_min": 78.12,
+    "mode": "bending/tension along the layers",
+    "layer": 101,
+    "at": [
+     3.4,
+     -4.0,
+     30.0
+    ],
+    "through_layers": false
+   }
   },
   {
-   "sf_min": 80.5,
+   "sf_min": 90.24,
    "at": [
     3.4,
     -4.0,
@@ -126,7 +210,19 @@
    "name": "bench shoved toward the wall",
    "status": "proposed",
    "group": "system: 2 brackets on a 7 ft bench",
-   "max_deflection_mm": 0.015
+   "max_deflection_mm": 0.015,
+   "through_layers": false,
+   "weak_layers": {
+    "sf_min": 88.94,
+    "mode": "bending/tension along the layers",
+    "layer": 101,
+    "at": [
+     3.4,
+     -4.0,
+     30.0
+    ],
+    "through_layers": false
+   }
   },
   {
    "sf_min": 2.88,
@@ -142,7 +238,19 @@
    "name": "bench shoved sideways (+z)",
    "status": "proposed",
    "group": "system: 2 brackets on a 7 ft bench",
-   "max_deflection_mm": 1.131
+   "max_deflection_mm": 1.13,
+   "through_layers": false,
+   "weak_layers": {
+    "sf_min": 2.36,
+    "mode": "through the layer lines: layers sliding",
+    "layer": 57,
+    "at": [
+     8.0,
+     -32.2,
+     17.0
+    ],
+    "through_layers": true
+   }
   },
   {
    "sf_min": 2.88,
@@ -158,10 +266,22 @@
    "name": "bench shoved sideways (-z)",
    "status": "proposed",
    "group": "system: 2 brackets on a 7 ft bench",
-   "max_deflection_mm": 1.131
+   "max_deflection_mm": 1.13,
+   "through_layers": false,
+   "weak_layers": {
+    "sf_min": 2.1,
+    "mode": "through the layer lines: layers sliding",
+    "layer": 25,
+    "at": [
+     8.0,
+     -41.3,
+     7.4
+    ],
+    "through_layers": true
+   }
   },
   {
-   "sf_min": 3.59,
+   "sf_min": 3.57,
    "at": [
     104.5,
     -18.6,
@@ -174,23 +294,47 @@
    "name": "heavy load on the bench",
    "status": "proposed",
    "group": "system: 2 brackets on a 7 ft bench",
-   "max_deflection_mm": 0.943
+   "max_deflection_mm": 0.943,
+   "through_layers": false,
+   "weak_layers": {
+    "sf_min": 3.55,
+    "mode": "bending/tension along the layers",
+    "layer": 1,
+    "at": [
+     104.5,
+     -18.6,
+     0.0
+    ],
+    "through_layers": false
+   }
   },
   {
-   "sf_min": 3.57,
+   "sf_min": 3.55,
    "at": [
-    105.6,
-    -17.5,
-    30.0
+    104.5,
+    -18.6,
+    0.0
    ],
-   "layer": 101,
-   "height_mm": 30.0,
+   "layer": 1,
+   "height_mm": 0.0,
    "mode": "bending/tension along the layers",
    "pass": true,
    "name": "heavy load + pulled away",
    "status": "proposed",
    "group": "system: 2 brackets on a 7 ft bench",
-   "max_deflection_mm": 0.958
+   "max_deflection_mm": 0.957,
+   "through_layers": false,
+   "weak_layers": {
+    "sf_min": 3.53,
+    "mode": "bending/tension along the layers",
+    "layer": 1,
+    "at": [
+     104.5,
+     -18.6,
+     0.0
+    ],
+    "through_layers": false
+   }
   },
   {
    "sf_min": 1.94,
@@ -206,7 +350,19 @@
    "name": "heavy load + shoved sideways",
    "status": "proposed",
    "group": "system: 2 brackets on a 7 ft bench",
-   "max_deflection_mm": 1.611
+   "max_deflection_mm": 1.61,
+   "through_layers": false,
+   "weak_layers": {
+    "sf_min": 1.91,
+    "mode": "through the layer lines: layers pulled apart",
+    "layer": 71,
+    "at": [
+     8.4,
+     -29.3,
+     21.0
+    ],
+    "through_layers": true
+   }
   },
   {
    "sf_min": 2.87,
@@ -222,10 +378,22 @@
    "name": "shoved sideways at a front corner (this bracket pulled)",
    "status": "proposed",
    "group": "system: 2 brackets on a 7 ft bench",
-   "max_deflection_mm": 1.137
+   "max_deflection_mm": 1.136,
+   "through_layers": false,
+   "weak_layers": {
+    "sf_min": 2.36,
+    "mode": "through the layer lines: layers sliding",
+    "layer": 57,
+    "at": [
+     8.0,
+     -32.2,
+     17.0
+    ],
+    "through_layers": true
+   }
   },
   {
-   "sf_min": 2.89,
+   "sf_min": 2.9,
    "at": [
     8.3,
     -29.5,
@@ -238,7 +406,19 @@
    "name": "shoved sideways at a front corner (this bracket pushed)",
    "status": "proposed",
    "group": "system: 2 brackets on a 7 ft bench",
-   "max_deflection_mm": 1.137
+   "max_deflection_mm": 1.135,
+   "through_layers": false,
+   "weak_layers": {
+    "sf_min": 2.36,
+    "mode": "through the layer lines: layers sliding",
+    "layer": 57,
+    "at": [
+     8.0,
+     -32.2,
+     17.0
+    ],
+    "through_layers": true
+   }
   }
  ],
  "install": [
@@ -256,7 +436,19 @@
    "name": "upper wall screw tightened (2 N m)",
    "status": "proposed",
    "group": "part alone",
-   "max_deflection_mm": 0.231
+   "max_deflection_mm": 0.23,
+   "through_layers": false,
+   "weak_layers": {
+    "sf_min": 0.48,
+    "mode": "through the layer lines: layers sliding",
+    "layer": 60,
+    "at": [
+     6.6,
+     -46.7,
+     18.0
+    ],
+    "through_layers": true
+   }
   },
   {
    "sf_min": 0.38,
@@ -272,31 +464,25 @@
    "name": "lower wall screw tightened (2 N m)",
    "status": "proposed",
    "group": "part alone",
-   "max_deflection_mm": 0.228
+   "max_deflection_mm": 0.228,
+   "through_layers": false,
+   "weak_layers": {
+    "sf_min": 0.38,
+    "mode": "bending/tension along the layers",
+    "layer": 43,
+    "at": [
+     4.9,
+     -101.9,
+     12.7
+    ],
+    "through_layers": false
+   }
   }
  ],
  "sweep": {
   "force_N": 100,
   "n_cases": 216,
   "worst": [
-   {
-    "face": 40,
-    "face_name": null,
-    "direction": [
-     0.0,
-     0.0,
-     1.0
-    ],
-    "force_N": 100,
-    "sf_min": 2.49,
-    "at": [
-     133.8,
-     -24.9,
-     22.3
-    ],
-    "layer": 75,
-    "mode": "layers pulled apart"
-   },
    {
     "face": 38,
     "face_name": null,
@@ -306,32 +492,32 @@
      -1.0
     ],
     "force_N": 100,
-    "sf_min": 2.54,
+    "sf_min": 2.62,
     "at": [
      138.3,
      -24.9,
      8.4
     ],
     "layer": 29,
-    "mode": "layers pulled apart"
+    "mode": "through the layer lines: layers pulled apart"
    },
    {
-    "face": 39,
+    "face": 40,
     "face_name": null,
     "direction": [
-     -0.0,
      0.0,
-     -1.0
+     0.0,
+     1.0
     ],
     "force_N": 100,
-    "sf_min": 2.79,
+    "sf_min": 2.76,
     "at": [
      138.8,
      -25.4,
      21.5
     ],
     "layer": 72,
-    "mode": "layers pulled apart"
+    "mode": "through the layer lines: layers pulled apart"
    },
    {
     "face": 37,
@@ -342,32 +528,32 @@
      1.0
     ],
     "force_N": 100,
-    "sf_min": 2.91,
+    "sf_min": 2.92,
     "at": [
-     133.8,
-     -24.9,
-     7.7
+     132.5,
+     -26.1,
+     8.6
     ],
-    "layer": 26,
-    "mode": "layers pulled apart"
+    "layer": 29,
+    "mode": "through the layer lines: layers pulled apart"
    },
    {
-    "face": 45,
+    "face": 39,
     "face_name": null,
     "direction": [
+     0.0,
      -0.0,
-     -0.0,
-     -1.0
+     1.0
     ],
     "force_N": 100,
-    "sf_min": 4.79,
+    "sf_min": 2.92,
     "at": [
-     3.4,
-     -4.0,
-     30.0
+     138.3,
+     -24.9,
+     8.4
     ],
-    "layer": 101,
-    "mode": "bending/tension along the layers"
+    "layer": 29,
+    "mode": "through the layer lines: layers pulled apart"
    },
    {
     "face": 2,
@@ -378,7 +564,7 @@
      -0.0
     ],
     "force_N": 100,
-    "sf_min": 5.08,
+    "sf_min": 5.12,
     "at": [
      71.6,
      -27.2,
@@ -388,22 +574,22 @@
     "mode": "bending/tension along the layers"
    },
    {
-    "face": 46,
+    "face": 45,
     "face_name": null,
     "direction": [
-     0.0,
-     0.0,
-     1.0
+     -0.0,
+     1.0,
+     -0.0
     ],
     "force_N": 100,
-    "sf_min": 5.28,
+    "sf_min": 5.5,
     "at": [
-     106.0,
-     -27.1,
-     28.8
+     104.5,
+     -18.6,
+     0.0
     ],
-    "layer": 96,
-    "mode": "layers pulled apart"
+    "layer": 1,
+    "mode": "bending/tension along the layers"
    },
    {
     "face": 33,
@@ -422,6 +608,24 @@
     ],
     "layer": 101,
     "mode": "bending/tension along the layers"
+   },
+   {
+    "face": 46,
+    "face_name": null,
+    "direction": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "force_N": 100,
+    "sf_min": 5.62,
+    "at": [
+     106.0,
+     -27.1,
+     28.8
+    ],
+    "layer": 96,
+    "mode": "through the layer lines: layers pulled apart"
    }
   ]
  },
@@ -431,9 +635,9 @@
    "kind": "settings",
    "walls": 2,
    "infill": 0.15,
-   "sf_min": 0.4,
+   "sf_min": 0.49,
    "by_group": {
-    "part alone": 0.4,
+    "part alone": 0.49,
     "system: 2 brackets on a 7 ft bench": 1.94
    },
    "pass": false,
@@ -450,10 +654,10 @@
    "kind": "settings",
    "walls": 3,
    "infill": 0.15,
-   "sf_min": 0.44,
+   "sf_min": 0.52,
    "by_group": {
-    "part alone": 0.44,
-    "system: 2 brackets on a 7 ft bench": 2.33
+    "part alone": 0.52,
+    "system: 2 brackets on a 7 ft bench": 2.34
    },
    "pass": false,
    "pass_by_group": {
@@ -469,10 +673,10 @@
    "kind": "settings",
    "walls": 4,
    "infill": 0.15,
-   "sf_min": 0.47,
+   "sf_min": 0.55,
    "by_group": {
-    "part alone": 0.47,
-    "system: 2 brackets on a 7 ft bench": 2.8
+    "part alone": 0.55,
+    "system: 2 brackets on a 7 ft bench": 2.81
    },
    "pass": false,
    "pass_by_group": {
@@ -488,10 +692,10 @@
    "kind": "settings",
    "walls": 6,
    "infill": 0.15,
-   "sf_min": 0.44,
+   "sf_min": 0.59,
    "by_group": {
-    "part alone": 0.44,
-    "system: 2 brackets on a 7 ft bench": 4.13
+    "part alone": 0.59,
+    "system: 2 brackets on a 7 ft bench": 4.14
    },
    "pass": false,
    "pass_by_group": {
@@ -507,9 +711,9 @@
    "kind": "settings",
    "walls": 2,
    "infill": 0.25,
-   "sf_min": 0.44,
+   "sf_min": 0.53,
    "by_group": {
-    "part alone": 0.44,
+    "part alone": 0.53,
     "system: 2 brackets on a 7 ft bench": 2.53
    },
    "pass": false,
@@ -526,9 +730,9 @@
    "kind": "settings",
    "walls": 2,
    "infill": 0.4,
-   "sf_min": 0.54,
+   "sf_min": 0.6,
    "by_group": {
-    "part alone": 0.54,
+    "part alone": 0.6,
     "system: 2 brackets on a 7 ft bench": 3.45
    },
    "pass": false,
@@ -541,47 +745,11 @@
    "cost_from": "sliced (plate of 2, per part)"
   },
   {
-   "change": "print on its side (part x up)",
-   "kind": "orientation",
-   "sf_min": 0.26,
-   "by_group": {
-    "part alone": 0.26,
-    "system: 2 brackets on a 7 ft bench": 1.41
-   },
-   "pass": false,
-   "pass_by_group": {
-    "part alone": false,
-    "system: 2 brackets on a 7 ft bench": false
-   },
-   "grams": 73.1,
-   "minutes": null,
-   "cost_from": "as sliced; supports not counted",
-   "note": "same settings; supports, bed contact and stiffness redistribution not checked"
-  },
-  {
-   "change": "print on its side (part y up)",
-   "kind": "orientation",
-   "sf_min": 0.38,
-   "by_group": {
-    "part alone": 0.38,
-    "system: 2 brackets on a 7 ft bench": 1.4
-   },
-   "pass": false,
-   "pass_by_group": {
-    "part alone": false,
-    "system: 2 brackets on a 7 ft bench": false
-   },
-   "grams": 73.1,
-   "minutes": null,
-   "cost_from": "as sliced; supports not counted",
-   "note": "same settings; supports, bed contact and stiffness redistribution not checked"
-  },
-  {
    "change": "filament PLA",
    "kind": "filament",
-   "sf_min": 0.28,
+   "sf_min": 0.34,
    "by_group": {
-    "part alone": 0.28,
+    "part alone": 0.34,
     "system: 2 brackets on a 7 ft bench": 1.33
    },
    "pass": false,
@@ -597,9 +765,9 @@
   {
    "change": "filament ASA",
    "kind": "filament",
-   "sf_min": 0.29,
+   "sf_min": 0.35,
    "by_group": {
-    "part alone": 0.29,
+    "part alone": 0.35,
     "system: 2 brackets on a 7 ft bench": 1.41
    },
    "pass": false,
@@ -615,9 +783,9 @@
   {
    "change": "filament PLA-CF",
    "kind": "filament",
-   "sf_min": 0.3,
+   "sf_min": 0.36,
    "by_group": {
-    "part alone": 0.3,
+    "part alone": 0.36,
     "system: 2 brackets on a 7 ft bench": 1.44
    },
    "pass": false,
@@ -633,10 +801,10 @@
   {
    "change": "filament PA-CF",
    "kind": "filament",
-   "sf_min": 0.7,
+   "sf_min": 0.86,
    "by_group": {
-    "part alone": 0.7,
-    "system: 2 brackets on a 7 ft bench": 3.48
+    "part alone": 0.86,
+    "system: 2 brackets on a 7 ft bench": 3.49
    },
    "pass": false,
    "pass_by_group": {
@@ -649,7 +817,7 @@
    "note": "strengths only; the stiffer or softer part spreads load a little differently"
   }
  ],
- "recommendation": "part alone: no tried setting reaches SF 2.0 (best: 40 % infill, 0.54). Change the geometry where 'twisted counterclockwise (seen from above)' fails, around [3.4, -4.0, 30.0] (layer 101), or check the load is not overstated. system: 2 brackets on a 7 ft bench: cheapest setting that passes is 3 walls (+12 g, +10 min), worst SF 2.33.",
+ "recommendation": "part alone: no tried setting reaches SF 2.0 (best: 40 % infill, 0.6). Change the geometry where 'twisted clockwise (seen from above)' fails, around [3.4, -4.0, 0.0] (layer 1), or check the load is not overstated. system: 2 brackets on a 7 ft bench: cheapest setting that passes is 3 walls (+12 g, +10 min), worst SF 2.34.",
  "checklist": [
   {
    "item": "printing",
@@ -673,16 +841,2777 @@
   }
  ],
  "warnings": [],
+ "orientation": {
+  "candidates": [
+   {
+    "label": "as sliced",
+    "also": [
+     "about the strongest for part alone",
+     "about the strongest with no more support than now for part alone",
+     "about the strongest for system: 2 brackets on a 7 ft bench",
+     "about the strongest with no more support than now for system: 2 brackets on a 7 ft bench",
+     "about the strongest with datasheet layer bonding"
+    ],
+    "up": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "describe": "part +z up",
+    "tilt_deg": 0.0,
+    "sf_min": 0.49,
+    "sf_weak": 0.44,
+    "by_group": {
+     "part alone": 0.49,
+     "system: 2 brackets on a 7 ft bench": 1.94
+    },
+    "by_group_weak": {
+     "part alone": 0.44,
+     "system: 2 brackets on a 7 ft bench": 1.91
+    },
+    "through_layers": 0,
+    "through_layers_weak": 7,
+    "n_cases": 15,
+    "pass": false,
+    "height_mm": 30.0,
+    "footprint_mm": [
+     166.0,
+     118.8
+    ],
+    "fits": true,
+    "bed_mm2": 5049.0,
+    "on_edge": false,
+    "support_area_mm2": 311.0,
+    "support_cm3": 2.7,
+    "support_on": [
+     [
+      "upper_slot_countersink",
+      33
+     ],
+     [
+      "lower_slot_countersink",
+      33
+     ]
+    ]
+   },
+   {
+    "label": "part x axis up",
+    "also": [],
+    "up": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "describe": "part +x up",
+    "tilt_deg": 90.0,
+    "sf_min": 0.32,
+    "sf_weak": 0.16,
+    "by_group": {
+     "part alone": 0.32,
+     "system: 2 brackets on a 7 ft bench": 1.75
+    },
+    "by_group_weak": {
+     "part alone": 0.16,
+     "system: 2 brackets on a 7 ft bench": 1.09
+    },
+    "through_layers": 14,
+    "through_layers_weak": 15,
+    "n_cases": 15,
+    "pass": false,
+    "height_mm": 166.0,
+    "footprint_mm": [
+     118.8,
+     30.0
+    ],
+    "fits": true,
+    "bed_mm2": 3438.0,
+    "on_edge": false,
+    "support_area_mm2": 1152.0,
+    "support_cm3": 47.1,
+    "support_on": [
+     [
+      "outer_tower_rail_face",
+      480
+     ]
+    ]
+   },
+   {
+    "label": "part y axis up",
+    "also": [],
+    "up": [
+     -0.0,
+     -1.0,
+     -0.0
+    ],
+    "describe": "part -y up",
+    "tilt_deg": 90.0,
+    "sf_min": 0.49,
+    "sf_weak": 0.39,
+    "by_group": {
+     "part alone": 0.49,
+     "system: 2 brackets on a 7 ft bench": 1.75
+    },
+    "by_group_weak": {
+     "part alone": 0.39,
+     "system: 2 brackets on a 7 ft bench": 1.03
+    },
+    "through_layers": 7,
+    "through_layers_weak": 15,
+    "n_cases": 15,
+    "pass": false,
+    "height_mm": 118.8,
+    "footprint_mm": [
+     166.0,
+     30.0
+    ],
+    "fits": true,
+    "bed_mm2": 2952.0,
+    "on_edge": false,
+    "support_area_mm2": 3876.0,
+    "support_cm3": 84.2,
+    "support_on": [
+     [
+      "notch_floor",
+      1770
+     ]
+    ]
+   },
+   {
+    "label": "tilted 45 deg about the bed's x axis",
+    "also": [],
+    "up": [
+     -0.0,
+     -0.707,
+     -0.707
+    ],
+    "describe": "part [-0.00, -0.71, -0.71] up",
+    "tilt_deg": 45.0,
+    "sf_min": 0.49,
+    "sf_weak": 0.43,
+    "by_group": {
+     "part alone": 0.49,
+     "system: 2 brackets on a 7 ft bench": 1.75
+    },
+    "by_group_weak": {
+     "part alone": 0.43,
+     "system: 2 brackets on a 7 ft bench": 1.07
+    },
+    "through_layers": 9,
+    "through_layers_weak": 15,
+    "n_cases": 15,
+    "pass": false,
+    "height_mm": 105.2,
+    "footprint_mm": [
+     166.0,
+     105.2
+    ],
+    "fits": true,
+    "bed_mm2": 0.0,
+    "on_edge": true,
+    "support_area_mm2": 7121.0,
+    "support_cm3": 134.3,
+    "support_on": [
+     [
+      "notch_floor",
+      1770
+     ],
+     [
+      "outer_tower_top",
+      1722
+     ],
+     [
+      "inner_tower_top",
+      1230
+     ]
+    ]
+   },
+   {
+    "label": "tilted 45 deg about the bed's x axis, other way",
+    "also": [],
+    "up": [
+     0.0,
+     -0.707,
+     0.707
+    ],
+    "describe": "part [0.00, -0.71, 0.71] up",
+    "tilt_deg": 45.0,
+    "sf_min": 0.48,
+    "sf_weak": 0.45,
+    "by_group": {
+     "part alone": 0.48,
+     "system: 2 brackets on a 7 ft bench": 1.76
+    },
+    "by_group_weak": {
+     "part alone": 0.45,
+     "system: 2 brackets on a 7 ft bench": 1.08
+    },
+    "through_layers": 9,
+    "through_layers_weak": 11,
+    "n_cases": 15,
+    "pass": false,
+    "height_mm": 105.2,
+    "footprint_mm": [
+     166.0,
+     105.2
+    ],
+    "fits": true,
+    "bed_mm2": 0.0,
+    "on_edge": true,
+    "support_area_mm2": 7123.0,
+    "support_cm3": 134.3,
+    "support_on": [
+     [
+      "notch_floor",
+      1770
+     ],
+     [
+      "outer_tower_top",
+      1722
+     ],
+     [
+      "inner_tower_top",
+      1230
+     ]
+    ]
+   },
+   {
+    "label": "tilted 45 deg about the bed's y axis",
+    "also": [],
+    "up": [
+     0.707,
+     -0.0,
+     -0.707
+    ],
+    "describe": "part [0.71, -0.00, -0.71] up",
+    "tilt_deg": 45.0,
+    "sf_min": 0.38,
+    "sf_weak": 0.2,
+    "by_group": {
+     "part alone": 0.38,
+     "system: 2 brackets on a 7 ft bench": 1.81
+    },
+    "by_group_weak": {
+     "part alone": 0.2,
+     "system: 2 brackets on a 7 ft bench": 1.18
+    },
+    "through_layers": 8,
+    "through_layers_weak": 15,
+    "n_cases": 15,
+    "pass": false,
+    "height_mm": 138.6,
+    "footprint_mm": [
+     138.6,
+     118.8
+    ],
+    "fits": true,
+    "bed_mm2": 0.0,
+    "on_edge": true,
+    "support_area_mm2": 6803.0,
+    "support_cm3": 230.8,
+    "support_on": [
+     [
+      "wall_back",
+      3438
+     ],
+     [
+      "outer_tower_rail_face",
+      480
+     ]
+    ]
+   },
+   {
+    "label": "tilted 45 deg about the bed's y axis, other way",
+    "also": [],
+    "up": [
+     0.707,
+     0.0,
+     0.707
+    ],
+    "describe": "part [0.71, 0.00, 0.71] up",
+    "tilt_deg": 45.0,
+    "sf_min": 0.38,
+    "sf_weak": 0.2,
+    "by_group": {
+     "part alone": 0.38,
+     "system: 2 brackets on a 7 ft bench": 1.81
+    },
+    "by_group_weak": {
+     "part alone": 0.2,
+     "system: 2 brackets on a 7 ft bench": 1.21
+    },
+    "through_layers": 8,
+    "through_layers_weak": 15,
+    "n_cases": 15,
+    "pass": false,
+    "height_mm": 138.6,
+    "footprint_mm": [
+     138.6,
+     118.8
+    ],
+    "fits": true,
+    "bed_mm2": 0.0,
+    "on_edge": true,
+    "support_area_mm2": 6803.0,
+    "support_cm3": 230.7,
+    "support_on": [
+     [
+      "wall_back",
+      3438
+     ],
+     [
+      "outer_tower_rail_face",
+      480
+     ]
+    ]
+   }
+  ],
+  "map": [
+   {
+    "up": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "sf": 0.49,
+    "sf_weak": 0.44,
+    "g": {
+     "part alone": 0.49,
+     "system: 2 brackets on a 7 ft bench": 1.94
+    },
+    "gw": {
+     "part alone": 0.44,
+     "system: 2 brackets on a 7 ft bench": 1.91
+    },
+    "support_cm3": 2.7,
+    "fits": true
+   },
+   {
+    "up": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "sf": 0.32,
+    "sf_weak": 0.16,
+    "g": {
+     "part alone": 0.32,
+     "system: 2 brackets on a 7 ft bench": 1.75
+    },
+    "gw": {
+     "part alone": 0.16,
+     "system: 2 brackets on a 7 ft bench": 1.09
+    },
+    "support_cm3": 47.1,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.0,
+     -1.0,
+     -0.0
+    ],
+    "sf": 0.49,
+    "sf_weak": 0.39,
+    "g": {
+     "part alone": 0.49,
+     "system: 2 brackets on a 7 ft bench": 1.75
+    },
+    "gw": {
+     "part alone": 0.39,
+     "system: 2 brackets on a 7 ft bench": 1.03
+    },
+    "support_cm3": 84.2,
+    "fits": true
+   },
+   {
+    "up": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "sf": 0.49,
+    "sf_weak": 0.44,
+    "g": {
+     "part alone": 0.49,
+     "system: 2 brackets on a 7 ft bench": 1.94
+    },
+    "gw": {
+     "part alone": 0.44,
+     "system: 2 brackets on a 7 ft bench": 1.91
+    },
+    "support_cm3": 2.7,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.0,
+     -0.707,
+     -0.707
+    ],
+    "sf": 0.49,
+    "sf_weak": 0.43,
+    "g": {
+     "part alone": 0.49,
+     "system: 2 brackets on a 7 ft bench": 1.75
+    },
+    "gw": {
+     "part alone": 0.43,
+     "system: 2 brackets on a 7 ft bench": 1.07
+    },
+    "support_cm3": 134.3,
+    "fits": true
+   },
+   {
+    "up": [
+     0.0,
+     -0.707,
+     0.707
+    ],
+    "sf": 0.48,
+    "sf_weak": 0.45,
+    "g": {
+     "part alone": 0.48,
+     "system: 2 brackets on a 7 ft bench": 1.76
+    },
+    "gw": {
+     "part alone": 0.45,
+     "system: 2 brackets on a 7 ft bench": 1.08
+    },
+    "support_cm3": 134.3,
+    "fits": true
+   },
+   {
+    "up": [
+     0.707,
+     -0.0,
+     -0.707
+    ],
+    "sf": 0.38,
+    "sf_weak": 0.2,
+    "g": {
+     "part alone": 0.38,
+     "system: 2 brackets on a 7 ft bench": 1.81
+    },
+    "gw": {
+     "part alone": 0.2,
+     "system: 2 brackets on a 7 ft bench": 1.18
+    },
+    "support_cm3": 230.8,
+    "fits": true
+   },
+   {
+    "up": [
+     0.707,
+     0.0,
+     0.707
+    ],
+    "sf": 0.38,
+    "sf_weak": 0.2,
+    "g": {
+     "part alone": 0.38,
+     "system: 2 brackets on a 7 ft bench": 1.81
+    },
+    "gw": {
+     "part alone": 0.2,
+     "system: 2 brackets on a 7 ft bench": 1.21
+    },
+    "support_cm3": 230.7,
+    "fits": true
+   },
+   {
+    "up": [
+     0.035,
+     -0.089,
+     0.995
+    ],
+    "sf": 0.48,
+    "sf_weak": 0.43,
+    "g": {
+     "part alone": 0.48,
+     "system: 2 brackets on a 7 ft bench": 1.94
+    },
+    "gw": {
+     "part alone": 0.43,
+     "system: 2 brackets on a 7 ft bench": 1.92
+    },
+    "support_cm3": 27.9,
+    "fits": true
+   },
+   {
+    "up": [
+     0.148,
+     -0.073,
+     -0.986
+    ],
+    "sf": 0.48,
+    "sf_weak": 0.41,
+    "g": {
+     "part alone": 0.48,
+     "system: 2 brackets on a 7 ft bench": 1.94
+    },
+    "gw": {
+     "part alone": 0.41,
+     "system: 2 brackets on a 7 ft bench": 1.93
+    },
+    "support_cm3": 62.6,
+    "fits": true
+   },
+   {
+    "up": [
+     0.204,
+     0.059,
+     0.977
+    ],
+    "sf": 0.47,
+    "sf_weak": 0.36,
+    "g": {
+     "part alone": 0.47,
+     "system: 2 brackets on a 7 ft bench": 1.92
+    },
+    "gw": {
+     "part alone": 0.36,
+     "system: 2 brackets on a 7 ft bench": 1.74
+    },
+    "support_cm3": 94.8,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.13,
+     -0.214,
+     0.968
+    ],
+    "sf": 0.48,
+    "sf_weak": 0.41,
+    "g": {
+     "part alone": 0.48,
+     "system: 2 brackets on a 7 ft bench": 1.9
+    },
+    "gw": {
+     "part alone": 0.41,
+     "system: 2 brackets on a 7 ft bench": 1.55
+    },
+    "support_cm3": 97.7,
+    "fits": true
+   },
+   {
+    "up": [
+     0.055,
+     -0.278,
+     -0.959
+    ],
+    "sf": 0.48,
+    "sf_weak": 0.46,
+    "g": {
+     "part alone": 0.48,
+     "system: 2 brackets on a 7 ft bench": 1.89
+    },
+    "gw": {
+     "part alone": 0.46,
+     "system: 2 brackets on a 7 ft bench": 1.55
+    },
+    "support_cm3": 61.5,
+    "fits": true
+   },
+   {
+    "up": [
+     0.252,
+     -0.185,
+     0.95
+    ],
+    "sf": 0.46,
+    "sf_weak": 0.34,
+    "g": {
+     "part alone": 0.46,
+     "system: 2 brackets on a 7 ft bench": 1.94
+    },
+    "gw": {
+     "part alone": 0.34,
+     "system: 2 brackets on a 7 ft bench": 1.92
+    },
+    "support_cm3": 110.6,
+    "fits": true
+   },
+   {
+    "up": [
+     0.337,
+     0.037,
+     -0.941
+    ],
+    "sf": 0.45,
+    "sf_weak": 0.31,
+    "g": {
+     "part alone": 0.45,
+     "system: 2 brackets on a 7 ft bench": 1.9
+    },
+    "gw": {
+     "part alone": 0.31,
+     "system: 2 brackets on a 7 ft bench": 1.52
+    },
+    "support_cm3": 124.9,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.24,
+     -0.273,
+     -0.932
+    ],
+    "sf": 0.47,
+    "sf_weak": 0.35,
+    "g": {
+     "part alone": 0.47,
+     "system: 2 brackets on a 7 ft bench": 1.84
+    },
+    "gw": {
+     "part alone": 0.35,
+     "system: 2 brackets on a 7 ft bench": 1.34
+    },
+    "support_cm3": 155.2,
+    "fits": true
+   },
+   {
+    "up": [
+     0.008,
+     -0.385,
+     0.923
+    ],
+    "sf": 0.48,
+    "sf_weak": 0.44,
+    "g": {
+     "part alone": 0.48,
+     "system: 2 brackets on a 7 ft bench": 1.86
+    },
+    "gw": {
+     "part alone": 0.44,
+     "system: 2 brackets on a 7 ft bench": 1.42
+    },
+    "support_cm3": 60.0,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.281,
+     0.294,
+     0.914
+    ],
+    "sf": 0.46,
+    "sf_weak": 0.35,
+    "g": {
+     "part alone": 0.46,
+     "system: 2 brackets on a 7 ft bench": 1.91
+    },
+    "gw": {
+     "part alone": 0.35,
+     "system: 2 brackets on a 7 ft bench": 1.72
+    },
+    "support_cm3": 126.1,
+    "fits": true
+   },
+   {
+    "up": [
+     0.425,
+     -0.028,
+     0.905
+    ],
+    "sf": 0.44,
+    "sf_weak": 0.27,
+    "g": {
+     "part alone": 0.44,
+     "system: 2 brackets on a 7 ft bench": 1.9
+    },
+    "gw": {
+     "part alone": 0.27,
+     "system: 2 brackets on a 7 ft bench": 1.57
+    },
+    "support_cm3": 136.5,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.348,
+     -0.278,
+     0.895
+    ],
+    "sf": 0.45,
+    "sf_weak": 0.3,
+    "g": {
+     "part alone": 0.45,
+     "system: 2 brackets on a 7 ft bench": 1.82
+    },
+    "gw": {
+     "part alone": 0.3,
+     "system: 2 brackets on a 7 ft bench": 1.22
+    },
+    "support_cm3": 202.0,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.071,
+     -0.457,
+     -0.886
+    ],
+    "sf": 0.49,
+    "sf_weak": 0.43,
+    "g": {
+     "part alone": 0.49,
+     "system: 2 brackets on a 7 ft bench": 1.8
+    },
+    "gw": {
+     "part alone": 0.43,
+     "system: 2 brackets on a 7 ft bench": 1.21
+    },
+    "support_cm3": 96.8,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.266,
+     0.4,
+     -0.877
+    ],
+    "sf": 0.46,
+    "sf_weak": 0.34,
+    "g": {
+     "part alone": 0.46,
+     "system: 2 brackets on a 7 ft bench": 1.9
+    },
+    "gw": {
+     "part alone": 0.34,
+     "system: 2 brackets on a 7 ft bench": 1.6
+    },
+    "support_cm3": 113.2,
+    "fits": true
+   },
+   {
+    "up": [
+     0.482,
+     -0.119,
+     -0.868
+    ],
+    "sf": 0.43,
+    "sf_weak": 0.26,
+    "g": {
+     "part alone": 0.43,
+     "system: 2 brackets on a 7 ft bench": 1.91
+    },
+    "gw": {
+     "part alone": 0.26,
+     "system: 2 brackets on a 7 ft bench": 1.47
+    },
+    "support_cm3": 160.5,
+    "fits": true
+   },
+   {
+    "up": [
+     0.449,
+     0.245,
+     0.859
+    ],
+    "sf": 0.44,
+    "sf_weak": 0.26,
+    "g": {
+     "part alone": 0.44,
+     "system: 2 brackets on a 7 ft bench": 1.82
+    },
+    "gw": {
+     "part alone": 0.26,
+     "system: 2 brackets on a 7 ft bench": 1.21
+    },
+    "support_cm3": 228.0,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.17,
+     -0.498,
+     0.85
+    ],
+    "sf": 0.47,
+    "sf_weak": 0.38,
+    "g": {
+     "part alone": 0.47,
+     "system: 2 brackets on a 7 ft bench": 1.79
+    },
+    "gw": {
+     "part alone": 0.38,
+     "system: 2 brackets on a 7 ft bench": 1.17
+    },
+    "support_cm3": 143.3,
+    "fits": true
+   },
+   {
+    "up": [
+     0.217,
+     -0.496,
+     -0.841
+    ],
+    "sf": 0.47,
+    "sf_weak": 0.39,
+    "g": {
+     "part alone": 0.47,
+     "system: 2 brackets on a 7 ft bench": 1.84
+    },
+    "gw": {
+     "part alone": 0.39,
+     "system: 2 brackets on a 7 ft bench": 1.32
+    },
+    "support_cm3": 130.0,
+    "fits": true
+   },
+   {
+    "up": [
+     0.507,
+     -0.225,
+     0.832
+    ],
+    "sf": 0.42,
+    "sf_weak": 0.25,
+    "g": {
+     "part alone": 0.42,
+     "system: 2 brackets on a 7 ft bench": 1.92
+    },
+    "gw": {
+     "part alone": 0.25,
+     "system: 2 brackets on a 7 ft bench": 1.58
+    },
+    "support_cm3": 175.0,
+    "fits": true
+   },
+   {
+    "up": [
+     0.539,
+     0.181,
+     -0.823
+    ],
+    "sf": 0.41,
+    "sf_weak": 0.24,
+    "g": {
+     "part alone": 0.41,
+     "system: 2 brackets on a 7 ft bench": 1.8
+    },
+    "gw": {
+     "part alone": 0.24,
+     "system: 2 brackets on a 7 ft bench": 1.16
+    },
+    "support_cm3": 218.8,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.281,
+     -0.509,
+     -0.814
+    ],
+    "sf": 0.47,
+    "sf_weak": 0.33,
+    "g": {
+     "part alone": 0.47,
+     "system: 2 brackets on a 7 ft bench": 1.76
+    },
+    "gw": {
+     "part alone": 0.33,
+     "system: 2 brackets on a 7 ft bench": 1.09
+    },
+    "support_cm3": 185.1,
+    "fits": true
+   },
+   {
+    "up": [
+     0.139,
+     -0.577,
+     0.805
+    ],
+    "sf": 0.48,
+    "sf_weak": 0.4,
+    "g": {
+     "part alone": 0.48,
+     "system: 2 brackets on a 7 ft bench": 1.81
+    },
+    "gw": {
+     "part alone": 0.4,
+     "system: 2 brackets on a 7 ft bench": 1.23
+    },
+    "support_cm3": 113.4,
+    "fits": true
+   },
+   {
+    "up": [
+     0.503,
+     -0.338,
+     -0.795
+    ],
+    "sf": 0.43,
+    "sf_weak": 0.26,
+    "g": {
+     "part alone": 0.43,
+     "system: 2 brackets on a 7 ft bench": 1.93
+    },
+    "gw": {
+     "part alone": 0.26,
+     "system: 2 brackets on a 7 ft bench": 1.59
+    },
+    "support_cm3": 180.7,
+    "fits": true
+   },
+   {
+    "up": [
+     0.611,
+     0.092,
+     0.786
+    ],
+    "sf": 0.4,
+    "sf_weak": 0.22,
+    "g": {
+     "part alone": 0.4,
+     "system: 2 brackets on a 7 ft bench": 1.81
+    },
+    "gw": {
+     "part alone": 0.22,
+     "system: 2 brackets on a 7 ft bench": 1.22
+    },
+    "support_cm3": 196.8,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.395,
+     -0.489,
+     0.777
+    ],
+    "sf": 0.44,
+    "sf_weak": 0.28,
+    "g": {
+     "part alone": 0.44,
+     "system: 2 brackets on a 7 ft bench": 1.76
+    },
+    "gw": {
+     "part alone": 0.28,
+     "system: 2 brackets on a 7 ft bench": 1.08
+    },
+    "support_cm3": 224.2,
+    "fits": true
+   },
+   {
+    "up": [
+     0.04,
+     -0.639,
+     -0.768
+    ],
+    "sf": 0.49,
+    "sf_weak": 0.46,
+    "g": {
+     "part alone": 0.49,
+     "system: 2 brackets on a 7 ft bench": 1.77
+    },
+    "gw": {
+     "part alone": 0.46,
+     "system: 2 brackets on a 7 ft bench": 1.1
+    },
+    "support_cm3": 89.0,
+    "fits": true
+   },
+   {
+    "up": [
+     0.469,
+     -0.452,
+     0.759
+    ],
+    "sf": 0.43,
+    "sf_weak": 0.26,
+    "g": {
+     "part alone": 0.43,
+     "system: 2 brackets on a 7 ft bench": 1.91
+    },
+    "gw": {
+     "part alone": 0.26,
+     "system: 2 brackets on a 7 ft bench": 1.67
+    },
+    "support_cm3": 177.1,
+    "fits": true
+   },
+   {
+    "up": [
+     0.661,
+     -0.017,
+     -0.75
+    ],
+    "sf": 0.39,
+    "sf_weak": 0.21,
+    "g": {
+     "part alone": 0.39,
+     "system: 2 brackets on a 7 ft bench": 1.83
+    },
+    "gw": {
+     "part alone": 0.21,
+     "system: 2 brackets on a 7 ft bench": 1.23
+    },
+    "support_cm3": 172.2,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.507,
+     -0.441,
+     -0.741
+    ],
+    "sf": 0.43,
+    "sf_weak": 0.25,
+    "g": {
+     "part alone": 0.43,
+     "system: 2 brackets on a 7 ft bench": 1.75
+    },
+    "gw": {
+     "part alone": 0.25,
+     "system: 2 brackets on a 7 ft bench": 1.08
+    },
+    "support_cm3": 255.9,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.077,
+     -0.677,
+     0.732
+    ],
+    "sf": 0.48,
+    "sf_weak": 0.43,
+    "g": {
+     "part alone": 0.48,
+     "system: 2 brackets on a 7 ft bench": 1.75
+    },
+    "gw": {
+     "part alone": 0.43,
+     "system: 2 brackets on a 7 ft bench": 1.08
+    },
+    "support_cm3": 107.6,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.406,
+     0.559,
+     0.723
+    ],
+    "sf": 0.45,
+    "sf_weak": 0.3,
+    "g": {
+     "part alone": 0.45,
+     "system: 2 brackets on a 7 ft bench": 1.85
+    },
+    "gw": {
+     "part alone": 0.3,
+     "system: 2 brackets on a 7 ft bench": 1.36
+    },
+    "support_cm3": 146.3,
+    "fits": true
+   },
+   {
+    "up": [
+     0.686,
+     -0.14,
+     0.714
+    ],
+    "sf": 0.39,
+    "sf_weak": 0.21,
+    "g": {
+     "part alone": 0.39,
+     "system: 2 brackets on a 7 ft bench": 1.85
+    },
+    "gw": {
+     "part alone": 0.21,
+     "system: 2 brackets on a 7 ft bench": 1.3
+    },
+    "support_cm3": 186.8,
+    "fits": true
+   },
+   {
+    "up": [
+     0.608,
+     0.365,
+     -0.705
+    ],
+    "sf": 0.4,
+    "sf_weak": 0.22,
+    "g": {
+     "part alone": 0.4,
+     "system: 2 brackets on a 7 ft bench": 1.76
+    },
+    "gw": {
+     "part alone": 0.22,
+     "system: 2 brackets on a 7 ft bench": 1.07
+    },
+    "support_cm3": 269.7,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.204,
+     -0.689,
+     -0.695
+    ],
+    "sf": 0.48,
+    "sf_weak": 0.34,
+    "g": {
+     "part alone": 0.48,
+     "system: 2 brackets on a 7 ft bench": 1.74
+    },
+    "gw": {
+     "part alone": 0.34,
+     "system: 2 brackets on a 7 ft bench": 1.06
+    },
+    "support_cm3": 257.6,
+    "fits": true
+   },
+   {
+    "up": [
+     0.319,
+     -0.654,
+     0.686
+    ],
+    "sf": 0.46,
+    "sf_weak": 0.33,
+    "g": {
+     "part alone": 0.46,
+     "system: 2 brackets on a 7 ft bench": 1.81
+    },
+    "gw": {
+     "part alone": 0.33,
+     "system: 2 brackets on a 7 ft bench": 1.24
+    },
+    "support_cm3": 71.0,
+    "fits": true
+   },
+   {
+    "up": [
+     0.684,
+     -0.27,
+     -0.677
+    ],
+    "sf": 0.39,
+    "sf_weak": 0.21,
+    "g": {
+     "part alone": 0.39,
+     "system: 2 brackets on a 7 ft bench": 1.9
+    },
+    "gw": {
+     "part alone": 0.21,
+     "system: 2 brackets on a 7 ft bench": 1.32
+    },
+    "support_cm3": 6.2,
+    "fits": true
+   },
+   {
+    "up": [
+     0.695,
+     0.266,
+     0.668
+    ],
+    "sf": 0.39,
+    "sf_weak": 0.21,
+    "g": {
+     "part alone": 0.39,
+     "system: 2 brackets on a 7 ft bench": 1.76
+    },
+    "gw": {
+     "part alone": 0.21,
+     "system: 2 brackets on a 7 ft bench": 1.09
+    },
+    "support_cm3": 100.2,
+    "fits": true
+   },
+   {
+    "up": [
+     0.336,
+     0.673,
+     -0.659
+    ],
+    "sf": 0.45,
+    "sf_weak": 0.3,
+    "g": {
+     "part alone": 0.45,
+     "system: 2 brackets on a 7 ft bench": 1.74
+    },
+    "gw": {
+     "part alone": 0.3,
+     "system: 2 brackets on a 7 ft bench": 1.07
+    },
+    "support_cm3": 10.0,
+    "fits": true
+   },
+   {
+    "up": [
+     0.209,
+     -0.731,
+     -0.65
+    ],
+    "sf": 0.48,
+    "sf_weak": 0.4,
+    "g": {
+     "part alone": 0.48,
+     "system: 2 brackets on a 7 ft bench": 1.76
+    },
+    "gw": {
+     "part alone": 0.4,
+     "system: 2 brackets on a 7 ft bench": 1.1
+    },
+    "support_cm3": 178.2,
+    "fits": true
+   },
+   {
+    "up": [
+     0.654,
+     -0.402,
+     0.641
+    ],
+    "sf": 0.4,
+    "sf_weak": 0.22,
+    "g": {
+     "part alone": 0.4,
+     "system: 2 brackets on a 7 ft bench": 1.92
+    },
+    "gw": {
+     "part alone": 0.22,
+     "system: 2 brackets on a 7 ft bench": 1.45
+    },
+    "support_cm3": 9.4,
+    "fits": true
+   },
+   {
+    "up": [
+     0.761,
+     0.147,
+     -0.632
+    ],
+    "sf": 0.37,
+    "sf_weak": 0.19,
+    "g": {
+     "part alone": 0.37,
+     "system: 2 brackets on a 7 ft bench": 1.76
+    },
+    "gw": {
+     "part alone": 0.19,
+     "system: 2 brackets on a 7 ft bench": 1.08
+    },
+    "support_cm3": 92.3,
+    "fits": true
+   },
+   {
+    "up": [
+     0.466,
+     0.628,
+     0.623
+    ],
+    "sf": 0.44,
+    "sf_weak": 0.26,
+    "g": {
+     "part alone": 0.44,
+     "system: 2 brackets on a 7 ft bench": 1.75
+    },
+    "gw": {
+     "part alone": 0.26,
+     "system: 2 brackets on a 7 ft bench": 1.08
+    },
+    "support_cm3": 12.4,
+    "fits": true
+   },
+   {
+    "up": [
+     0.081,
+     -0.785,
+     0.614
+    ],
+    "sf": 0.49,
+    "sf_weak": 0.44,
+    "g": {
+     "part alone": 0.49,
+     "system: 2 brackets on a 7 ft bench": 1.75
+    },
+    "gw": {
+     "part alone": 0.44,
+     "system: 2 brackets on a 7 ft bench": 1.07
+    },
+    "support_cm3": 144.8,
+    "fits": true
+   },
+   {
+    "up": [
+     0.596,
+     -0.529,
+     -0.605
+    ],
+    "sf": 0.41,
+    "sf_weak": 0.23,
+    "g": {
+     "part alone": 0.41,
+     "system: 2 brackets on a 7 ft bench": 1.89
+    },
+    "gw": {
+     "part alone": 0.23,
+     "system: 2 brackets on a 7 ft bench": 1.55
+    },
+    "support_cm3": 76.6,
+    "fits": true
+   },
+   {
+    "up": [
+     0.803,
+     0.013,
+     0.595
+    ],
+    "sf": 0.36,
+    "sf_weak": 0.19,
+    "g": {
+     "part alone": 0.36,
+     "system: 2 brackets on a 7 ft bench": 1.78
+    },
+    "gw": {
+     "part alone": 0.19,
+     "system: 2 brackets on a 7 ft bench": 1.15
+    },
+    "support_cm3": 76.7,
+    "fits": true
+   },
+   {
+    "up": [
+     0.589,
+     0.557,
+     -0.586
+    ],
+    "sf": 0.4,
+    "sf_weak": 0.22,
+    "g": {
+     "part alone": 0.4,
+     "system: 2 brackets on a 7 ft bench": 1.74
+    },
+    "gw": {
+     "part alone": 0.22,
+     "system: 2 brackets on a 7 ft bench": 1.07
+    },
+    "support_cm3": 12.7,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.059,
+     -0.814,
+     -0.577
+    ],
+    "sf": 0.49,
+    "sf_weak": 0.39,
+    "g": {
+     "part alone": 0.49,
+     "system: 2 brackets on a 7 ft bench": 1.75
+    },
+    "gw": {
+     "part alone": 0.39,
+     "system: 2 brackets on a 7 ft bench": 1.08
+    },
+    "support_cm3": 85.0,
+    "fits": true
+   },
+   {
+    "up": [
+     0.511,
+     -0.645,
+     0.568
+    ],
+    "sf": 0.43,
+    "sf_weak": 0.26,
+    "g": {
+     "part alone": 0.43,
+     "system: 2 brackets on a 7 ft bench": 1.85
+    },
+    "gw": {
+     "part alone": 0.26,
+     "system: 2 brackets on a 7 ft bench": 1.36
+    },
+    "support_cm3": 78.2,
+    "fits": true
+   },
+   {
+    "up": [
+     0.819,
+     -0.132,
+     -0.559
+    ],
+    "sf": 0.36,
+    "sf_weak": 0.18,
+    "g": {
+     "part alone": 0.36,
+     "system: 2 brackets on a 7 ft bench": 1.82
+    },
+    "gw": {
+     "part alone": 0.18,
+     "system: 2 brackets on a 7 ft bench": 1.21
+    },
+    "support_cm3": 93.8,
+    "fits": true
+   },
+   {
+    "up": [
+     0.698,
+     0.459,
+     0.55
+    ],
+    "sf": 0.39,
+    "sf_weak": 0.21,
+    "g": {
+     "part alone": 0.39,
+     "system: 2 brackets on a 7 ft bench": 1.74
+    },
+    "gw": {
+     "part alone": 0.21,
+     "system: 2 brackets on a 7 ft bench": 1.07
+    },
+    "support_cm3": 126.4,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.205,
+     -0.816,
+     0.541
+    ],
+    "sf": 0.47,
+    "sf_weak": 0.35,
+    "g": {
+     "part alone": 0.47,
+     "system: 2 brackets on a 7 ft bench": 1.75
+    },
+    "gw": {
+     "part alone": 0.35,
+     "system: 2 brackets on a 7 ft bench": 1.09
+    },
+    "support_cm3": 134.3,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.402,
+     0.745,
+     0.532
+    ],
+    "sf": 0.45,
+    "sf_weak": 0.31,
+    "g": {
+     "part alone": 0.45,
+     "system: 2 brackets on a 7 ft bench": 1.78
+    },
+    "gw": {
+     "part alone": 0.31,
+     "system: 2 brackets on a 7 ft bench": 1.15
+    },
+    "support_cm3": 196.8,
+    "fits": true
+   },
+   {
+    "up": [
+     0.805,
+     -0.28,
+     0.523
+    ],
+    "sf": 0.37,
+    "sf_weak": 0.19,
+    "g": {
+     "part alone": 0.37,
+     "system: 2 brackets on a 7 ft bench": 1.86
+    },
+    "gw": {
+     "part alone": 0.19,
+     "system: 2 brackets on a 7 ft bench": 1.25
+    },
+    "support_cm3": 118.0,
+    "fits": true
+   },
+   {
+    "up": [
+     0.788,
+     0.34,
+     -0.514
+    ],
+    "sf": 0.36,
+    "sf_weak": 0.18,
+    "g": {
+     "part alone": 0.36,
+     "system: 2 brackets on a 7 ft bench": 1.75
+    },
+    "gw": {
+     "part alone": 0.18,
+     "system: 2 brackets on a 7 ft bench": 1.08
+    },
+    "support_cm3": 124.2,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.354,
+     -0.788,
+     -0.505
+    ],
+    "sf": 0.45,
+    "sf_weak": 0.28,
+    "g": {
+     "part alone": 0.45,
+     "system: 2 brackets on a 7 ft bench": 1.76
+    },
+    "gw": {
+     "part alone": 0.28,
+     "system: 2 brackets on a 7 ft bench": 1.06
+    },
+    "support_cm3": 175.7,
+    "fits": true
+   },
+   {
+    "up": [
+     0.273,
+     -0.825,
+     0.495
+    ],
+    "sf": 0.47,
+    "sf_weak": 0.36,
+    "g": {
+     "part alone": 0.47,
+     "system: 2 brackets on a 7 ft bench": 1.76
+    },
+    "gw": {
+     "part alone": 0.36,
+     "system: 2 brackets on a 7 ft bench": 1.09
+    },
+    "support_cm3": 211.7,
+    "fits": true
+   },
+   {
+    "up": [
+     0.763,
+     -0.426,
+     -0.486
+    ],
+    "sf": 0.37,
+    "sf_weak": 0.2,
+    "g": {
+     "part alone": 0.37,
+     "system: 2 brackets on a 7 ft bench": 1.91
+    },
+    "gw": {
+     "part alone": 0.2,
+     "system: 2 brackets on a 7 ft bench": 1.31
+    },
+    "support_cm3": 196.2,
+    "fits": true
+   },
+   {
+    "up": [
+     0.855,
+     0.202,
+     0.477
+    ],
+    "sf": 0.36,
+    "sf_weak": 0.18,
+    "g": {
+     "part alone": 0.36,
+     "system: 2 brackets on a 7 ft bench": 1.75
+    },
+    "gw": {
+     "part alone": 0.18,
+     "system: 2 brackets on a 7 ft bench": 1.09
+    },
+    "support_cm3": 111.0,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.497,
+     -0.731,
+     0.468
+    ],
+    "sf": 0.42,
+    "sf_weak": 0.25,
+    "g": {
+     "part alone": 0.42,
+     "system: 2 brackets on a 7 ft bench": 1.77
+    },
+    "gw": {
+     "part alone": 0.25,
+     "system: 2 brackets on a 7 ft bench": 1.07
+    },
+    "support_cm3": 204.5,
+    "fits": true
+   },
+   {
+    "up": [
+     0.128,
+     -0.879,
+     -0.459
+    ],
+    "sf": 0.48,
+    "sf_weak": 0.45,
+    "g": {
+     "part alone": 0.48,
+     "system: 2 brackets on a 7 ft bench": 1.75
+    },
+    "gw": {
+     "part alone": 0.45,
+     "system: 2 brackets on a 7 ft bench": 1.07
+    },
+    "support_cm3": 166.6,
+    "fits": true
+   },
+   {
+    "up": [
+     0.692,
+     -0.565,
+     0.45
+    ],
+    "sf": 0.4,
+    "sf_weak": 0.21,
+    "g": {
+     "part alone": 0.4,
+     "system: 2 brackets on a 7 ft bench": 1.9
+    },
+    "gw": {
+     "part alone": 0.21,
+     "system: 2 brackets on a 7 ft bench": 1.47
+    },
+    "support_cm3": 206.6,
+    "fits": true
+   },
+   {
+    "up": [
+     0.896,
+     0.051,
+     -0.441
+    ],
+    "sf": 0.34,
+    "sf_weak": 0.17,
+    "g": {
+     "part alone": 0.34,
+     "system: 2 brackets on a 7 ft bench": 1.76
+    },
+    "gw": {
+     "part alone": 0.17,
+     "system: 2 brackets on a 7 ft bench": 1.08
+    },
+    "support_cm3": 89.7,
+    "fits": true
+   },
+   {
+    "up": [
+     0.629,
+     0.646,
+     0.432
+    ],
+    "sf": 0.4,
+    "sf_weak": 0.22,
+    "g": {
+     "part alone": 0.4,
+     "system: 2 brackets on a 7 ft bench": 1.77
+    },
+    "gw": {
+     "part alone": 0.22,
+     "system: 2 brackets on a 7 ft bench": 1.08
+    },
+    "support_cm3": 14.8,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.028,
+     -0.906,
+     0.423
+    ],
+    "sf": 0.48,
+    "sf_weak": 0.41,
+    "g": {
+     "part alone": 0.48,
+     "system: 2 brackets on a 7 ft bench": 1.75
+    },
+    "gw": {
+     "part alone": 0.41,
+     "system: 2 brackets on a 7 ft bench": 1.09
+    },
+    "support_cm3": 129.2,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.594,
+     0.69,
+     0.414
+    ],
+    "sf": 0.41,
+    "sf_weak": 0.24,
+    "g": {
+     "part alone": 0.41,
+     "system: 2 brackets on a 7 ft bench": 1.83
+    },
+    "gw": {
+     "part alone": 0.24,
+     "system: 2 brackets on a 7 ft bench": 1.31
+    },
+    "support_cm3": 257.4,
+    "fits": true
+   },
+   {
+    "up": [
+     0.908,
+     -0.108,
+     0.405
+    ],
+    "sf": 0.35,
+    "sf_weak": 0.18,
+    "g": {
+     "part alone": 0.35,
+     "system: 2 brackets on a 7 ft bench": 1.79
+    },
+    "gw": {
+     "part alone": 0.18,
+     "system: 2 brackets on a 7 ft bench": 1.15
+    },
+    "support_cm3": 98.2,
+    "fits": true
+   },
+   {
+    "up": [
+     0.746,
+     0.536,
+     -0.395
+    ],
+    "sf": 0.37,
+    "sf_weak": 0.19,
+    "g": {
+     "part alone": 0.37,
+     "system: 2 brackets on a 7 ft bench": 1.75
+    },
+    "gw": {
+     "part alone": 0.19,
+     "system: 2 brackets on a 7 ft bench": 1.09
+    },
+    "support_cm3": 134.1,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.188,
+     -0.903,
+     -0.386
+    ],
+    "sf": 0.48,
+    "sf_weak": 0.33,
+    "g": {
+     "part alone": 0.48,
+     "system: 2 brackets on a 7 ft bench": 1.76
+    },
+    "gw": {
+     "part alone": 0.33,
+     "system: 2 brackets on a 7 ft bench": 1.03
+    },
+    "support_cm3": 191.6,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.473,
+     0.796,
+     -0.377
+    ],
+    "sf": 0.44,
+    "sf_weak": 0.28,
+    "g": {
+     "part alone": 0.44,
+     "system: 2 brackets on a 7 ft bench": 1.78
+    },
+    "gw": {
+     "part alone": 0.28,
+     "system: 2 brackets on a 7 ft bench": 1.16
+    },
+    "support_cm3": 194.5,
+    "fits": true
+   },
+   {
+    "up": [
+     0.89,
+     -0.269,
+     -0.368
+    ],
+    "sf": 0.34,
+    "sf_weak": 0.17,
+    "g": {
+     "part alone": 0.34,
+     "system: 2 brackets on a 7 ft bench": 1.83
+    },
+    "gw": {
+     "part alone": 0.17,
+     "system: 2 brackets on a 7 ft bench": 1.23
+    },
+    "support_cm3": 124.4,
+    "fits": true
+   },
+   {
+    "up": [
+     0.841,
+     0.405,
+     0.359
+    ],
+    "sf": 0.35,
+    "sf_weak": 0.18,
+    "g": {
+     "part alone": 0.35,
+     "system: 2 brackets on a 7 ft bench": 1.74
+    },
+    "gw": {
+     "part alone": 0.18,
+     "system: 2 brackets on a 7 ft bench": 1.07
+    },
+    "support_cm3": 132.2,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.348,
+     -0.87,
+     0.35
+    ],
+    "sf": 0.45,
+    "sf_weak": 0.29,
+    "g": {
+     "part alone": 0.45,
+     "system: 2 brackets on a 7 ft bench": 1.79
+    },
+    "gw": {
+     "part alone": 0.29,
+     "system: 2 brackets on a 7 ft bench": 1.02
+    },
+    "support_cm3": 182.9,
+    "fits": true
+   },
+   {
+    "up": [
+     0.332,
+     -0.879,
+     -0.341
+    ],
+    "sf": 0.46,
+    "sf_weak": 0.35,
+    "g": {
+     "part alone": 0.46,
+     "system: 2 brackets on a 7 ft bench": 1.75
+    },
+    "gw": {
+     "part alone": 0.35,
+     "system: 2 brackets on a 7 ft bench": 1.07
+    },
+    "support_cm3": 229.0,
+    "fits": true
+   },
+   {
+    "up": [
+     0.842,
+     -0.426,
+     0.332
+    ],
+    "sf": 0.36,
+    "sf_weak": 0.19,
+    "g": {
+     "part alone": 0.36,
+     "system: 2 brackets on a 7 ft bench": 1.88
+    },
+    "gw": {
+     "part alone": 0.19,
+     "system: 2 brackets on a 7 ft bench": 1.25
+    },
+    "support_cm3": 201.0,
+    "fits": true
+   },
+   {
+    "up": [
+     0.911,
+     0.256,
+     -0.323
+    ],
+    "sf": 0.33,
+    "sf_weak": 0.17,
+    "g": {
+     "part alone": 0.33,
+     "system: 2 brackets on a 7 ft bench": 1.76
+    },
+    "gw": {
+     "part alone": 0.17,
+     "system: 2 brackets on a 7 ft bench": 1.09
+    },
+    "support_cm3": 116.1,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.501,
+     -0.807,
+     -0.314
+    ],
+    "sf": 0.42,
+    "sf_weak": 0.24,
+    "g": {
+     "part alone": 0.42,
+     "system: 2 brackets on a 7 ft bench": 1.82
+    },
+    "gw": {
+     "part alone": 0.24,
+     "system: 2 brackets on a 7 ft bench": 1.0
+    },
+    "support_cm3": 214.1,
+    "fits": true
+   },
+   {
+    "up": [
+     0.176,
+     -0.936,
+     0.305
+    ],
+    "sf": 0.48,
+    "sf_weak": 0.43,
+    "g": {
+     "part alone": 0.48,
+     "system: 2 brackets on a 7 ft bench": 1.75
+    },
+    "gw": {
+     "part alone": 0.43,
+     "system: 2 brackets on a 7 ft bench": 1.08
+    },
+    "support_cm3": 180.4,
+    "fits": true
+   },
+   {
+    "up": [
+     0.764,
+     -0.573,
+     -0.295
+    ],
+    "sf": 0.38,
+    "sf_weak": 0.2,
+    "g": {
+     "part alone": 0.38,
+     "system: 2 brackets on a 7 ft bench": 1.9
+    },
+    "gw": {
+     "part alone": 0.2,
+     "system: 2 brackets on a 7 ft bench": 1.37
+    },
+    "support_cm3": 212.0,
+    "fits": true
+   },
+   {
+    "up": [
+     0.953,
+     0.094,
+     0.286
+    ],
+    "sf": 0.33,
+    "sf_weak": 0.17,
+    "g": {
+     "part alone": 0.33,
+     "system: 2 brackets on a 7 ft bench": 1.75
+    },
+    "gw": {
+     "part alone": 0.17,
+     "system: 2 brackets on a 7 ft bench": 1.09
+    },
+    "support_cm3": 88.1,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.641,
+     -0.715,
+     0.277
+    ],
+    "sf": 0.39,
+    "sf_weak": 0.21,
+    "g": {
+     "part alone": 0.39,
+     "system: 2 brackets on a 7 ft bench": 1.8
+    },
+    "gw": {
+     "part alone": 0.21,
+     "system: 2 brackets on a 7 ft bench": 1.03
+    },
+    "support_cm3": 232.3,
+    "fits": true
+   },
+   {
+    "up": [
+     0.011,
+     -0.963,
+     -0.268
+    ],
+    "sf": 0.49,
+    "sf_weak": 0.4,
+    "g": {
+     "part alone": 0.49,
+     "system: 2 brackets on a 7 ft bench": 1.76
+    },
+    "gw": {
+     "part alone": 0.4,
+     "system: 2 brackets on a 7 ft bench": 1.05
+    },
+    "support_cm3": 115.1,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.66,
+     0.705,
+     -0.259
+    ],
+    "sf": 0.41,
+    "sf_weak": 0.22,
+    "g": {
+     "part alone": 0.41,
+     "system: 2 brackets on a 7 ft bench": 1.84
+    },
+    "gw": {
+     "part alone": 0.22,
+     "system: 2 brackets on a 7 ft bench": 1.36
+    },
+    "support_cm3": 272.6,
+    "fits": true
+   },
+   {
+    "up": [
+     0.965,
+     -0.074,
+     -0.25
+    ],
+    "sf": 0.33,
+    "sf_weak": 0.16,
+    "g": {
+     "part alone": 0.33,
+     "system: 2 brackets on a 7 ft bench": 1.77
+    },
+    "gw": {
+     "part alone": 0.16,
+     "system: 2 brackets on a 7 ft bench": 1.1
+    },
+    "support_cm3": 87.6,
+    "fits": true
+   },
+   {
+    "up": [
+     0.764,
+     0.599,
+     0.241
+    ],
+    "sf": 0.37,
+    "sf_weak": 0.19,
+    "g": {
+     "part alone": 0.37,
+     "system: 2 brackets on a 7 ft bench": 1.78
+    },
+    "gw": {
+     "part alone": 0.19,
+     "system: 2 brackets on a 7 ft bench": 1.07
+    },
+    "support_cm3": 136.4,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.159,
+     -0.96,
+     0.232
+    ],
+    "sf": 0.47,
+    "sf_weak": 0.35,
+    "g": {
+     "part alone": 0.47,
+     "system: 2 brackets on a 7 ft bench": 1.76
+    },
+    "gw": {
+     "part alone": 0.35,
+     "system: 2 brackets on a 7 ft bench": 1.01
+    },
+    "support_cm3": 171.4,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.532,
+     0.817,
+     0.223
+    ],
+    "sf": 0.43,
+    "sf_weak": 0.26,
+    "g": {
+     "part alone": 0.43,
+     "system: 2 brackets on a 7 ft bench": 1.78
+    },
+    "gw": {
+     "part alone": 0.26,
+     "system: 2 brackets on a 7 ft bench": 1.15
+    },
+    "support_cm3": 209.7,
+    "fits": true
+   },
+   {
+    "up": [
+     0.946,
+     -0.243,
+     0.214
+    ],
+    "sf": 0.34,
+    "sf_weak": 0.17,
+    "g": {
+     "part alone": 0.34,
+     "system: 2 brackets on a 7 ft bench": 1.81
+    },
+    "gw": {
+     "part alone": 0.17,
+     "system: 2 brackets on a 7 ft bench": 1.21
+    },
+    "support_cm3": 119.8,
+    "fits": true
+   },
+   {
+    "up": [
+     0.864,
+     0.461,
+     -0.205
+    ],
+    "sf": 0.34,
+    "sf_weak": 0.17,
+    "g": {
+     "part alone": 0.34,
+     "system: 2 brackets on a 7 ft bench": 1.75
+    },
+    "gw": {
+     "part alone": 0.17,
+     "system: 2 brackets on a 7 ft bench": 1.08
+    },
+    "support_cm3": 131.3,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.326,
+     -0.925,
+     -0.195
+    ],
+    "sf": 0.45,
+    "sf_weak": 0.28,
+    "g": {
+     "part alone": 0.45,
+     "system: 2 brackets on a 7 ft bench": 1.8
+    },
+    "gw": {
+     "part alone": 0.28,
+     "system: 2 brackets on a 7 ft bench": 0.98
+    },
+    "support_cm3": 174.7,
+    "fits": true
+   },
+   {
+    "up": [
+     0.385,
+     -0.904,
+     0.186
+    ],
+    "sf": 0.46,
+    "sf_weak": 0.33,
+    "g": {
+     "part alone": 0.46,
+     "system: 2 brackets on a 7 ft bench": 1.75
+    },
+    "gw": {
+     "part alone": 0.33,
+     "system: 2 brackets on a 7 ft bench": 1.07
+    },
+    "support_cm3": 235.5,
+    "fits": true
+   },
+   {
+    "up": [
+     0.896,
+     -0.407,
+     -0.177
+    ],
+    "sf": 0.35,
+    "sf_weak": 0.18,
+    "g": {
+     "part alone": 0.35,
+     "system: 2 brackets on a 7 ft bench": 1.87
+    },
+    "gw": {
+     "part alone": 0.18,
+     "system: 2 brackets on a 7 ft bench": 1.22
+    },
+    "support_cm3": 194.2,
+    "fits": true
+   },
+   {
+    "up": [
+     0.937,
+     0.305,
+     0.168
+    ],
+    "sf": 0.33,
+    "sf_weak": 0.17,
+    "g": {
+     "part alone": 0.33,
+     "system: 2 brackets on a 7 ft bench": 1.75
+    },
+    "gw": {
+     "part alone": 0.17,
+     "system: 2 brackets on a 7 ft bench": 1.07
+    },
+    "support_cm3": 109.8,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.486,
+     -0.86,
+     0.159
+    ],
+    "sf": 0.42,
+    "sf_weak": 0.25,
+    "g": {
+     "part alone": 0.42,
+     "system: 2 brackets on a 7 ft bench": 1.86
+    },
+    "gw": {
+     "part alone": 0.25,
+     "system: 2 brackets on a 7 ft bench": 0.98
+    },
+    "support_cm3": 211.5,
+    "fits": true
+   },
+   {
+    "up": [
+     0.223,
+     -0.963,
+     -0.15
+    ],
+    "sf": 0.48,
+    "sf_weak": 0.41,
+    "g": {
+     "part alone": 0.48,
+     "system: 2 brackets on a 7 ft bench": 1.75
+    },
+    "gw": {
+     "part alone": 0.41,
+     "system: 2 brackets on a 7 ft bench": 1.09
+    },
+    "support_cm3": 184.4,
+    "fits": true
+   },
+   {
+    "up": [
+     0.816,
+     -0.561,
+     0.141
+    ],
+    "sf": 0.37,
+    "sf_weak": 0.19,
+    "g": {
+     "part alone": 0.37,
+     "system: 2 brackets on a 7 ft bench": 1.91
+    },
+    "gw": {
+     "part alone": 0.19,
+     "system: 2 brackets on a 7 ft bench": 1.32
+    },
+    "support_cm3": 206.6,
+    "fits": true
+   },
+   {
+    "up": [
+     0.982,
+     0.138,
+     -0.132
+    ],
+    "sf": 0.32,
+    "sf_weak": 0.16,
+    "g": {
+     "part alone": 0.32,
+     "system: 2 brackets on a 7 ft bench": 1.76
+    },
+    "gw": {
+     "part alone": 0.16,
+     "system: 2 brackets on a 7 ft bench": 1.1
+    },
+    "support_cm3": 81.7,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.631,
+     -0.766,
+     -0.123
+    ],
+    "sf": 0.39,
+    "sf_weak": 0.22,
+    "g": {
+     "part alone": 0.39,
+     "system: 2 brackets on a 7 ft bench": 1.85
+    },
+    "gw": {
+     "part alone": 0.22,
+     "system: 2 brackets on a 7 ft bench": 0.99
+    },
+    "support_cm3": 228.6,
+    "fits": true
+   },
+   {
+    "up": [
+     0.052,
+     -0.992,
+     0.114
+    ],
+    "sf": 0.49,
+    "sf_weak": 0.42,
+    "g": {
+     "part alone": 0.49,
+     "system: 2 brackets on a 7 ft bench": 1.75
+    },
+    "gw": {
+     "part alone": 0.42,
+     "system: 2 brackets on a 7 ft bench": 1.05
+    },
+    "support_cm3": 115.8,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.709,
+     0.697,
+     0.105
+    ],
+    "sf": 0.39,
+    "sf_weak": 0.21,
+    "g": {
+     "part alone": 0.39,
+     "system: 2 brackets on a 7 ft bench": 1.85
+    },
+    "gw": {
+     "part alone": 0.21,
+     "system: 2 brackets on a 7 ft bench": 1.39
+    },
+    "support_cm3": 343.3,
+    "fits": true
+   },
+   {
+    "up": [
+     0.995,
+     -0.035,
+     0.095
+    ],
+    "sf": 0.32,
+    "sf_weak": 0.16,
+    "g": {
+     "part alone": 0.32,
+     "system: 2 brackets on a 7 ft bench": 1.76
+    },
+    "gw": {
+     "part alone": 0.16,
+     "system: 2 brackets on a 7 ft bench": 1.1
+    },
+    "support_cm3": 68.1,
+    "fits": true
+   },
+   {
+    "up": [
+     0.758,
+     0.647,
+     -0.086
+    ],
+    "sf": 0.37,
+    "sf_weak": 0.19,
+    "g": {
+     "part alone": 0.37,
+     "system: 2 brackets on a 7 ft bench": 1.8
+    },
+    "gw": {
+     "part alone": 0.19,
+     "system: 2 brackets on a 7 ft bench": 1.04
+    },
+    "support_cm3": 131.5,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.122,
+     -0.989,
+     -0.077
+    ],
+    "sf": 0.48,
+    "sf_weak": 0.35,
+    "g": {
+     "part alone": 0.48,
+     "system: 2 brackets on a 7 ft bench": 1.76
+    },
+    "gw": {
+     "part alone": 0.35,
+     "system: 2 brackets on a 7 ft bench": 1.0
+    },
+    "support_cm3": 140.2,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.579,
+     0.813,
+     -0.068
+    ],
+    "sf": 0.42,
+    "sf_weak": 0.25,
+    "g": {
+     "part alone": 0.42,
+     "system: 2 brackets on a 7 ft bench": 1.79
+    },
+    "gw": {
+     "part alone": 0.25,
+     "system: 2 brackets on a 7 ft bench": 1.18
+    },
+    "support_cm3": 213.0,
+    "fits": true
+   },
+   {
+    "up": [
+     0.976,
+     -0.208,
+     -0.059
+    ],
+    "sf": 0.33,
+    "sf_weak": 0.16,
+    "g": {
+     "part alone": 0.33,
+     "system: 2 brackets on a 7 ft bench": 1.79
+    },
+    "gw": {
+     "part alone": 0.16,
+     "system: 2 brackets on a 7 ft bench": 1.17
+    },
+    "support_cm3": 104.8,
+    "fits": true
+   },
+   {
+    "up": [
+     0.861,
+     0.506,
+     0.05
+    ],
+    "sf": 0.35,
+    "sf_weak": 0.18,
+    "g": {
+     "part alone": 0.35,
+     "system: 2 brackets on a 7 ft bench": 1.76
+    },
+    "gw": {
+     "part alone": 0.18,
+     "system: 2 brackets on a 7 ft bench": 1.11
+    },
+    "support_cm3": 123.0,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.293,
+     -0.955,
+     0.041
+    ],
+    "sf": 0.46,
+    "sf_weak": 0.29,
+    "g": {
+     "part alone": 0.46,
+     "system: 2 brackets on a 7 ft bench": 1.8
+    },
+    "gw": {
+     "part alone": 0.29,
+     "system: 2 brackets on a 7 ft bench": 0.98
+    },
+    "support_cm3": 189.9,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.429,
+     0.903,
+     0.032
+    ],
+    "sf": 0.45,
+    "sf_weak": 0.31,
+    "g": {
+     "part alone": 0.45,
+     "system: 2 brackets on a 7 ft bench": 1.75
+    },
+    "gw": {
+     "part alone": 0.31,
+     "system: 2 brackets on a 7 ft bench": 1.08
+    },
+    "support_cm3": 213.0,
+    "fits": true
+   },
+   {
+    "up": [
+     0.926,
+     -0.376,
+     0.023
+    ],
+    "sf": 0.34,
+    "sf_weak": 0.17,
+    "g": {
+     "part alone": 0.34,
+     "system: 2 brackets on a 7 ft bench": 1.85
+    },
+    "gw": {
+     "part alone": 0.17,
+     "system: 2 brackets on a 7 ft bench": 1.21
+    },
+    "support_cm3": 178.8,
+    "fits": true
+   },
+   {
+    "up": [
+     0.937,
+     0.349,
+     -0.014
+    ],
+    "sf": 0.33,
+    "sf_weak": 0.17,
+    "g": {
+     "part alone": 0.33,
+     "system: 2 brackets on a 7 ft bench": 1.74
+    },
+    "gw": {
+     "part alone": 0.17,
+     "system: 2 brackets on a 7 ft bench": 1.07
+    },
+    "support_cm3": 99.6,
+    "fits": true
+   },
+   {
+    "up": [
+     -0.456,
+     -0.89,
+     -0.005
+    ],
+    "sf": 0.43,
+    "sf_weak": 0.25,
+    "g": {
+     "part alone": 0.43,
+     "system: 2 brackets on a 7 ft bench": 1.85
+    },
+    "gw": {
+     "part alone": 0.25,
+     "system: 2 brackets on a 7 ft bench": 0.97
+    },
+    "support_cm3": 196.5,
+    "fits": true
+   }
+  ],
+  "per_case": {
+   "pulled away from the wall": {
+    "lo": 32.23,
+    "hi": 50.22,
+    "lo_weak": 16.2,
+    "hi_weak": 46.39
+   },
+   "shoved toward the wall": {
+    "lo": 42.76,
+    "hi": 50.13,
+    "lo_weak": 24.91,
+    "hi_weak": 44.47
+   },
+   "shoved sideways": {
+    "lo": 0.99,
+    "hi": 1.44,
+    "lo_weak": 0.49,
+    "hi_weak": 1.28
+   },
+   "heavy load + shoved sideways": {
+    "lo": 1.74,
+    "hi": 1.94,
+    "lo_weak": 1.06,
+    "hi_weak": 1.93
+   },
+   "twisted clockwise (seen from above)": {
+    "lo": 0.32,
+    "hi": 0.49,
+    "lo_weak": 0.16,
+    "hi_weak": 0.47
+   },
+   "twisted counterclockwise (seen from above)": {
+    "lo": 0.33,
+    "hi": 0.49,
+    "lo_weak": 0.17,
+    "hi_weak": 0.47
+   },
+   "bench pulled away from the wall": {
+    "lo": 64.46,
+    "hi": 100.44,
+    "lo_weak": 32.41,
+    "hi_weak": 92.78
+   },
+   "bench shoved toward the wall": {
+    "lo": 85.53,
+    "hi": 100.26,
+    "lo_weak": 49.81,
+    "hi_weak": 88.94
+   },
+   "bench shoved sideways (+z)": {
+    "lo": 1.97,
+    "hi": 2.88,
+    "lo_weak": 0.99,
+    "hi_weak": 2.55
+   },
+   "bench shoved sideways (-z)": {
+    "lo": 1.94,
+    "hi": 2.88,
+    "lo_weak": 0.97,
+    "hi_weak": 2.56
+   },
+   "heavy load on the bench": {
+    "lo": 3.15,
+    "hi": 3.57,
+    "lo_weak": 1.92,
+    "hi_weak": 3.55
+   },
+   "heavy load + pulled away": {
+    "lo": 3.13,
+    "hi": 3.55,
+    "lo_weak": 1.91,
+    "hi_weak": 3.53
+   },
+   "shoved sideways at a front corner (this bracket pulled)": {
+    "lo": 1.98,
+    "hi": 2.87,
+    "lo_weak": 0.99,
+    "hi_weak": 2.53
+   },
+   "shoved sideways at a front corner (this bracket pushed)": {
+    "lo": 1.97,
+    "hi": 2.9,
+    "lo_weak": 0.98,
+    "hi_weak": 2.55
+   }
+  },
+  "sliced_alternatives": 0,
+  "support_threshold_deg": 45.0,
+  "current_up": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "bed_x": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "bed_y": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "notes": [
+   "strength: the same stresses with the layers turned; the strongest pick is re-solved with the stiffness turned too",
+   "support: overhangs steeper than Studio's threshold, each column down to the part or the bed (an estimate); Studio slices a pick (one copy turned, supports on) only when it is at least 5 % stronger than as sliced",
+   "walls follow the outline in every orientation, so the shell is the same; which faces get top and bottom skins changes and is not modelled"
+  ]
+ },
  "groups": [
   "part alone",
   "system: 2 brackets on a 7 ft bench"
  ],
  "recommendations": [
-  "part alone: no tried setting reaches SF 2.0 (best: 40 % infill, 0.54). Change the geometry where 'twisted counterclockwise (seen from above)' fails, around [3.4, -4.0, 30.0] (layer 101), or check the load is not overstated.",
-  "system: 2 brackets on a 7 ft bench: cheapest setting that passes is 3 walls (+12 g, +10 min), worst SF 2.33."
+  "part alone: no tried setting reaches SF 2.0 (best: 40 % infill, 0.6). Change the geometry where 'twisted clockwise (seen from above)' fails, around [3.4, -4.0, 0.0] (layer 1), or check the load is not overstated.",
+  "system: 2 brackets on a 7 ft bench: cheapest setting that passes is 3 walls (+12 g, +10 min), worst SF 2.34."
+ ],
+ "findings": [
+  {
+   "severity": "fail",
+   "title": "Screw seat: lower wall screw tightened (2 N m)",
+   "detail": "Safety factor 0.38 at 2.0 N m (bending/tension along the layers). The least certain result: the clamp force uses a rough rule for wood screws and the seat sits by a hold.",
+   "action": "Drive it to about 0.4 N m at most (snug by hand), or add a washer or more material around the seat.",
+   "view": "install:lower wall screw tightened (2 N m)",
+   "sf": 0.38
+  },
+  {
+   "severity": "fail",
+   "title": "part alone: 4 of 6 cases below target",
+   "detail": "Worst: twisted clockwise (seen from above), safety factor 0.49 (bending/tension along the layers, layer 1).",
+   "action": "no tried setting reaches SF 2.0 (best: 40 % infill, 0.6). Change the geometry where 'twisted clockwise (seen from above)' fails, around [3.4, -4.0, 0.0] (layer 1), or check the load is not overstated.",
+   "view": "case:twisted clockwise (seen from above)",
+   "sf": 0.49
+  },
+  {
+   "severity": "fail",
+   "title": "Screw seat: upper wall screw tightened (2 N m)",
+   "detail": "Safety factor 0.58 at 2.0 N m (bending/tension along the layers). The least certain result: the clamp force uses a rough rule for wood screws and the seat sits by a hold.",
+   "action": "Drive it to about 0.6 N m at most (snug by hand), or add a washer or more material around the seat.",
+   "view": "install:upper wall screw tightened (2 N m)",
+   "sf": 0.58
+  },
+  {
+   "severity": "warn",
+   "title": "Layer bonding matters: 7 cases switch to failing through the layer lines at 50 % bonding",
+   "detail": "0 passing cases drop below target. Worst then: twisted counterclockwise (seen from above) at 0.44 (bending/tension along the layers, layer 101).",
+   "action": "Keep layers well bonded: dry filament, the material's hotter range, slower outer walls, layers no coarser than needed; or add material where it fails.",
+   "view": "weak",
+   "sf": 0.44
+  },
+  {
+   "severity": "warn",
+   "title": "system: 2 brackets on a 7 ft bench: 1 of 9 cases below target",
+   "detail": "Worst: heavy load + shoved sideways, safety factor 1.94 (bending/tension along the layers, layer 101).",
+   "action": "cheapest setting that passes is 3 walls (+12 g, +10 min), worst SF 2.34.",
+   "view": "case:heavy load + shoved sideways",
+   "sf": 1.94
+  },
+  {
+   "severity": "info",
+   "title": "19 holds and loads are still proposed",
+   "detail": "The numbers above rest on them; confirm or change them on steps 1 and 2.",
+   "action": "",
+   "view": "setup",
+   "sf": null
+  },
+  {
+   "severity": "ok",
+   "title": "Print orientation: as sliced is within 5 % of the strongest way up",
+   "detail": "Worst case with half layer bonding, any way up: 0.16 to 0.46; as sliced 0.44. Every case fails along the layers as printed.",
+   "action": "",
+   "view": "orient:0",
+   "sf": null
+  }
+ ],
+ "bottom_line": [
+  {
+   "tone": "bad",
+   "text": "Part alone: 'twisted clockwise (seen from above)' would break: it holds about 49 % of the load we assumed. 3 other cases also below target. No print setting gets it there: that takes a geometry change, or the load is smaller than we assumed."
+  },
+  {
+   "tone": "warn",
+   "text": "System: 2 brackets on a 7 ft bench: holds everything listed, but 'heavy load + shoved sideways' has only 1.94x in reserve (target 2.0x). 3 walls gets it there (+12 g, +10 min)."
+  },
+  {
+   "tone": "ok",
+   "text": "Layer lines: as printed, nothing fails along a layer line. With layers bonding only 50 % as well, 8 cases would split along the layers instead, but none drop below target."
+  },
+  {
+   "tone": "ok",
+   "text": "Orientation: as printed is the right way up; no other direction is meaningfully stronger, and it needs almost no support."
+  },
+  {
+   "tone": "warn",
+   "text": "Screws: drive them snug by hand (about 0.4-0.6 N m), not hard; the seats crack first. The least certain number here."
+  },
+  {
+   "tone": "info",
+   "text": "All of this rests on 19 holds and loads we have not confirmed yet."
+  }
  ],
  "meta": {
-  "date": "2026-12-26 18:13",
+  "date": "2026-12-27 03:01",
   "step": "build/bracket.step",
   "slice": {
    "file": "bracket.bambu.3mf",
@@ -698,11 +3627,31 @@
    "top_shell_thickness": 0.8,
    "infill_density": 0.15,
    "infill_pattern": "grid",
+   "support": true,
+   "support_type": "tree(auto)",
+   "support_threshold_deg": 45.0,
    "process": "0.30mm Standard @BBL X2D 0.6 nozzle",
    "printer": "Bambu Lab X2D 0.6 nozzle",
    "wall_thickness": 1.24,
    "skin_thickness": 0.9,
-   "bottom_thickness": 0.9
+   "bottom_thickness": 0.9,
+   "item_rotation": [
+    [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
   },
   "material": {
    "type": "PETG",
@@ -711,12 +3660,12 @@
    "nu": 0.38,
    "S_xy": 51.0,
    "S_z": 35.0,
-   "S_zs": 21.0,
+   "S_zs": 30.0,
    "strain_allow": 0.035,
    "soften_C": 70.0,
    "creep": "medium",
    "density": 1.27,
-   "source": "Bambu PETG Basic TDS: E from V2.0, S along and across from V3.0; no E_z published (stiffness treated isotropic); S_zs = 0.6 S_z assumed",
+   "source": "Bambu PETG Basic TDS: E from V2.0, S along and across from V3.0; no E_z published (stiffness treated isotropic); S_zs = 0.85 S_z (fit to CNC Kitchen's angled PLA tensile bars, 2025: 30/45/60 deg; see analysis/README.md)",
    "verified": false,
    "requested": "PETG",
    "E_core_ratio": 0.032882457411493315
@@ -727,104 +3676,120 @@
    1.0
   ],
   "print_up_from": "matched to the sliced object (90th-percentile fit 1.5 mm)",
+  "layers": {
+   "adhesion_check": 0.5,
+   "along_MPa": 51.0,
+   "apart_MPa": 35.0,
+   "sliding_MPa": 30.0,
+   "sliding_estimated": true,
+   "layer_height": 0.3,
+   "stack_axis": "z"
+  },
   "mesh": {
-   "tets": 96916,
-   "unknowns": 455163,
+   "tets": 96812,
+   "unknowns": 454689,
    "size_max": 2.0
   },
   "safety_factor_target": 2.0,
   "timing": [
    {
     "step": "mesh (gmsh HXT)",
-    "wall_s": 0.149,
-    "cpu_s": 2.05,
-    "cores": 13.7,
+    "wall_s": 0.153,
+    "cpu_s": 2.075,
+    "cores": 13.6,
     "peak_GB": 0.21
    },
    {
     "step": "orientation match",
-    "wall_s": 0.084,
-    "cpu_s": 1.466,
-    "cores": 17.4,
+    "wall_s": 0.097,
+    "cpu_s": 1.602,
+    "cores": 16.5,
     "peak_GB": 0.22
    },
    {
     "step": "basis + shell field",
-    "wall_s": 0.371,
-    "cpu_s": 1.541,
-    "cores": 4.2,
+    "wall_s": 0.381,
+    "cpu_s": 1.315,
+    "cores": 3.5,
     "peak_GB": 0.51
    },
    {
     "step": "assemble (8 threads, 161 chunks)",
-    "wall_s": 4.042,
-    "cpu_s": 31.621,
+    "wall_s": 4.134,
+    "cpu_s": 32.102,
     "cores": 7.8,
-    "peak_GB": 4.63
+    "peak_GB": 4.29
    },
    {
     "step": "strain operator (corners)",
-    "wall_s": 0.854,
-    "cpu_s": 2.679,
-    "cores": 3.1,
-    "peak_GB": 4.99
+    "wall_s": 0.865,
+    "cpu_s": 2.753,
+    "cores": 3.2,
+    "peak_GB": 4.98
    },
    {
-    "step": "factor (435598 unknowns, rigid tie)",
-    "wall_s": 6.917,
-    "cpu_s": 36.102,
+    "step": "factor (435124 unknowns, rigid tie)",
+    "wall_s": 7.135,
+    "cpu_s": 37.038,
     "cores": 5.2,
-    "peak_GB": 6.47
+    "peak_GB": 6.32
    },
    {
     "step": "solve + stress (15 cases)",
-    "wall_s": 2.056,
-    "cpu_s": 7.332,
-    "cores": 3.6,
-    "peak_GB": 8.19
+    "wall_s": 2.877,
+    "cpu_s": 7.592,
+    "cores": 2.6,
+    "peak_GB": 8.1
    },
    {
-    "step": "factor (439584 unknowns)",
-    "wall_s": 6.685,
-    "cpu_s": 36.311,
-    "cores": 5.4,
-    "peak_GB": 9.67
+    "step": "factor (439110 unknowns)",
+    "wall_s": 6.933,
+    "cpu_s": 37.849,
+    "cores": 5.5,
+    "peak_GB": 9.65
    },
    {
     "step": "solve + stress (2 install)",
-    "wall_s": 0.408,
-    "cpu_s": 1.124,
-    "cores": 2.8,
-    "peak_GB": 9.91
+    "wall_s": 0.532,
+    "cpu_s": 1.278,
+    "cores": 2.4,
+    "peak_GB": 9.89
    },
    {
     "step": "sweep (216 cases, 3 batches at a time)",
-    "wall_s": 20.54,
-    "cpu_s": 140.702,
-    "cores": 6.9,
-    "peak_GB": 15.25
+    "wall_s": 20.1,
+    "cpu_s": 127.644,
+    "cores": 6.4,
+    "peak_GB": 16.03
    },
    {
     "step": "slice 6 variants (Studio CLI)",
-    "wall_s": 2.282,
-    "cpu_s": 0.094,
+    "wall_s": 2.601,
+    "cpu_s": 0.098,
     "cores": 0.0,
-    "peak_GB": 15.25
+    "peak_GB": 16.03
    },
    {
     "step": "settings trade-off (5 re-solves)",
-    "wall_s": 77.386,
-    "cpu_s": 404.1,
-    "cores": 5.2,
-    "peak_GB": 15.25
+    "wall_s": 78.965,
+    "cpu_s": 418.389,
+    "cores": 5.3,
+    "peak_GB": 16.03
+   },
+   {
+    "step": "orientation study",
+    "wall_s": 3.705,
+    "cpu_s": 3.699,
+    "cores": 1.0,
+    "peak_GB": 16.03
    }
   ],
-  "total_s": 131.0,
+  "total_s": 136.2,
   "model_caveats": [
    "linear elastic, small deflection",
    "walls and skins near-solid, infill as a soft core",
    "failure checked at surface nodes, in the wall material, anisotropic in the print frame (infill failure not modelled)",
-   "interlayer shear strength assumed 0.6 x across-layer tensile strength",
+   "interlayer shear strength 0.85 x across-layer tensile strength (fit to angled tensile bars, CNC Kitchen 2025)",
    "held faces are rigid; contact (a face that can lift off) is not modelled",
    "stress within 3.0 mm of a held face is ignored (a rigid hold makes an artificial peak there)"
   ]
