@@ -14,13 +14,19 @@ include <lib/sanding_kit_lib.scad>
 
 /* [Working Surface Profile] */
 // Working tip geometry family
-profile = "flat"; // [flat, convex, concave, angled, pointed, rounded_end, cylindrical, pointed_cyl]
+profile = "flat"; // [flat, convex, concave, angled, pointed, rounded_end, cylindrical, pointed_cyl, pad]
 
-// Primary dimension: width (flat/rounded_end), tip width (pointed), radius (convex/concave), angle deg (angled), base diameter (cylindrical/pointed_cyl)
+// Primary dimension: width (flat/rounded_end), tip width (pointed), radius (convex/concave), angle deg (angled), base diameter (cylindrical/pointed_cyl), pad diameter/size (pad)
 profile_dim = 5.0; // [1.0 : 0.5 : 90.0]
 
 // Tip diameter for pointed_cyl (conical cylinder, mm)
 tip_dim = 1.6; // [1.2 : 0.2 : 6.0]
+
+// Micro Pad head shape (when profile = "pad")
+pad_shape = "round"; // [round, square]
+
+// Micro Pad orientation: outward = small circle/square facing forward (+X) to poke into recesses; side = lollipop/dental-mirror pad on slim neck
+pad_facing = "outward"; // [outward, side]
 
 // Independent curve arc span for convex (30-180 deg) and concave (30-160 deg); 0 = Auto proportional width
 curve_arc_deg = 0; // [0 : 5 : 180]
@@ -87,6 +93,8 @@ precision_sanding_tool(
     dim                = profile_dim,
     tip_dim            = tip_dim,
     curve_arc_deg      = curve_arc_deg,
+    pad_shape          = pad_shape,
+    pad_facing         = pad_facing,
     handle_style       = handle_style,
     handle_bend_dir    = handle_bend_dir,
     handle_offset_side = handle_offset_side,

@@ -321,7 +321,7 @@ input[type="color"] {
         <h2 class="sec-title">2. Working Profile</h2>
         <span class="sec-tag" id="compTag">Flat</span>
       </div>
-      <div class="chips c4" id="profileChips">
+      <div class="chips c3" id="profileChips">
         <button class="chip" data-val="flat">Flat<small>3–35 mm</small></button>
         <button class="chip" data-val="convex">Convex<small>R1–R25</small></button>
         <button class="chip" data-val="concave">Concave<small>R2–R30</small></button>
@@ -330,6 +330,17 @@ input[type="color"] {
         <button class="chip" data-val="rounded_end">Rounded<small>Pocket</small></button>
         <button class="chip" data-val="cylindrical">Cylind.<small>D3–D14</small></button>
         <button class="chip" data-val="pointed_cyl">Pt. Cyl<small>Cone tip</small></button>
+        <button class="chip" data-val="pad">Micro Pad<small>Mini neck</small></button>
+      </div>
+      <div id="padOptsWrap" style="display:none;flex-direction:column;gap:6px;">
+        <div class="chips" id="padShapeChips">
+          <button class="chip" data-pshape="round">Circle Pad<small>Ø round dot</small></button>
+          <button class="chip" data-pshape="square">Square Pad<small>Crisp corners</small></button>
+        </div>
+        <div class="chips" id="padFacingChips">
+          <button class="chip" data-pface="outward">Outward (Poke →)<small>End-facing mini probe</small></button>
+          <button class="chip" data-pface="side">Lollipop (Flat ↕)<small>Dental-mirror paddle</small></button>
+        </div>
       </div>
       <div id="dimQuickRow" class="chips c4"></div>
       <div class="ctrl">
@@ -460,6 +471,7 @@ input[type="color"] {
         <div style="display:flex;gap:6px;">
           <select id="kitRecipeSelect" style="flex:1;">
             <option value="cleanup" selected>3D Print Cleanup Kit — Angled/Offset (8 tools, 0 sup)</option>
+            <option value="micro_pads">Miniatures Micro-Pad Kit — Circle &amp; Square (6 tools)</option>
             <option value="proto">Ergonomic Prototype Kit — Angled/Offset (6 tools)</option>
             <option value="palm_blocks">Palm Sanding Blocks 60×60 (5 blocks)</option>
             <option value="knuckle_blocks">Knuckle-Guard &amp; Palm Block Kit (6 tools)</option>
@@ -479,6 +491,7 @@ input[type="color"] {
         <div class="row2">
           <select id="comboFamily">
             <option value="palm_blocks_60">Palm Blocks 60×60 (Flat + CX/CV)</option>
+            <option value="micro_pads_all">Micro Pads (Ø6, 8, 10 Round &amp; Sq)</option>
             <option value="flat_core">Flat (3, 5, 8, 12, 20)</option>
             <option value="flat_blocks">Flat Blocks (12, 20, 25)</option>
             <option value="convex_safe">Convex (R3, 5, 7.5, 10)</option>
@@ -641,6 +654,7 @@ const PROFILE_META = {
   rounded_end: { label: "Pocket Paddle Width",    min: 4.0,  max: 16.0, step: 1.0, unit: "mm", quick: [5, 6, 8, 10, 12] },
   cylindrical: { label: "Nominal Diameter (mm)",  min: 3.0,  max: 14.0, step: 0.5, unit: "mm", quick: [3, 5, 8, 10, 12] },
   pointed_cyl: { label: "Base Diameter (mm)",     min: 3.0,  max: 14.0, step: 0.5, unit: "mm", quick: [4, 5, 6, 8, 10, 12] },
+  pad:         { label: "Micro Pad Size (mm)",    min: 4.0,  max: 20.0, step: 1.0, unit: "mm", quick: [4, 6, 8, 10, 12, 15] },
 };
 
 const BLOCK_PROFILE_META = {
@@ -665,6 +679,12 @@ const CATALOG = [
   { id: "al_angled_45", name: "Angled-Left V 45° (20°)", profile: "angled", dim: 45, handle_style: "angled", handle_bend_dir: "lateral", handle_offset_side: "above", handle_angle: 20.0, plate: "Ergo", proto: "al_angled_45" },
   { id: "ol_rounded_8", name: "Offset-Left Rounded 8 (←)", profile: "rounded_end", dim: 8.0, handle_style: "offset", handle_bend_dir: "lateral", handle_offset_side: "above", handle_offset: 14.0, plate: "Ergo" },
   { id: "ad_pointed_cyl_d05", name: "Angled-Down Cone D5→1.6 (20°)", profile: "pointed_cyl", dim: 5.0, tip_dim: 1.6, handle_style: "angled", handle_bend_dir: "pitch", handle_offset_side: "below", handle_angle: 20.0, plate: "Ergo" },
+  { id: "pad_out_round_06", name: "Micro Pad Outward Ø6 (Mini)", profile: "pad", dim: 6.0, pad_shape: "round", pad_facing: "outward", work_length: 32.0, handle_style: "angled", handle_bend_dir: "lateral", handle_offset_side: "above", handle_angle: 20.0, plate: "Mini" },
+  { id: "pad_out_round_08", name: "Micro Pad Outward Ø8 (Mini)", profile: "pad", dim: 8.0, pad_shape: "round", pad_facing: "outward", work_length: 32.0, handle_style: "angled", handle_bend_dir: "lateral", handle_offset_side: "above", handle_angle: 20.0, plate: "Mini" },
+  { id: "pad_out_square_06", name: "Micro Pad Outward 6×6 (Mini)", profile: "pad", dim: 6.0, pad_shape: "square", pad_facing: "outward", work_length: 32.0, handle_style: "angled", handle_bend_dir: "lateral", handle_offset_side: "above", handle_angle: 20.0, plate: "Mini" },
+  { id: "pad_out_square_08", name: "Micro Pad Outward 8×8 (Mini)", profile: "pad", dim: 8.0, pad_shape: "square", pad_facing: "outward", work_length: 32.0, handle_style: "angled", handle_bend_dir: "lateral", handle_offset_side: "above", handle_angle: 20.0, plate: "Mini" },
+  { id: "pad_side_round_08", name: "Lollipop Pad Circle Ø8 (Mini)", profile: "pad", dim: 8.0, pad_shape: "round", pad_facing: "side", work_length: 32.0, handle_style: "offset", handle_bend_dir: "lateral", handle_offset_side: "above", handle_offset: 14.0, plate: "Mini" },
+  { id: "pad_side_square_08", name: "Lollipop Pad Square 8×8 (Mini)", profile: "pad", dim: 8.0, pad_shape: "square", pad_facing: "side", work_length: 32.0, handle_style: "offset", handle_bend_dir: "pitch", handle_offset_side: "below", handle_offset: 16.0, plate: "Mini" },
 
   { id: "flat_03", name: "Flat 3 mm (Straight)", profile: "flat", dim: 3.0, handle_style: "straight", handle_bend_dir: "auto", plate: "A" },
   { id: "flat_05", name: "Flat 5 mm", profile: "flat", dim: 5.0, handle_style: "straight", handle_bend_dir: "auto", plate: "A", proto: "proto_flat_5" },
@@ -802,6 +822,14 @@ function blockGeom(profile, dim, blockW = 60.0, blockH = 28.0, paperT = 0.25) {
 }
 
 function getDir4(cfg) {
+  if (cfg.profile === "pad" && (cfg.pad_facing || "outward") === "outward") {
+    const effWorkL = Math.max(16.0, cfg.work_length || 32.0);
+    const nLen = (cfg.handle_style === "offset" && (cfg.handle_offset ?? 16) > 16) ? Math.max(24.0, cfg.handle_offset * 1.35) : 22.0;
+    const oLen = Math.max(44.0, (cfg.overall_length || 120.0) - effWorkL - nLen) + nLen + effWorkL;
+    const x = oLen + pt + 0.10, r = Math.max(12, cfg.dim + 6);
+    v.push(x, -r, -2, x, r, -2, x, r, cfg.dim + 10, x, -r, cfg.dim + 10);
+    return { verts: new Float32Array(v), faces: new Uint32Array(f) };
+  }
   const bp = resolveBendPlane(cfg.profile, cfg.handle_style, cfg.handle_bend_dir);
   const side = cfg.handle_offset_side || "below";
   if (bp === "lateral") return side === "below" ? "right" : "left";
@@ -863,7 +891,7 @@ function psaBendStatus(profile, dim, paperT, tipDim = 1.6) {
 
 function abrasiveStripWidth(profile, dim, paperT, cylFlatRatio = 0.293, curveArc = 0, handleStyle = "straight", blockW = 60.0) {
   if (handleStyle === "block") return blockGeom(profile, dim, blockW, 24.0, paperT).stripW;
-  if (profile === "flat" || profile === "rounded_end") return dim;
+  if (profile === "flat" || profile === "rounded_end" || profile === "pad") return dim;
   if (profile === "convex") {
     const rSub = Math.max(0.4, dim - paperT);
     return (rSub + paperT / 2) * convexArcDeg(dim, curveArc) * DEG;
@@ -882,8 +910,9 @@ function abrasiveStripWidth(profile, dim, paperT, cylFlatRatio = 0.293, curveArc
   return 0;
 }
 
-function abrasiveAreaMm2(profile, dim, workL, paperT, cylFlatRatio = 0.293, curveArc = 0, tipDim = 1.6, handleStyle = "straight", blockW = 60.0) {
+function abrasiveAreaMm2(profile, dim, workL, paperT, cylFlatRatio = 0.293, curveArc = 0, tipDim = 1.6, handleStyle = "straight", blockW = 60.0, padShape = "round") {
   if (handleStyle === "block") return blockGeom(profile, dim, blockW, 24.0, paperT).stripW * workL;
+  if (profile === "pad") return padShape === "square" ? dim * dim : Math.PI * (dim / 2) ** 2;
   if (profile === "pointed") return ((6.4 + dim) / 2) * (workL - dim / 2) + 0.5 * Math.PI * (dim / 2) ** 2;
   if (profile === "rounded_end") return dim * (workL - dim / 2) + 0.5 * Math.PI * (dim / 2) ** 2;
   if (profile === "pointed_cyl") {
@@ -898,7 +927,7 @@ function abrasiveAreaMm2(profile, dim, workL, paperT, cylFlatRatio = 0.293, curv
 }
 
 
-function autoToolLabel(profile, dim, handleStyle = "straight", offsetSide = "below", bendPlane = "pitch") {
+function autoToolLabel(profile, dim, handleStyle = "straight", offsetSide = "below", bendPlane = "pitch", padShape = "round", padFacing = "outward") {
   const isLat = bendPlane === "lateral";
   const pfx = handleStyle === "block" ? "B" :
               handleStyle === "angled" ? (isLat ? (offsetSide === "below" ? "AR-" : "AL-") : (offsetSide === "below" ? "AD-" : "AU-")) :
@@ -906,6 +935,7 @@ function autoToolLabel(profile, dim, handleStyle = "straight", offsetSide = "bel
   const dStr = Math.abs(dim - Math.round(dim)) < 0.01 ? String(Math.round(dim)) : String(Number(dim.toFixed(1)));
   let core = "?";
   if (handleStyle === "block") core = profile === "convex" ? "CX" + dStr : (profile === "concave" ? "CV" + dStr : "F" + dStr);
+  else if (profile === "pad") core = (padFacing === "side" ? (padShape === "square" ? "LS" : "LP") : (padShape === "square" ? "PS" : "PR")) + dStr;
   else if (profile === "flat") core = "F" + dStr;
   else if (profile === "convex") core = "CX" + dStr;
   else if (profile === "concave") core = "CV" + dStr;
@@ -1134,6 +1164,35 @@ function sectionCylindrical(dNom, paperT, flatRatio = 0.293) {
   return buildSemanticSection(rw, tp);
 }
 
+function sectionPadStem(w, h) {
+  const cb = Math.min(BOTTOM_CHAMFER, w * 0.22, 0.45);
+  const ct = Math.min(0.55, w * 0.22, h * 0.25);
+  const hw = w / 2;
+  return buildSemanticSection([[hw - cb, 0], [hw, cb], [hw, h - ct], [hw - ct, h]], [[hw - ct, h], [-(hw - ct), h]]);
+}
+
+function sectionPadCircleOutward(d) {
+  const r = d / 2, yc = r;
+  const yt = r * Math.cos(43 * DEG), zt = r * (1 - Math.sin(43 * DEG));
+  const yb = Math.max(0.3, yt - zt * Math.tan(43 * DEG));
+  const rw = [[yb, 0], [yt, zt]];
+  for (let i = 1; i <= 8; i++) {
+    const ang = (-43 + i * 43 / 8) * DEG;
+    rw.push([r * Math.cos(ang), yc + r * Math.sin(ang)]);
+  }
+  const tp = [];
+  for (let i = 0; i <= 28; i++) {
+    const ang = (i * 180 / 28) * DEG;
+    tp.push([r * Math.cos(ang), yc + r * Math.sin(ang)]);
+  }
+  return buildSemanticSection(rw, tp);
+}
+
+function sectionPadSquareOutward(d) {
+  const hw = d / 2, cb = Math.min(BOTTOM_CHAMFER, hw * 0.20, 0.45), ct = Math.min(0.45, hw * 0.16);
+  return buildSemanticSection([[hw - cb, 0], [hw, cb], [hw, d - ct], [hw - ct, d]], [[hw - ct, d], [-(hw - ct), d]]);
+}
+
 function tipSection(profile, dim, workZTop, paperT, cylFlatRatio, curveArc = 0) {
   if (profile === "flat") return sectionFlat(dim, workZTop, BOTTOM_CHAMFER);
   if (profile === "convex") return sectionConvex(dim, workZTop, paperT, curveArc);
@@ -1141,6 +1200,7 @@ function tipSection(profile, dim, workZTop, paperT, cylFlatRatio, curveArc = 0) 
   if (profile === "angled") return sectionAngled(dim, workZTop + 2.4);
   if (profile === "pointed") return sectionFlat(6.4, workZTop, BOTTOM_CHAMFER);
   if (profile === "rounded_end") return sectionFlat(dim, workZTop, BOTTOM_CHAMFER);
+  if (profile === "pad") return sectionPadStem(Math.max(3.6, Math.min(5.4, dim * 0.48)), Math.max(4.2, Math.min(5.8, 3.6 + dim * 0.12)));
   if (profile === "cylindrical" || profile === "pointed_cyl") return sectionCylindrical(dim, paperT, cylFlatRatio);
   return sectionFlat(5, workZTop, BOTTOM_CHAMFER);
 }
@@ -1439,14 +1499,21 @@ function buildToolMesh(cfg, opts = {}) {
   const includeGrit = cfg.include_grit_pad !== false;
   const includeText = (cfg.include_text !== false) && !opts.skipText;
   const includeHole = cfg.include_hang_hole !== false;
-  const label = (cfg.custom_label && cfg.custom_label.trim()) || autoToolLabel(profile, dim, handleStyle, offsetSide, bendPlane);
+  const padShape = cfg.pad_shape || "round";
+  const padFacing = cfg.pad_facing || "outward";
+  const label = (cfg.custom_label && cfg.custom_label.trim()) || autoToolLabel(profile, dim, handleStyle, offsetSide, bendPlane, padShape, padFacing);
 
-  const neckLen = (handleStyle === "offset" && handleOffset > 16) ? Math.max(28.0, handleOffset * 1.45) : 28.0;
-  const handleLen = Math.max(44.0, overallLenReq - workL - neckLen);
-  const overallLen = handleLen + neckLen + workL;
-  const xNs = handleLen, xWs = overallLen - workL;
+  const effWorkL = profile === "pad" ? Math.max(16.0, workL) : workL;
+  const neckLen = profile === "pad"
+    ? ((handleStyle === "offset" && handleOffset > 16) ? Math.max(24.0, handleOffset * 1.35) : 22.0)
+    : ((handleStyle === "offset" && handleOffset > 16) ? Math.max(28.0, handleOffset * 1.45) : 28.0);
+  const handleLen = Math.max(44.0, overallLenReq - effWorkL - neckLen);
+  const overallLen = handleLen + neckLen + effWorkL;
+  const xNs = handleLen, xWs = overallLen - effWorkL;
   const workZTop = handleH + WORK_Z_CLEARANCE;
-  const padT = Math.max(4.0, Math.min(6.2, 3.2 + 0.14 * Math.min(dim, 20) + (workL > 26 ? 0.8 : 0)));
+  const padT = profile === "pad"
+    ? Math.max(4.0, Math.min(5.4, 3.6 + dim * 0.08))
+    : Math.max(4.0, Math.min(6.2, 3.2 + 0.14 * Math.min(dim, 20) + (workL > 26 ? 0.8 : 0)));
   const workZRoot = (isPitch && profile === "pointed") ? 6.4 : dim;
 
   const elbowY = handleStyle === "angled" ? -sideSign * Math.tan(handleAngle * DEG) * neckLen / 3 : 0;
@@ -1483,7 +1550,7 @@ function buildToolMesh(cfg, opts = {}) {
 
   const applyHandleTop = (sec, xLoc) => {
     const padX0 = includeHole ? 15.0 : 8.0;
-    const padX1 = padX0 + Math.min(32.0, handleLen * 0.44);
+    const padX1 = padX0 + Math.max(14.0, Math.min(32.0, handleLen * 0.44, handleLen - padX0 - 25.0));
     const padHalfW = Math.min(3.1, (handleW - 3.2) / 2 - 0.8);
     const gritDepth = 0.48;
     const inGritX = includeGrit && xLoc >= padX0 + 0.25 && xLoc <= padX1 - 0.25;
@@ -1500,7 +1567,7 @@ function buildToolMesh(cfg, opts = {}) {
 
   // Build handle axial stations
   const padX0 = includeHole ? 15.0 : 8.0;
-  const padX1 = padX0 + Math.min(32.0, handleLen * 0.44);
+  const padX1 = padX0 + Math.max(14.0, Math.min(32.0, handleLen * 0.44, handleLen - padX0 - 25.0));
   const startX = includeHole ? 13.0 : 0.0;
   const xSet = new Set();
   if (!includeHole) {
@@ -1539,9 +1606,14 @@ function buildToolMesh(cfg, opts = {}) {
 
   // Neck slices
   const secHEnd = sectionHandle(handleWAt(handleLen), handleH, 1.6, 1.6);
-  const secTipRoot = isPitch
-    ? sideRolledSection(profile, dim, paperT, sideSign, padT, cylFlat, curveArc)
-    : tipSection(profile, dim, workZTop, paperT, cylFlat, curveArc);
+  const padStemW = Math.max(3.6, Math.min(5.4, dim * 0.48));
+  const padStemH = Math.max(4.2, Math.min(5.8, 3.6 + dim * 0.12));
+  const padHeadH = Math.max(4.4, Math.min(6.2, 3.8 + dim * 0.12));
+  const secTipRoot = profile === "pad"
+    ? ((padFacing === "side" && isPitch) ? sectionFlat(padT, padStemH, 0.25) : sectionPadStem(padStemW, padStemH))
+    : (isPitch
+      ? sideRolledSection(profile, dim, paperT, sideSign, padT, cylFlat, curveArc)
+      : tipSection(profile, dim, workZTop, paperT, cylFlat, curveArc));
 
   const neckSteps = 20;
   for (let i = 1; i <= neckSteps; i++) {
@@ -1576,7 +1648,75 @@ function buildToolMesh(cfg, opts = {}) {
   };
 
   // Tip slices
-  if (isPitch) {
+  if (profile === "pad") {
+    if (padFacing === "outward") {
+      const secHead = padShape === "square" ? sectionPadSquareOutward(dim) : sectionPadCircleOutward(dim);
+      const collar = 1.8;
+      const dw = Math.max(0, (dim - padStemW) / 2), dh = Math.max(0, dim - padStemH);
+      const flareL = Math.min(effWorkL - collar - 2.0, Math.max(2.6, Math.max(dw, dh) / Math.tan(42 * DEG)));
+      const xF0 = overallLen - collar - flareL;
+      if (xF0 > xWs + 0.5) rings.push(placeSection(secTipRoot, xF0, 0, 0));
+      for (let i = 1; i <= 6; i++) {
+        const u = i / 6;
+        rings.push(placeSection(lerpSection(secTipRoot, secHead, smoothstep(u)), xF0 + u * flareL, 0, 0));
+      }
+      rings.push(placeSection(secHead, overallLen, 0, 0));
+    } else if (isPitch) {
+      if (padShape === "square") {
+        const dh = Math.max(0, dim - padStemH);
+        const rampL = Math.min(effWorkL - dim - 1.0, Math.max(1.6, dh / Math.tan(42 * DEG)));
+        const xP0 = overallLen - dim, xR0 = Math.max(xWs + 0.5, xP0 - rampL);
+        if (xR0 > xWs + 0.5) rings.push(placeSection(secTipRoot, xR0, 0, 0));
+        rings.push(placeSection(sectionFlat(padT, dim, 0.25), xP0, 0, 0));
+        rings.push(placeSection(sectionFlat(padT, dim, 0.25), overallLen, 0, 0));
+      } else {
+        const r = dim / 2, xc = overallLen - r, xStart = Math.max(xWs + 0.5, xc - r - 1.2);
+        if (xStart > xWs + 0.5) rings.push(placeSection(secTipRoot, xStart, 0, 0));
+        for (let i = 0; i <= 14; i++) {
+          const ang = (-75 + i * 158 / 14) * DEG;
+          const xCur = xc + r * Math.sin(ang);
+          if (xCur <= xStart + 0.1) continue;
+          const dx = xCur - xc;
+          const zHi = Math.max(padStemH, r + Math.sqrt(Math.max(0.01, r * r - dx * dx)));
+          const zLo = dx <= 0.435 * r ? 0 :
+                      dx <= 0.7314 * r ? (dx - 0.435 * r) / Math.tan(43 * DEG) :
+                      Math.max(0, r - Math.sqrt(Math.max(0.01, r * r - dx * dx)));
+          const zHiC = Math.max(zLo + 0.7, zHi);
+          rings.push(placeSection(sectionFlat(padT, zHiC, Math.min(0.25, (zHiC - zLo) * 0.2), zLo), xCur, 0, 0));
+        }
+      }
+    } else if (padShape === "square") {
+      const rC = Math.min(0.65, dim * 0.12), xP0 = overallLen - dim;
+      const xF0 = Math.max(xWs + 0.5, xP0 - Math.max(1.4, (dim - padStemW) / 2));
+      if (xF0 > xWs + 0.5) rings.push(placeSection(secTipRoot, xF0, 0, 0));
+      for (let i = 1; i <= 3; i++) {
+        const u = i / 3;
+        rings.push(placeSection(sectionFlat(padStemW * (1 - u) + dim * u, padStemH * (1 - u) + padHeadH * u, BOTTOM_CHAMFER), xF0 + u * (xP0 + rC - xF0), 0, 0));
+      }
+      rings.push(placeSection(sectionFlat(dim, padHeadH, BOTTOM_CHAMFER), overallLen - rC, 0, 0));
+      for (let i = 1; i <= 4; i++) {
+        const ang = (i * 85 / 4) * DEG;
+        const wCur = Math.max(0.8, dim - 2 * rC * (1 - Math.cos(ang)));
+        rings.push(placeSection(sectionFlat(wCur, padHeadH, BOTTOM_CHAMFER), overallLen - rC + rC * Math.sin(ang), 0, 0));
+      }
+    } else {
+      const r = dim / 2, xc = overallLen - r;
+      const aJoin = Math.asin(Math.min(0.88, (padStemW / 2) / Math.max(0.5, r))) / DEG;
+      const xJoin = xc - r * Math.cos(aJoin * DEG);
+      const xF0 = Math.max(xWs + 0.5, xJoin - 1.4);
+      if (xF0 > xWs + 0.5) rings.push(placeSection(secTipRoot, xF0, 0, 0));
+      for (let i = 1; i <= 2; i++) {
+        const u = i / 2;
+        rings.push(placeSection(sectionFlat(padStemW, padStemH * (1 - u) + padHeadH * u, BOTTOM_CHAMFER), xF0 + u * (xJoin - xF0), 0, 0));
+      }
+      for (let i = 1; i <= 16; i++) {
+        const ang = ((-90 + aJoin) + i * (176 - aJoin) / 16) * DEG;
+        const xCur = xc + r * Math.sin(ang);
+        const wCur = Math.max(0.4, 2 * r * Math.cos(ang));
+        rings.push(placeSection(sectionFlat(wCur, padHeadH, Math.min(BOTTOM_CHAMFER, wCur * 0.22)), xCur, 0, 0));
+      }
+    }
+  } else if (isPitch) {
     if (profile === "pointed") {
       for (let i = 1; i <= 6; i++) {
         const u = i / 6;
@@ -2014,6 +2154,52 @@ function buildPsaOverlayMesh(cfg) {
     return { verts: new Float32Array(verts), faces: new Uint32Array(faces) };
   }
 
+  if (profile === "pad") {
+    const padShape = cfg.pad_shape || "round", padFacing = cfg.pad_facing || "outward";
+    const effWorkL = Math.max(16.0, workL);
+    const nLen = (handleStyle === "offset" && handleOffset > 16) ? Math.max(24.0, handleOffset * 1.35) : 22.0;
+    const oLen = Math.max(44.0, (cfg.overall_length || 120.0) - effWorkL - nLen) + nLen + effWorkL;
+    const padHeadH = Math.max(4.4, Math.min(6.2, 3.8 + dim * 0.12));
+    const padT2 = Math.max(4.0, Math.min(5.4, 3.6 + dim * 0.08));
+    if (padFacing === "outward") {
+      // Amber circular or square PSA dot mounted on the outward front face X = oLen .. oLen + paperT
+      const sec = padShape === "square" ? sectionPadSquareOutward(dim - 0.3) : sectionPadCircleOutward(dim - 0.3);
+      const r0 = sec.map(([y, z]) => addV(oLen + 0.04, y, z));
+      const r1 = sec.map(([y, z]) => addV(oLen + 0.04 + paperT, y, z));
+      const N = sec.length;
+      for (let i = 0; i < N; i++) { const j = (i + 1) % N; addQuad(r0[i], r0[j], r1[j], r1[i]); }
+      const cF = addV(oLen + 0.04 + paperT, 0, dim / 2);
+      for (let i = 0; i < N; i++) faces.push(cF, r1[i], r1[(i + 1) % N]);
+      return { verts: new Float32Array(verts), faces: new Uint32Array(faces) };
+    }
+    if (bendPlane === "pitch") {
+      // Amber PSA dot on vertical working wall (-Y for -\_, +Y for _/-)
+      const yIn = sideSign * (padT2 / 2 + 0.03), yOut = sideSign * (padT2 / 2 + 0.03 + paperT);
+      const r = dim / 2 - 0.2, xc = oLen - dim / 2, zc = dim / 2;
+      const pts = [];
+      if (padShape === "square") pts.push([oLen - dim + 0.2, 0.2], [oLen - 0.2, 0.2], [oLen - 0.2, dim - 0.2], [oLen - dim + 0.2, dim - 0.2]);
+      else for (let i = 0; i < 24; i++) { const a = (i / 24) * 2 * Math.PI; pts.push([xc + r * Math.cos(a), Math.max(0.2, zc + r * Math.sin(a))]); }
+      const r0 = pts.map(([x, z]) => addV(x, yIn, z)), r1 = pts.map(([x, z]) => addV(x, yOut, z));
+      const M = pts.length, cF = addV(xc, yOut, zc);
+      for (let i = 0; i < M; i++) {
+        const j = (i + 1) % M;
+        addQuad(r0[i], r0[j], r1[j], r1[i]);
+        if (sideSign > 0) faces.push(cF, r1[j], r1[i]); else faces.push(cF, r1[i], r1[j]);
+      }
+      return { verts: new Float32Array(verts), faces: new Uint32Array(faces) };
+    }
+    // Face-up (+Z) circular or square PSA dot on lollipop top
+    const zIn = padHeadH + 0.03, zOut = padHeadH + 0.03 + paperT;
+    const r = dim / 2 - 0.2, xc = oLen - dim / 2;
+    const pts = [];
+    if (padShape === "square") pts.push([oLen - dim + 0.2, -r], [oLen - 0.2, -r], [oLen - 0.2, r], [oLen - dim + 0.2, r]);
+    else for (let i = 0; i < 24; i++) { const a = (i / 24) * 2 * Math.PI; pts.push([xc + r * Math.cos(a), r * Math.sin(a)]); }
+    const r0 = pts.map(([x, y]) => addV(x, y, zIn)), r1 = pts.map(([x, y]) => addV(x, y, zOut));
+    const M = pts.length, cF = addV(xc, 0, zOut);
+    for (let i = 0; i < M; i++) { const j = (i + 1) % M; addQuad(r0[i], r0[j], r1[j], r1[i]); faces.push(cF, r1[i], r1[j]); }
+    return { verts: new Float32Array(verts), faces: new Uint32Array(faces) };
+  }
+
   if (bendPlane === "pitch") {
     // Side-rolled PSA sandpaper ribbon on active working wall (+Y for _/-, -Y for -\_) for ALL 8 profiles!
     const pitchStrip = (xCur) => {
@@ -2142,6 +2328,14 @@ const COMBO_FAMILIES = {
     { profile: "concave", dim: 25, work_length: 60, block_width: 60, block_height: 28, block_grip: true, handle_style: "block" },
     { profile: "concave", dim: 50, work_length: 60, block_width: 60, block_height: 28, block_grip: true, handle_style: "block" },
   ],
+  micro_pads_all: [
+    { profile: "pad", dim: 6, pad_shape: "round", pad_facing: "outward", work_length: 32 },
+    { profile: "pad", dim: 8, pad_shape: "round", pad_facing: "outward", work_length: 32 },
+    { profile: "pad", dim: 6, pad_shape: "square", pad_facing: "outward", work_length: 32 },
+    { profile: "pad", dim: 8, pad_shape: "square", pad_facing: "outward", work_length: 32 },
+    { profile: "pad", dim: 8, pad_shape: "round", pad_facing: "side", work_length: 32 },
+    { profile: "pad", dim: 8, pad_shape: "square", pad_facing: "side", work_length: 32 },
+  ],
   flat_core:   [{ profile: "flat", dim: 3 }, { profile: "flat", dim: 5 }, { profile: "flat", dim: 8 }, { profile: "flat", dim: 12 }, { profile: "flat", dim: 20 }],
   flat_blocks: [{ profile: "flat", dim: 12, work_length: 25, overall_length: 135 }, { profile: "flat", dim: 20, work_length: 35, overall_length: 145 }, { profile: "flat", dim: 25, work_length: 40, overall_length: 150 }],
   convex_safe: [{ profile: "convex", dim: 3 }, { profile: "convex", dim: 5 }, { profile: "convex", dim: 7.5 }, { profile: "convex", dim: 10 }],
@@ -2170,6 +2364,8 @@ function makeKitEntry(cfgLike, qty = 1, name = "") {
     handle_angle: Number(cfgLike.handle_angle ?? 20.0),
     handle_offset: Number(cfgLike.handle_offset ?? (cfgLike.handle_offset_side === "below" ? 22.0 : 12.0)),
     cyl_flat_ratio: Number(cfgLike.cyl_flat_ratio ?? state.cyl_flat_ratio ?? 0.293),
+    pad_shape: cfgLike.pad_shape || state.pad_shape || "round",
+    pad_facing: cfgLike.pad_facing || state.pad_facing || "outward",
     block_width: Number(cfgLike.block_width ?? state.block_width ?? 60.0),
     block_height: Number(cfgLike.block_height ?? state.block_height ?? 28.0),
     block_grip: cfgLike.block_grip ?? state.block_grip ?? true,
@@ -2179,11 +2375,13 @@ function makeKitEntry(cfgLike, qty = 1, name = "") {
     include_hang_hole: cfgLike.include_hang_hole ?? state.include_hang_hole ?? true,
   };
   const bp = resolveBendPlane(cfg.profile, cfg.handle_style, cfg.handle_bend_dir);
-  const code = cfg.custom_label || autoToolLabel(cfg.profile, cfg.dim, cfg.handle_style, cfg.handle_offset_side, bp);
+  const code = cfg.custom_label || autoToolLabel(cfg.profile, cfg.dim, cfg.handle_style, cfg.handle_offset_side, bp, cfg.pad_shape, cfg.pad_facing);
   const dirLbl = bp === "lateral" ? (cfg.handle_offset_side === "below" ? "→ right" : "← left") : (cfg.handle_offset_side === "below" ? "-\\_ below" : "_/- above");
   const autoName = name || (cfg.handle_style === "block"
     ? `${code} (block ${cfg.profile} ${cfg.dim}mm · ${cfg.work_length}L)`
-    : `${code} (${cfg.profile} ${cfg.dim}${PROFILE_META[cfg.profile].unit}${cfg.handle_style !== "straight" ? " · " + cfg.handle_style + " " + dirLbl : ""})`);
+    : (cfg.profile === "pad"
+      ? `${code} (${cfg.pad_facing} ${cfg.pad_shape} ${cfg.dim}mm · reach ${cfg.work_length})`
+      : `${code} (${cfg.profile} ${cfg.dim}${PROFILE_META[cfg.profile].unit}${cfg.handle_style !== "straight" ? " · " + cfg.handle_style + " " + dirLbl : ""})`));
   return { uid: Math.random().toString(36).slice(2, 9), code, name: autoName, qty: Math.max(1, qty), cfg };
 }
 
@@ -2194,6 +2392,7 @@ function autoErgoStyleFor(profile, dim) {
     : { handle_style: "offset", handle_bend_dir: "pitch", handle_offset_side: "below", handle_offset: dim >= 18 ? 24.0 : (dim >= 10 ? 18.0 : 16.0) };
   if (profile === "pointed") return { handle_style: "angled", handle_bend_dir: "pitch", handle_offset_side: "below", handle_angle: 20.0 };
   if (profile === "pointed_cyl") return { handle_style: "angled", handle_bend_dir: "pitch", handle_offset_side: "below", handle_angle: 20.0 };
+  if (profile === "pad") return { handle_style: "angled", handle_bend_dir: "lateral", handle_offset_side: "above", handle_angle: 20.0 };
   if (profile === "concave" && (dim === 5 || dim >= 10)) return { handle_style: "offset", handle_bend_dir: "pitch", handle_offset_side: "below", handle_offset: 16.0 };
   if (profile === "rounded_end") return { handle_style: "offset", handle_bend_dir: "lateral", handle_offset_side: "above", handle_offset: 14.0 };
   // Convex, V-wedge, small concaves, cylindrical: Angled-Left (20 deg) gives sightline & corner reach with 0.00 mm² overhang!
@@ -2208,12 +2407,14 @@ function buildRecipeKit(recipeKey) {
   });
   const ergo = (profile, dim, extra = {}) => makeKitEntry({ profile, dim, ...autoErgoStyleFor(profile, dim), ...extra }, 1);
   if (recipeKey === "proto") return fromIds(PROTO_IDS);
+  if (recipeKey === "micro_pads") return fromIds(["pad_out_round_06", "pad_out_round_08", "pad_out_square_06", "pad_out_square_08", "pad_side_round_08", "pad_side_square_08"]);
   if (recipeKey === "palm_blocks") return fromIds(["block_flat_60", "block_convex_r25", "block_convex_r50", "block_concave_r25", "block_concave_r50"]);
   if (recipeKey === "cleanup") return fromIds(["od_flat_05", "od_flat_10", "trowel_block_20", "ad_pointed", "ol_rounded_8", "al_convex_r03", "od_concave_r05", "al_angled_45"]);
   if (recipeKey === "knuckle_blocks") return fromIds(["od_flat_05", "offset_down_flat_12", "trowel_block_20", "block_flat_60", "block_convex_r50", "block_concave_r50"]);
   if (recipeKey === "miniature") return [
-    ergo("flat", 3), ergo("flat", 5), ergo("convex", 1), ergo("convex", 2),
-    ergo("angled", 30), ergo("angled", 45), ergo("pointed", 1.6), ergo("pointed_cyl", 5, { tip_dim: 1.6 }),
+    ergo("flat", 3), ergo("pointed", 1.6), ergo("angled", 45), ergo("convex", 2),
+    ...fromIds(["pad_out_round_06", "pad_out_square_06", "pad_side_round_08"]),
+    ergo("pointed_cyl", 5, { tip_dim: 1.6 }),
   ];
   if (recipeKey === "curves") return [
     ...[1, 2, 3, 5, 7.5, 10].map(r => ergo("convex", r)),
@@ -2681,6 +2882,15 @@ function perObjectOverridesFor(toolCfg, slicing, mesh) {
     return { ...ov, ...sup };
   }
   const bp = resolveBendPlane(p, toolCfg.handle_style, toolCfg.handle_bend_dir);
+  if (p === "pad") {
+    // Slim reach-in stem needs 5 walls + Arachne so it prints rock-solid; face-up lollipop also gets top ironing!
+    ov.wall_loops = String(Math.max(5, slicing.wall_loops));
+    ov.wall_generator = "arachne";
+    if (toolCfg.pad_facing === "side" && bp !== "pitch") {
+      ov.ironing_type = "top"; ov.ironing_flow = "12%"; ov.ironing_speed = "30";
+    }
+    return { ...ov, ...sup };
+  }
   if (bp === "pitch") {
     ov.wall_loops = String(Math.max(5, slicing.wall_loops));
     ov.wall_generator = "arachne";
@@ -2886,13 +3096,15 @@ function generateStandaloneSCAD(cfg, placements = null) {
   const lbl = (cfg.custom_label && cfg.custom_label.trim()) || "";
   const callBlock = isPlate
     ? placements.map(p =>
-        `translate([${p.x.toFixed(1)}, ${p.y.toFixed(1)}, 0]) precision_sanding_tool(profile="${p.cfg.profile}", dim=${p.cfg.dim}, tip_dim=${p.cfg.tip_dim ?? 1.6}, curve_arc_deg=${p.cfg.curve_arc_deg ?? 0}, handle_style="${p.cfg.handle_style}", handle_bend_dir="${p.cfg.handle_bend_dir}", handle_offset_side="${p.cfg.handle_offset_side || "above"}", overall_length=${p.cfg.overall_length}, handle_width=handle_width, handle_height=handle_height, work_length=${p.cfg.work_length}, paper_thickness=paper_thickness, handle_angle=handle_angle, handle_offset=${p.cfg.handle_offset}, cyl_flat_ratio=cyl_flat_ratio, block_width=${p.cfg.block_width ?? 60}, block_height=${p.cfg.block_height ?? 24}, block_grip=${p.cfg.block_grip === false ? "false" : "true"}, include_grit_pad=include_grit_pad, include_hang_hole=include_hang_hole);`
+        `translate([${p.x.toFixed(1)}, ${p.y.toFixed(1)}, 0]) precision_sanding_tool(profile="${p.cfg.profile}", dim=${p.cfg.dim}, tip_dim=${p.cfg.tip_dim ?? 1.6}, curve_arc_deg=${p.cfg.curve_arc_deg ?? 0}, pad_shape="${p.cfg.pad_shape || "round"}", pad_facing="${p.cfg.pad_facing || "outward"}", handle_style="${p.cfg.handle_style}", handle_bend_dir="${p.cfg.handle_bend_dir}", handle_offset_side="${p.cfg.handle_offset_side || "above"}", overall_length=${p.cfg.overall_length}, handle_width=handle_width, handle_height=handle_height, work_length=${p.cfg.work_length}, paper_thickness=paper_thickness, handle_angle=handle_angle, handle_offset=${p.cfg.handle_offset}, cyl_flat_ratio=cyl_flat_ratio, block_width=${p.cfg.block_width ?? 60}, block_height=${p.cfg.block_height ?? 28}, block_grip=${p.cfg.block_grip === false ? "false" : "true"}, include_grit_pad=include_grit_pad, include_hang_hole=include_hang_hole);`
       ).join("\n")
     : `precision_sanding_tool(
     profile            = profile,
     dim                = profile_dim,
     tip_dim            = tip_dim,
     curve_arc_deg      = curve_arc_deg,
+    pad_shape          = pad_shape,
+    pad_facing         = pad_facing,
     handle_style       = handle_style,
     handle_bend_dir    = handle_bend_dir,
     handle_offset_side = handle_offset_side,
@@ -2920,10 +3132,12 @@ function generateStandaloneSCAD(cfg, placements = null) {
 // ============================================================================
 
 /* [Working Surface Profile] */
-profile = "${cfg.profile}"; // [flat, convex, concave, angled, pointed, rounded_end, cylindrical, pointed_cyl]
+profile = "${cfg.profile}"; // [flat, convex, concave, angled, pointed, rounded_end, cylindrical, pointed_cyl, pad]
 profile_dim = ${cfg.dim}; // [1.0 : 0.5 : 90.0]
 tip_dim = ${cfg.tip_dim ?? 1.6}; // [1.2 : 0.2 : 6.0]
 curve_arc_deg = ${cfg.curve_arc_deg ?? 0}; // [0 : 5 : 180]
+pad_shape = "${cfg.pad_shape || "round"}"; // [round, square]
+pad_facing = "${cfg.pad_facing || "outward"}"; // [outward, side]
 work_length = ${cfg.work_length}; // [10.0 : 1.0 : 60.0]
 paper_thickness = ${cfg.paper_thickness}; // [0.10 : 0.05 : 0.50]
 
@@ -3005,7 +3219,7 @@ function _sec_blk(p, d, bw, bh, pt, L, grip, wov = 0, zbi = 0) =
 function _convex_arc(r, ov = 0) = (ov > 0) ? _clamp(ov, 30, 180) : (r <= 1.2) ? 150 : (r <= 2.2) ? 140 : (r <= 3.5) ? 130 : (r <= 5.5) ? 120 : (r <= 8.0) ? 110 : (r <= 12.0) ? 100 : 80;
 function _concave_arc(r, ov = 0) = (ov > 0) ? _clamp(ov, 30, 160) : (r <= 2.5) ? 120 : (r <= 3.5) ? 120 : (r <= 5.5) ? 110 : (r <= 8.0) ? 100 : (r <= 11.0) ? 90 : (r <= 16.0) ? 76 : 60;
 
-function _auto_label(profile, dim, hstyle, oside = "below", bp = "pitch") =
+function _auto_label(profile, dim, hstyle, oside = "below", bp = "pitch", pshape = "round", pface = "outward") =
     let(
         isl = (bp == "lateral"),
         pfx = (hstyle == "block") ? "B" :
@@ -3015,6 +3229,7 @@ function _auto_label(profile, dim, hstyle, oside = "below", bp = "pitch") =
         core = (hstyle == "block" && profile == "convex") ? str("CX", ds) :
                (hstyle == "block" && profile == "concave") ? str("CV", ds) :
                (hstyle == "block") ? str("F", ds) :
+               (profile == "pad") ? str((pface == "side") ? ((pshape == "square") ? "LS" : "LP") : ((pshape == "square") ? "PS" : "PR"), ds) :
                (profile == "flat") ? str("F", ds) :
                (profile == "convex") ? str("CX", ds) :
                (profile == "concave") ? str("CV", ds) :
@@ -3296,7 +3511,7 @@ module _standalone_stick(profile, dim, tip_dim, curve_arc_deg, handle_style, han
 
         translate([ho[0], ho[1], 0]) rotate([0, 0, ho[2]]) {
             if (include_grit_pad) {
-                pl = min(32.0, hlen * 0.44); pw = min(6.2, handle_width - 4.8); px0 = include_hang_hole ? 15.0 : 8.0;
+                px0 = include_hang_hole ? 15.0 : 8.0; pl = max(14.0, min(32.0, hlen * 0.44, hlen - px0 - 25.0)); pw = min(6.2, handle_width - 4.8);
                 translate([px0 + pl / 2, 0, handle_height - 0.48]) linear_extrude(height = 0.7)
                     offset(r = 1.2) offset(delta = -1.2) square([pl, pw], center = true);
             }
@@ -3323,17 +3538,97 @@ module _standalone_stick(profile, dim, tip_dim, curve_arc_deg, handle_style, han
     }
 }
 
+function _sec_pad_stem(w, h) =
+    let(cb = min(BOTTOM_CHAMFER, w * 0.22, 0.45), ct = min(0.55, w * 0.22, h * 0.25), hw = w / 2)
+    _semantic_sec([[hw - cb, 0], [hw, cb], [hw, h - ct], [hw - ct, h]], [[hw - ct, h], [-(hw - ct), h]]);
+
+function _sec_pad_circ_out(d) =
+    let(r = d / 2, yt = r * cos(43), zt = r * (1 - sin(43)), yb = max(0.3, yt - zt * tan(43)),
+        rw = concat([[yb, 0], [yt, zt]], [for (i = [1 : 8]) let(a = -43 + i * 43 / 8) [r * cos(a), r + r * sin(a)]]),
+        tp = [for (i = [0 : 28]) let(a = i * 180 / 28) [r * cos(a), r + r * sin(a)]])
+    _semantic_sec(rw, tp);
+
+function _sec_pad_sq_out(d) =
+    let(hw = d / 2, cb = min(BOTTOM_CHAMFER, hw * 0.20, 0.45), ct = min(0.45, hw * 0.16))
+    _semantic_sec([[hw - cb, 0], [hw, cb], [hw, d - ct], [hw - ct, d]], [[hw - ct, d], [-(hw - ct), d]]);
+
+module _standalone_pad(dim, pshape, pface, handle_style, handle_bend_dir, handle_offset_side, overall_length, handle_width, handle_height, work_length, handle_angle, handle_offset, lbl, include_grit_pad, include_hang_hole) {
+    bp = _resolve_bend("pad", handle_style, handle_bend_dir);
+    ss = (handle_offset_side == "below") ? -1 : 1;
+    is_pitch = (bp == "pitch");
+    rl = max(16.0, work_length);
+    tl = (handle_style == "offset" && handle_offset > 16) ? max(24.0, handle_offset * 1.35) : 22.0;
+    hlen = max(44.0, overall_length - rl - tl);
+    eff_len = hlen + tl + rl;
+    x_ns = hlen; x_ws = eff_len - rl;
+    sw = max(3.6, min(5.4, dim * 0.48));
+    sh = max(4.2, min(5.8, 3.6 + dim * 0.12));
+    ph = max(4.4, min(6.2, 3.8 + dim * 0.12));
+    pt = max(4.0, min(5.4, 3.6 + dim * 0.08));
+    elbow_y = (handle_style == "angled") ? -ss * tan(handle_angle) * tl / 3 : 0;
+    function _hw(x) = let(wb = (x < 5.0) ? max(3.6, handle_width * sqrt(max(0.09, 1 - pow((5.0 - x) / 5.0, 2)))) : handle_width, p = (x > hlen - 22) ? _smoothstep((x - (hlen - 22)) / 22) : 0) wb - 1.6 * sin(p * 180);
+    function _hpos(x) = (handle_style == "straight") ? [x, 0, 0] : (handle_style == "offset") ? [x, -ss * handle_offset, 0] : let(d = hlen - x, a = ss * handle_angle) [x_ns - d * cos(a), elbow_y - d * sin(a), a];
+    function _npos(s) = (handle_style == "straight") ? [x_ns + s * tl, 0, 0] : (handle_style == "offset") ? let(px = x_ns + s * tl, py = -ss * handle_offset * (1 - _smootherstep(s)), dsm = (s <= 0 || s >= 1) ? 0 : 30 * s * s * (1 - s) * (1 - s)) [px, py, atan2(ss * handle_offset * dsm / tl, 1)] : let(m0 = ss * tan(handle_angle), px = x_ns + s * tl, py = -m0 * tl * pow(1 - s, 3) / 3) [px, py, atan2(m0 * pow(1 - s, 2), 1)];
+    h_xs = concat([0, 0.35, 0.9, 1.8, 3.0, 4.5, 6.0], [for (i = [1 : 10]) 6.0 + i * (hlen - 6.0) / 10]);
+    h_sl = [for (x = h_xs) let(hwc = _hw(x), hhc = (x < 0.8) ? handle_height - (0.8 - x) * 0.8 : handle_height, p = _hpos(x)) _place(_sec_handle(hwc, hhc, min(1.6, hwc * 0.22), min(1.6, hwc * 0.22)), p[0], p[1], p[2])];
+    sec_he = _sec_handle(_hw(hlen), handle_height, 1.6, 1.6);
+    sec_st = (pface == "side" && is_pitch) ? _sec_flat(pt, sh, 0.25) : _sec_pad_stem(sw, sh);
+    n_sl = [for (i = [1 : 18]) let(s = i / 18, p = _npos(s)) _place(_lerp_sec(sec_he, sec_st, _smootherstep(s)), p[0], p[1], p[2])];
+    t_sl = (pface == "outward") ? (
+        let(shd = (pshape == "square") ? _sec_pad_sq_out(dim) : _sec_pad_circ_out(dim), col = 1.8,
+            fl = min(rl - col - 2.0, max(2.6, max(max(0, (dim - sw) / 2), max(0, dim - sh)) / tan(42))), xf0 = eff_len - col - fl)
+        concat((xf0 > x_ws + 0.5) ? [_place(sec_st, xf0, 0, 0)] : [],
+               [for (i = [1 : 6]) let(u = i / 6) _place(_lerp_sec(sec_st, shd, _smoothstep(u)), xf0 + u * fl, 0, 0)],
+               [_place(shd, eff_len, 0, 0)])
+    ) : is_pitch ? (
+        (pshape == "square") ? (
+            let(rmp = min(rl - dim - 1.0, max(1.6, max(0, dim - sh) / tan(42))), xp0 = eff_len - dim, xr0 = max(x_ws + 0.5, xp0 - rmp))
+            concat((xr0 > x_ws + 0.5) ? [_place(sec_st, xr0, 0, 0)] : [], [_place(_sec_flat(pt, dim, 0.25), xp0, 0, 0), _place(_sec_flat(pt, dim, 0.25), eff_len, 0, 0)])
+        ) : (
+            let(r = dim / 2, xc = eff_len - r, xs = max(x_ws + 0.5, xc - r - 1.2))
+            concat((xs > x_ws + 0.5) ? [_place(sec_st, xs, 0, 0)] : [],
+                   [for (i = [0 : 14]) let(a = -75 + i * 158 / 14, xcur = xc + r * sin(a), dx = xcur - xc,
+                        zhi = max(sh, r + sqrt(max(0.01, r * r - dx * dx))),
+                        zlo = (dx <= 0.435 * r) ? 0 : (dx <= 0.7314 * r) ? (dx - 0.435 * r) / tan(43) : max(0, r - sqrt(max(0.01, r * r - dx * dx))),
+                        zhc = max(zlo + 0.7, zhi), hwp = pt / 2, cb = min(0.25, (zhc - zlo) * 0.2))
+                    if (xcur > xs + 0.1) _place(_semantic_sec_asym([[hwp - cb, zlo], [hwp, zlo + cb], [hwp, zhc]], [[hwp, zhc], [-hwp, zhc]], [[-hwp, zhc], [-hwp, zlo + cb], [-(hwp - cb), zlo]], zlo), xcur, 0, 0)])
+        )
+    ) : (pshape == "square") ? (
+        let(rc = min(0.65, dim * 0.12), xp0 = eff_len - dim, xf0 = max(x_ws + 0.5, xp0 - max(1.4, (dim - sw) / 2)))
+        concat((xf0 > x_ws + 0.5) ? [_place(sec_st, xf0, 0, 0)] : [],
+               [for (i = [1 : 3]) let(u = i / 3) _place(_sec_flat(sw * (1 - u) + dim * u, sh * (1 - u) + ph * u), xf0 + u * (xp0 + rc - xf0), 0, 0)],
+               [_place(_sec_flat(dim, ph), eff_len - rc, 0, 0)],
+               [for (i = [1 : 4]) let(a = i * 85 / 4, wc = max(0.8, dim - 2 * rc * (1 - cos(a)))) _place(_sec_flat(wc, ph), eff_len - rc + rc * sin(a), 0, 0)])
+    ) : (
+        let(r = dim / 2, xc = eff_len - r, aj = asin(min(0.88, (sw / 2) / max(0.5, r))), xj = xc - r * cos(aj), xf0 = max(x_ws + 0.5, xj - 1.4))
+        concat((xf0 > x_ws + 0.5) ? [_place(sec_st, xf0, 0, 0)] : [],
+               [for (i = [1 : 2]) let(u = i / 2) _place(_sec_flat(sw, sh * (1 - u) + ph * u), xf0 + u * (xj - xf0), 0, 0)],
+               [for (i = [1 : 16]) let(a = (-90 + aj) + i * (176 - aj) / 16, xcur = xc + r * sin(a), wc = max(0.4, 2 * r * cos(a))) _place(_sec_flat(wc, ph, min(BOTTOM_CHAMFER, wc * 0.22)), xcur, 0, 0)])
+    );
+    ho = _hpos(0);
+    difference() {
+        _loft_rings(concat(h_sl, n_sl, t_sl));
+        translate([ho[0], ho[1], 0]) rotate([0, 0, ho[2]]) {
+            if (include_grit_pad) { px0 = include_hang_hole ? 15.0 : 8.0; pl = max(14.0, min(32.0, hlen * 0.44, hlen - px0 - 25.0)); pw = min(6.2, handle_width - 4.8); translate([px0 + pl / 2, 0, handle_height - 0.48]) linear_extrude(height = 0.7) offset(r = 1.2) offset(delta = -1.2) square([pl, pw], center = true); }
+            if (len(lbl) > 0) { ts = (len(lbl) <= 3) ? 4.8 : (len(lbl) == 4) ? 4.2 : 3.6; translate([hlen - 13.5, 0, handle_height - 0.60]) linear_extrude(height = 0.8) text(lbl, size = ts, font = "Liberation Sans:style=Bold", halign = "center", valign = "center", spacing = 1.04); }
+            if (include_hang_hole) { hd = 4.0 + HOLE_COMP; translate([7.5, 0, -0.1]) cylinder(d = hd, h = handle_height + 0.2, $fn = 32); translate([7.5, 0, -0.05]) cylinder(d1 = hd + 1.0, d2 = hd, h = 0.55, $fn = 32); translate([7.5, 0, handle_height - 0.5]) cylinder(d1 = hd, d2 = hd + 1.0, h = 0.55, $fn = 32); }
+        }
+    }
+}
+
 module precision_sanding_tool(
-    profile="flat", dim=5.0, tip_dim=1.6, curve_arc_deg=0, handle_style="straight", handle_bend_dir="auto", handle_offset_side="below",
+    profile="flat", dim=5.0, tip_dim=1.6, curve_arc_deg=0, pad_shape="round", pad_facing="outward", handle_style="straight", handle_bend_dir="auto", handle_offset_side="below",
     overall_length=120.0, handle_width=12.0, handle_height=9.6, work_length=20.0,
     paper_thickness=0.25, handle_angle=20.0, handle_offset=16.0, cyl_flat_ratio=0.293,
-    block_width=60.0, block_height=24.0, block_grip=true,
+    block_width=60.0, block_height=28.0, block_grip=true,
     custom_label="", include_grit_pad=true, include_hang_hole=true
 ) {
     bp = _resolve_bend(profile, handle_style, handle_bend_dir);
-    lbl = (len(custom_label) > 0) ? custom_label : _auto_label(profile, dim, handle_style, handle_offset_side, bp);
+    lbl = (len(custom_label) > 0) ? custom_label : _auto_label(profile, dim, handle_style, handle_offset_side, bp, pad_shape, pad_facing);
     if (handle_style == "block") {
         _standalone_block(profile, dim, work_length, paper_thickness, block_width, block_height, block_grip, lbl, include_grit_pad);
+    } else if (profile == "pad") {
+        _standalone_pad(dim, pad_shape, pad_facing, handle_style, handle_bend_dir, handle_offset_side, overall_length, handle_width, handle_height, work_length, handle_angle, handle_offset, lbl, include_grit_pad, include_hang_hole);
     } else {
         _standalone_stick(profile, dim, tip_dim, curve_arc_deg, handle_style, handle_bend_dir, handle_offset_side, overall_length, handle_width, handle_height, work_length, paper_thickness, handle_angle, handle_offset, cyl_flat_ratio, lbl, include_grit_pad, include_hang_hole);
     }
@@ -3576,8 +3871,80 @@ function renderSectionSVG(cfg) {
     return;
   }
 
+  if (p === "pad") {
+    const pShape = cfg.pad_shape || "round", pFace = cfg.pad_facing || "outward";
+    const stemW = Math.max(3.6, Math.min(5.4, d * 0.48)), stemH = Math.max(4.2, Math.min(5.8, 3.6 + d * 0.12));
+    const secHead = pShape === "square" ? sectionPadSquareOutward(d) : sectionPadCircleOutward(d);
+    const secStem = sectionPadStem(stemW, stemH);
+    const maxY = Math.max(6, d / 2 + 1), maxZ = Math.max(8, d + 1);
+    const scale = Math.min(180 / (2 * maxY + 4), 118 / (maxZ + 2));
+    const cx = 148, by = H - 18;
+    const sx = y => cx + y * scale, sy = z => by - z * scale;
+    const headStr = secHead.map(([y, z]) => `${sx(y).toFixed(1)},${sy(z).toFixed(1)}`).join(" ");
+    const stemStr = secStem.map(([y, z]) => `${sx(y).toFixed(1)},${sy(z).toFixed(1)}`).join(" ");
+    const area = pShape === "square" ? d * d : Math.PI * (d / 2) ** 2;
+    svg.innerHTML = `
+      <line x1="20" y1="${by}" x2="276" y2="${by}" stroke="var(--line-hi)" stroke-width="1"/>
+      <polygon points="${headStr}" fill="rgba(232,164,72,0.22)" stroke="var(--warm)" stroke-width="2.0"/>
+      <polygon points="${stemStr}" fill="rgba(78,192,207,0.32)" stroke="var(--accent)" stroke-dasharray="3 2" stroke-width="1.4"/>
+      <text x="290" y="34" fill="var(--fg)" font-family="IBM Plex Mono,monospace" font-size="11.2" font-weight="600">${pFace === "outward" ? "Outward Poke Pad (+X)" : "Lollipop Paddle (Flat)"} · ${pShape === "square" ? `${d}×${d} mm Sq` : `Ø ${d} mm Circle`}</text>
+      <text x="290" y="56" fill="var(--warm)" font-family="IBM Plex Mono,monospace" font-size="10.5">PSA dot: ${pShape === "square" ? `${d}×${d} mm` : `Ø ${d} mm`} (${area.toFixed(1)} mm² · t=${pt.toFixed(2)} mm)</text>
+      <text x="290" y="76" fill="var(--ok)" font-family="IBM Plex Mono,monospace" font-size="10.5">Slim neck: ${stemW.toFixed(1)} × ${stemH.toFixed(1)} mm · ${Math.max(16, cfg.work_length)} mm reach</text>
+      <text x="290" y="96" fill="var(--muted)" font-family="IBM Plex Mono,monospace" font-size="10">Amber = sanding pad face · Dashed teal = slim stem</text>
+      <text x="290" y="116" fill="var(--muted)" font-family="IBM Plex Mono,monospace" font-size="10">0.00 mm² overhang · 5-wall Arachne solid neck</text>
+    `;
+    document.getElementById("secSvgTag").textContent = `${pShape === "square" ? `${d}×${d} Sq` : `Ø${d} Circle`} · ${pFace}`;
+    return;
+  }
+
   const bendPlane = resolveBendPlane(p, cfg.handle_style, cfg.handle_bend_dir);
   const workZTop = hh + WORK_Z_CLEARANCE;
+
+  if (profile === "pad") {
+    const padShape = cfg.pad_shape || "round", padFacing = cfg.pad_facing || "outward";
+    const effWorkL = Math.max(16.0, workL);
+    const nLen = (handleStyle === "offset" && handleOffset > 16) ? Math.max(24.0, handleOffset * 1.35) : 22.0;
+    const oLen = Math.max(44.0, (cfg.overall_length || 120.0) - effWorkL - nLen) + nLen + effWorkL;
+    const padHeadH = Math.max(4.4, Math.min(6.2, 3.8 + dim * 0.12));
+    const padT2 = Math.max(4.0, Math.min(5.4, 3.6 + dim * 0.08));
+    if (padFacing === "outward") {
+      // Amber circular or square PSA dot mounted on the outward front face X = oLen .. oLen + paperT
+      const sec = padShape === "square" ? sectionPadSquareOutward(dim - 0.3) : sectionPadCircleOutward(dim - 0.3);
+      const r0 = sec.map(([y, z]) => addV(oLen + 0.04, y, z));
+      const r1 = sec.map(([y, z]) => addV(oLen + 0.04 + paperT, y, z));
+      const N = sec.length;
+      for (let i = 0; i < N; i++) { const j = (i + 1) % N; addQuad(r0[i], r0[j], r1[j], r1[i]); }
+      const cF = addV(oLen + 0.04 + paperT, 0, dim / 2);
+      for (let i = 0; i < N; i++) faces.push(cF, r1[i], r1[(i + 1) % N]);
+      return { verts: new Float32Array(verts), faces: new Uint32Array(faces) };
+    }
+    if (bendPlane === "pitch") {
+      // Amber PSA dot on vertical working wall (-Y for -\_, +Y for _/-)
+      const yIn = sideSign * (padT2 / 2 + 0.03), yOut = sideSign * (padT2 / 2 + 0.03 + paperT);
+      const r = dim / 2 - 0.2, xc = oLen - dim / 2, zc = dim / 2;
+      const pts = [];
+      if (padShape === "square") pts.push([oLen - dim + 0.2, 0.2], [oLen - 0.2, 0.2], [oLen - 0.2, dim - 0.2], [oLen - dim + 0.2, dim - 0.2]);
+      else for (let i = 0; i < 24; i++) { const a = (i / 24) * 2 * Math.PI; pts.push([xc + r * Math.cos(a), Math.max(0.2, zc + r * Math.sin(a))]); }
+      const r0 = pts.map(([x, z]) => addV(x, yIn, z)), r1 = pts.map(([x, z]) => addV(x, yOut, z));
+      const M = pts.length, cF = addV(xc, yOut, zc);
+      for (let i = 0; i < M; i++) {
+        const j = (i + 1) % M;
+        addQuad(r0[i], r0[j], r1[j], r1[i]);
+        if (sideSign > 0) faces.push(cF, r1[j], r1[i]); else faces.push(cF, r1[i], r1[j]);
+      }
+      return { verts: new Float32Array(verts), faces: new Uint32Array(faces) };
+    }
+    // Face-up (+Z) circular or square PSA dot on lollipop top
+    const zIn = padHeadH + 0.03, zOut = padHeadH + 0.03 + paperT;
+    const r = dim / 2 - 0.2, xc = oLen - dim / 2;
+    const pts = [];
+    if (padShape === "square") pts.push([oLen - dim + 0.2, -r], [oLen - 0.2, -r], [oLen - 0.2, r], [oLen - dim + 0.2, r]);
+    else for (let i = 0; i < 24; i++) { const a = (i / 24) * 2 * Math.PI; pts.push([xc + r * Math.cos(a), r * Math.sin(a)]); }
+    const r0 = pts.map(([x, y]) => addV(x, y, zIn)), r1 = pts.map(([x, y]) => addV(x, y, zOut));
+    const M = pts.length, cF = addV(xc, 0, zOut);
+    for (let i = 0; i < M; i++) { const j = (i + 1) % M; addQuad(r0[i], r0[j], r1[j], r1[i]); faces.push(cF, r1[i], r1[j]); }
+    return { verts: new Float32Array(verts), faces: new Uint32Array(faces) };
+  }
 
   if (bendPlane === "pitch") {
     // Draw side elevation showing true -\_ (Pad Below / Knuckle Clear) vs _/- (Pad Above)
@@ -3686,6 +4053,8 @@ function printRecommendation(cfg) {
     geomTxt = (p === "convex" || p === "concave")
       ? `${cfg.slicing.layer_height.toFixed(2)} mm (+ 0.08–0.12 mm Adaptive Layers on curve) · ${cfg.slicing.wall_loops} walls (Arachne) · ${cfg.slicing.infill_pct}% Gyroid · Zero supports.`
       : `${cfg.slicing.layer_height.toFixed(2)} mm · ${cfg.slicing.wall_loops} walls · ${cfg.slicing.infill_pct}% Gyroid · Top Ironing (12%) for dead-flat PSA pad · Zero supports.`;
+  } else if (p === "pad") {
+    geomTxt = `${cfg.slicing.layer_height.toFixed(2)} mm · 5 walls (Arachne — prints slim reach-in neck 100% solid!) · ${cfg.pad_facing === "side" && bp !== "pitch" ? "Top Ironing (12%) · " : ""}Zero supports.`;
   } else if (bp === "pitch") geomTxt = `${cfg.slicing.layer_height.toFixed(2)} mm · 5 walls (solid thin blade, Arachne) · ${cfg.slicing.infill_pct}% Gyroid · Seam away from sanding wall.`;
   else if (p === "convex" || p === "concave" || p === "cylindrical") geomTxt = `${cfg.slicing.layer_height.toFixed(2)} mm + 0.08–0.12 mm Adaptive Layers on top curves · Arachne · ${cfg.slicing.infill_pct}% Gyroid · No ironing.`;
   else if (p === "angled") geomTxt = `${cfg.slicing.layer_height.toFixed(2)} mm · 5 walls (Arachne) · ${cfg.slicing.infill_pct}% Gyroid · Slow outer wall (50 mm/s) on V-ridge.`;
@@ -3712,6 +4081,8 @@ const state = {
   handle_angle: 20.0,
   handle_offset: 16.0,
   cyl_flat_ratio: 0.293,
+  pad_shape: "round",
+  pad_facing: "outward",
   block_width: 60.0,
   block_height: 28.0,
   block_grip: true,
@@ -3758,6 +4129,14 @@ function buildWorkpiecePlaneMesh(cfg) {
     const g = blockGeom(cfg.profile, cfg.dim, cfg.block_width || 60.0, cfg.block_height || 24.0, pt);
     const z = g.zTopMax + pt + 0.08, padY = g.hwBody + 18;
     v.push(-18, -padY, z, L + 18, -padY, z, L + 18, padY, z, -18, padY, z);
+    return { verts: new Float32Array(v), faces: new Uint32Array(f) };
+  }
+  if (cfg.profile === "pad" && (cfg.pad_facing || "outward") === "outward") {
+    const effWorkL = Math.max(16.0, cfg.work_length || 32.0);
+    const nLen = (cfg.handle_style === "offset" && (cfg.handle_offset ?? 16) > 16) ? Math.max(24.0, cfg.handle_offset * 1.35) : 22.0;
+    const oLen = Math.max(44.0, (cfg.overall_length || 120.0) - effWorkL - nLen) + nLen + effWorkL;
+    const x = oLen + pt + 0.10, r = Math.max(12, cfg.dim + 6);
+    v.push(x, -r, -2, x, r, -2, x, r, cfg.dim + 10, x, -r, cfg.dim + 10);
     return { verts: new Float32Array(v), faces: new Uint32Array(f) };
   }
   const bp = resolveBendPlane(cfg.profile, cfg.handle_style, cfg.handle_bend_dir);
@@ -3906,7 +4285,7 @@ function rebuild(resetCamera = false) {
   if (!isPlate) {
     const mesh = buildToolMesh(state);
     const bp = resolveBendPlane(state.profile, state.handle_style, state.handle_bend_dir);
-    const code = (state.custom_label && state.custom_label.trim()) || autoToolLabel(state.profile, state.dim, state.handle_style, state.handle_offset_side, bp);
+    const code = (state.custom_label && state.custom_label.trim()) || autoToolLabel(state.profile, state.dim, state.handle_style, state.handle_offset_side, bp, state.pad_shape, state.pad_facing);
     activeMeshes = [{ id: code.toLowerCase(), code, name: code, mesh, dx: 0, dy: 0, cfg: { ...state }, ext: mesh.extents, cx: BED_X / 2, cy: BED_Y / 2, bx0: BED_X / 2 - mesh.extents[0] / 2, by0: BED_Y / 2 - mesh.extents[1] / 2, bx1: BED_X / 2 + mesh.extents[0] / 2, by1: BED_Y / 2 + mesh.extents[1] / 2 }];
     activeMerged = mesh;
     bufMain = uploadMesh(mesh, 26);
@@ -3943,10 +4322,10 @@ function rebuild(resetCamera = false) {
 function updateReadouts() {
   const isBlk = state.handle_style === "block";
   const bp = resolveBendPlane(state.profile, state.handle_style, state.handle_bend_dir);
-  const lbl = (state.custom_label && state.custom_label.trim()) || autoToolLabel(state.profile, state.dim, state.handle_style, state.handle_offset_side, bp);
+  const lbl = (state.custom_label && state.custom_label.trim()) || autoToolLabel(state.profile, state.dim, state.handle_style, state.handle_offset_side, bp, state.pad_shape, state.pad_facing);
   const rSub = substrateRadius(state.profile, state.dim, state.paper_thickness);
   const stripW = abrasiveStripWidth(state.profile, state.dim, state.paper_thickness, state.cyl_flat_ratio, state.curve_arc_deg, state.handle_style, state.block_width);
-  const area = abrasiveAreaMm2(state.profile, state.dim, state.work_length, state.paper_thickness, state.cyl_flat_ratio, state.curve_arc_deg, state.tip_dim, state.handle_style, state.block_width);
+  const area = abrasiveAreaMm2(state.profile, state.dim, state.work_length, state.paper_thickness, state.cyl_flat_ratio, state.curve_arc_deg, state.tip_dim, state.handle_style, state.block_width, state.pad_shape);
   const flag = psaBendStatus(state.profile, state.dim, state.paper_thickness, state.tip_dim);
   const isPlate = state.view === "kit";
   const totTools = totalKitTools();
@@ -3969,8 +4348,9 @@ function updateReadouts() {
   const meta = activeProfileMeta(state.profile, state.handle_style);
   document.getElementById("dimLabel").textContent = meta.label;
   document.getElementById("val_dim").textContent = `${state.dim}${meta.unit}`;
-  document.getElementById("workLenLabel").textContent = isBlk ? "Block Length" : "Work Length";
+  document.getElementById("workLenLabel").textContent = isBlk ? "Block Length" : (state.profile === "pad" ? "Neck Reach" : "Work Length");
   document.getElementById("val_work_l").textContent = `${state.work_length} mm`;
+  document.getElementById("padOptsWrap").style.display = (!isBlk && state.profile === "pad") ? "flex" : "none";
   document.getElementById("val_paper_t").textContent = `${state.paper_thickness.toFixed(2)} mm`;
   document.getElementById("val_len").textContent = `${state.overall_length} mm`;
   document.getElementById("val_hw").textContent = `${state.handle_width.toFixed(1)} mm`;
@@ -4054,7 +4434,9 @@ function updateReadouts() {
 
   // Telemetry metrics
   const massG = activeMerged ? (activeMerged.volumeMm3 / 1000) * 1.24 * 0.62 : 0;
-  document.getElementById("mStrip").textContent = `${stripW.toFixed(1)} × ${state.work_length} mm`;
+  document.getElementById("mStrip").textContent = state.profile === "pad"
+    ? (state.pad_shape === "square" ? `${state.dim}×${state.dim} mm sq` : `Ø ${state.dim} mm dot`)
+    : `${stripW.toFixed(1)} × ${state.work_length} mm`;
   document.getElementById("mArea").textContent = `${area.toFixed(1)} mm²`;
   document.getElementById("mMass").textContent = `${massG.toFixed(1)} g${isPlate ? " (plate)" : ""}`;
   document.getElementById("mRsub").textContent = rSub !== null ? `${rSub.toFixed(2)} mm` : "Planar";
@@ -4095,6 +4477,8 @@ function rebuildDimQuickChips() {
 
 function syncChipStates() {
   document.querySelectorAll("#profileChips .chip").forEach(b => b.classList.toggle("active", b.dataset.val === state.profile));
+  document.querySelectorAll("#padShapeChips .chip").forEach(b => b.classList.toggle("active", b.dataset.pshape === state.pad_shape));
+  document.querySelectorAll("#padFacingChips .chip").forEach(b => b.classList.toggle("active", b.dataset.pface === state.pad_facing));
   document.querySelectorAll("#handleStyleChips .chip").forEach(b => b.classList.toggle("active", b.dataset.val === state.handle_style));
   const curDir4 = getDir4(state);
   document.querySelectorAll("#dir4Chips .chip").forEach(b => b.classList.toggle("active", b.dataset.dir4 === curDir4));
@@ -4109,6 +4493,8 @@ function applyPreset(catItem) {
   state.dim = catItem.dim;
   state.tip_dim = catItem.tip_dim ?? 1.6;
   state.curve_arc_deg = catItem.curve_arc_deg ?? 0;
+  state.pad_shape = catItem.pad_shape || "round";
+  state.pad_facing = catItem.pad_facing || "outward";
   state.handle_style = catItem.handle_style;
   state.handle_bend_dir = catItem.handle_bend_dir || "auto";
   state.handle_offset_side = catItem.handle_offset_side || "below";
@@ -4193,7 +4579,8 @@ function syncControlsFromState() {
 
 function currentSlug() {
   if (state.view === "kit") return `sanding_kit_${state.kitName}_${totalKitTools()}tools`;
-  const lbl = ((state.custom_label && state.custom_label.trim()) || autoToolLabel(state.profile, state.dim, state.handle_style, state.handle_offset_side)).toLowerCase().replace(/[^a-z0-9._-]+/g, "_");
+  const bp = resolveBendPlane(state.profile, state.handle_style, state.handle_bend_dir);
+  const lbl = ((state.custom_label && state.custom_label.trim()) || autoToolLabel(state.profile, state.dim, state.handle_style, state.handle_offset_side, bp, state.pad_shape, state.pad_facing)).toLowerCase().replace(/[^a-z0-9._-]+/g, "_");
   return `sanding_tool_${lbl}_t${String(state.paper_thickness).replace(".", "p")}`;
 }
 
@@ -4229,7 +4616,7 @@ function initUI() {
   const sel = document.getElementById("presetSelect");
   sel.innerHTML = CATALOG.map(c => {
     const bp = resolveBendPlane(c.profile, c.handle_style, c.handle_bend_dir || "auto");
-    return `<option value="${c.id}">[${c.plate}] ${c.name} (${autoToolLabel(c.profile, c.dim, c.handle_style, c.handle_offset_side || "below", bp)})</option>`;
+    return `<option value="${c.id}">[${c.plate}] ${c.name} (${autoToolLabel(c.profile, c.dim, c.handle_style, c.handle_offset_side || "below", bp, c.pad_shape || "round", c.pad_facing || "outward")})</option>`;
   }).join("");
   sel.value = "od_flat_05";
   sel.addEventListener("change", () => {
@@ -4250,12 +4637,29 @@ function initUI() {
       Object.assign(state, autoErgoStyleFor(nextP, PROFILE_META[nextP].quick[1] || 5));
       if (state.work_length > 45) { state.work_length = 20.0; document.getElementById("workLen").value = 20; }
     }
+    const prevP = state.profile;
     state.profile = nextP;
+    if (nextP === "pad" && prevP !== "pad") {
+      state.dim = 8.0;
+      state.work_length = 32.0;
+      document.getElementById("workLen").value = 32;
+    } else if (prevP === "pad" && nextP !== "pad" && state.handle_style !== "block") {
+      state.work_length = 20.0;
+      document.getElementById("workLen").value = 20;
+    }
     const meta = activeProfileMeta(state.profile, state.handle_style);
     if (state.dim < meta.min || state.dim > meta.max) {
       state.dim = state.handle_style === "block" ? (state.profile === "flat" ? 60.0 : 50.0) : meta.quick[Math.min(1, meta.quick.length - 1)];
     }
     syncChipStates(); rebuildDimQuickChips(); rebuild(true);
+  }));
+  document.querySelectorAll("#padShapeChips .chip").forEach(b => b.addEventListener("click", () => {
+    state.pad_shape = b.dataset.pshape;
+    syncChipStates(); rebuild(false);
+  }));
+  document.querySelectorAll("#padFacingChips .chip").forEach(b => b.addEventListener("click", () => {
+    state.pad_facing = b.dataset.pface;
+    syncChipStates(); rebuild(true);
   }));
 
   // Handle style & unified 4-direction chips (Below / Above / Left / Right — true for ALL 8 profiles!)

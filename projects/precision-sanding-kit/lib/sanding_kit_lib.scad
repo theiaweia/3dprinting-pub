@@ -129,7 +129,7 @@ function abrasive_strip_width(profile, dim, paper_t, cyl_flat_ratio = DEFAULT_CY
                                  (r_sub - paper_t / 2) * a * PI / 180 :
         dim
     ) :
-    (profile == "flat")        ? dim :
+    (profile == "flat" || profile == "pad") ? dim :
     (profile == "convex")      ? let(r_sub = max(0.4, dim - paper_t), a = convex_arc_deg(dim, curve_arc))
                                  (r_sub + paper_t / 2) * a * PI / 180 :
     (profile == "concave")     ? let(r_sub = dim + paper_t, a = concave_arc_deg(dim, curve_arc))
@@ -144,8 +144,9 @@ function abrasive_strip_width(profile, dim, paper_t, cyl_flat_ratio = DEFAULT_CY
                                  ) (r_sub + paper_t / 2) * arc_rad :
     0;
 
-function abrasive_area_mm2(profile, dim, work_l, paper_t, cyl_flat_ratio = DEFAULT_CYL_FLAT_RATIO, curve_arc = 0, tip_dim = 1.6, handle_style = "straight", block_w = DEFAULT_BLOCK_WIDTH) =
+function abrasive_area_mm2(profile, dim, work_l, paper_t, cyl_flat_ratio = DEFAULT_CYL_FLAT_RATIO, curve_arc = 0, tip_dim = 1.6, handle_style = "straight", block_w = DEFAULT_BLOCK_WIDTH, pad_shape = "round") =
     (handle_style == "block")  ? abrasive_strip_width(profile, dim, paper_t, cyl_flat_ratio, curve_arc, "block", block_w) * work_l :
+    (profile == "pad")         ? ((pad_shape == "square") ? (dim * dim) : (PI * pow(dim / 2, 2))) :
     (profile == "pointed")     ? ((6.4 + dim) / 2 * (work_l - dim / 2) + 0.5 * PI * pow(dim / 2, 2)) :
     (profile == "rounded_end") ? (dim * (work_l - dim / 2) + 0.5 * PI * pow(dim / 2, 2)) :
     (profile == "pointed_cyl") ? let(
@@ -185,7 +186,7 @@ function calc_neck_spec(profile, dim, handle_w, handle_h) =
     [load_n, neck_len, neck_root_w];
 
 // ---- Auto-generated concise marking label ----
-function auto_tool_label(profile, dim, handle_style = "straight", offset_side = "below", bend_plane = "pitch") =
+function auto_tool_label(profile, dim, handle_style = "straight", offset_side = "below", bend_plane = "pitch", pad_shape = "round", pad_facing = "outward") =
     let(
         is_lat = (bend_plane == "lateral"),
         pfx = (handle_style == "block")  ? "B" :
@@ -196,6 +197,7 @@ function auto_tool_label(profile, dim, handle_style = "straight", offset_side = 
             (handle_style == "block" && profile == "convex")  ? str("CX", d_str) :
             (handle_style == "block" && profile == "concave") ? str("CV", d_str) :
             (handle_style == "block")                         ? str("F", d_str) :
+            (profile == "pad")         ? str((pad_facing == "side") ? ((pad_shape == "square") ? "LS" : "LP") : ((pad_shape == "square") ? "PS" : "PR"), d_str) :
             (profile == "flat")        ? str("F", d_str) :
             (profile == "convex")      ? str("CX", d_str) :
             (profile == "concave")     ? str("CV", d_str) :
@@ -496,6 +498,44 @@ function section_cylindrical(d_nom, paper_t, flat_ratio = DEFAULT_CYL_FLAT_RATIO
     )
     _build_semantic_section(rw, tp);
 
+// Micro Pad slim reach-in stem section (octagonal-chamfered, support-free on Z=0)
+function section_pad_stem(w, h) =
+    let(
+        cb = min(BOTTOM_CHAMFER, w * 0.22, 0.45),
+        ct = min(0.55, w * 0.22, h * 0.25),
+        hw = w / 2,
+        rw = [[hw - cb, 0], [hw, cb], [hw, h - ct], [hw - ct, h]],
+        tp = [[hw - ct, h], [-(hw - ct), h]]
+    )
+    _build_semantic_section(rw, tp);
+
+// Outward circular pad cross-section (YZ plane, full D wide x full D tall, 43 deg lower tangents => 0.00 mm^2 overhang!)
+function section_pad_circle_outward(d) =
+    let(
+        r = d / 2,
+        yc = r,
+        y_t = r * cos(43),
+        z_t = r * (1 - sin(43)),
+        y_b = max(0.3, y_t - z_t * tan(43)),
+        rw = concat(
+            [[y_b, 0], [y_t, z_t]],
+            [for (i = [1 : 8]) let(ang = -43 + i * 43 / 8) [r * cos(ang), yc + r * sin(ang)]]
+        ),
+        tp = [for (i = [0 : 28]) let(ang = i * 180 / 28) [r * cos(ang), yc + r * sin(ang)]]
+    )
+    _build_semantic_section(rw, tp);
+
+// Outward square pad cross-section (YZ plane, D x D crisp flat square with subtle top corner relief)
+function section_pad_square_outward(d) =
+    let(
+        hw = d / 2,
+        cb = min(BOTTOM_CHAMFER, hw * 0.20, 0.45),
+        ct = min(0.45, hw * 0.16),
+        rw = [[hw - cb, 0], [hw, cb], [hw, d - ct], [hw - ct, d]],
+        tp = [[hw - ct, d], [-(hw - ct), d]]
+    )
+    _build_semantic_section(rw, tp);
+
 // Dispatch tip root cross-section for any profile (N = +Z orientation)
 function tip_section(profile, dim, work_z_top, paper_t, cyl_flat_ratio = DEFAULT_CYL_FLAT_RATIO, curve_arc = 0) =
     (profile == "flat")        ? section_flat(dim, work_z_top, BOTTOM_CHAMFER) :
@@ -504,6 +544,7 @@ function tip_section(profile, dim, work_z_top, paper_t, cyl_flat_ratio = DEFAULT
     (profile == "angled")      ? section_angled(dim, work_z_top + 2.4, BOTTOM_CHAMFER) :
     (profile == "pointed")     ? section_flat(6.4, work_z_top, BOTTOM_CHAMFER) :
     (profile == "rounded_end") ? section_flat(dim, work_z_top, BOTTOM_CHAMFER) :
+    (profile == "pad")         ? section_pad_stem(max(3.6, min(5.4, dim * 0.48)), max(4.2, min(5.8, 3.6 + dim * 0.12))) :
     (profile == "cylindrical" || profile == "pointed_cyl") ? section_cylindrical(dim, paper_t, cyl_flat_ratio) :
     assert(false, str("Unknown profile: ", profile));
 
@@ -564,9 +605,9 @@ module _handle_top_features(
 
     // 1. Dedicated recessed grit label area (accepts 6 mm tape or fine Sharpie)
     if (include_grit_pad) {
-        pad_l = min(32.0, handle_len * 0.44);
-        pad_w = min(6.2, top_flat_w - 1.6);
         pad_x0 = include_hang_hole ? 15.0 : 8.0;
+        pad_l = max(14.0, min(32.0, handle_len * 0.44, handle_len - pad_x0 - 25.0));
+        pad_w = min(6.2, top_flat_w - 1.6);
         translate([pad_x0 + pad_l / 2, 0, handle_h - grit_depth])
             linear_extrude(height = grit_depth + 0.2)
                 rect([pad_l, pad_w], rounding = 1.2, $fn = 20);
@@ -1177,6 +1218,195 @@ module _build_sanding_block(
 }
 
 // ============================================================================
+// Main Builder 4: Micro Reach-In Pad Tool (Circle or Square, Outward or Lollipop)
+// Slim rigid tapered neck gets into tight spaces on miniatures & small parts!
+// Supports straight, angled, and offset handles (all 4 directions), 0.00 mm^2 overhang!
+// ============================================================================
+module _build_micro_pad_tool(
+    dim,
+    pad_shape,
+    pad_facing,
+    handle_style,
+    bend_plane,
+    side_sign,
+    overall_length,
+    handle_w,
+    handle_h,
+    work_length,
+    handle_angle,
+    handle_offset,
+    label_text,
+    include_grit_pad,
+    include_hang_hole
+) {
+    is_pitch = (bend_plane == "pitch");
+    reach_l = max(16.0, work_length);
+    trans_l = (handle_style == "offset" && handle_offset > 16) ? max(24.0, handle_offset * 1.35) : 22.0;
+    handle_len = max(44.0, overall_length - reach_l - trans_l);
+    eff_len = handle_len + trans_l + reach_l;
+    x_ns = handle_len;
+    x_ws = eff_len - reach_l;
+
+    stem_w = max(3.6, min(5.4, dim * 0.48));
+    stem_h = max(4.2, min(5.8, 3.6 + dim * 0.12));
+    pad_h  = max(4.4, min(6.2, 3.8 + dim * 0.12));
+    pad_t  = max(4.0, min(5.4, 3.6 + dim * 0.08));
+
+    function _handle_w_at(x) =
+        let(
+            butt_r = 5.0,
+            w_butt = (x < butt_r) ? max(3.6, handle_w * sqrt(max(0.09, 1 - pow((butt_r - x) / butt_r, 2)))) : handle_w,
+            pinch_t = (x > handle_len - 22) ? smoothstep((x - (handle_len - 22)) / 22) : 0
+        )
+        w_butt - 1.6 * sin(pinch_t * 180);
+
+    elbow_y = (handle_style == "angled") ? _angled_elbow_y(handle_angle, trans_l, side_sign) : 0;
+    function _handle_world(x_loc) =
+        (handle_style == "straight") ? [x_loc, 0, 0] :
+        (handle_style == "offset")   ? [x_loc, -side_sign * handle_offset, 0] :
+        let(dist = handle_len - x_loc, ang = side_sign * handle_angle)
+        [x_ns - dist * cos(ang), elbow_y - dist * sin(ang), ang];
+
+    h_xs = concat([0.0, 0.35, 0.9, 1.8, 3.0, 4.5, 6.0], [for (i = [1 : 10]) 6.0 + i * (handle_len - 6.0) / 10]);
+    handle_slices = [
+        for (x = h_xs)
+        let(hw_cur = _handle_w_at(x), hh_cur = (x < 0.8) ? handle_h - (0.8 - x) * 0.8 : handle_h,
+            sec = section_handle(hw_cur, hh_cur, min(1.6, hw_cur * 0.22), min(1.6, hw_cur * 0.22)), pos = _handle_world(x))
+        _place_section(sec, pos[0], pos[1], pos[2])
+    ];
+
+    sec_h_end = section_handle(_handle_w_at(handle_len), handle_h, 1.6, 1.6);
+    sec_stem = (pad_facing == "side" && is_pitch) ? section_flat(pad_t, stem_h, 0.25) : section_pad_stem(stem_w, stem_h);
+
+    neck_slices = [
+        for (i = [1 : 18])
+        let(s = i / 18, sec = _lerp_section(sec_h_end, sec_stem, smootherstep(s)),
+            pos = _neck_point(s, handle_style, handle_angle, handle_offset, x_ns, x_ws, side_sign))
+        _place_section(sec, pos[0], pos[1], pos[2])
+    ];
+
+    // Reach-in stem + pad head slices (0.00 mm^2 overhang for BOTH outward & lollipop, round & square!)
+    tip_slices = (pad_facing == "outward") ? (
+        let(
+            sec_head = (pad_shape == "square") ? section_pad_square_outward(dim) : section_pad_circle_outward(dim),
+            collar = 1.8,
+            dw = max(0, (dim - stem_w) / 2),
+            dh = max(0, dim - stem_h),
+            flare_l = min(reach_l - collar - 2.0, max(2.6, max(dw, dh) / tan(42))),
+            x_f0 = eff_len - collar - flare_l,
+            x_f1 = eff_len - collar
+        )
+        concat(
+            (x_f0 > x_ws + 0.5) ? [_place_section(sec_stem, x_f0, 0, 0)] : [],
+            [for (i = [1 : 6]) let(u = i / 6) _place_section(_lerp_section(sec_stem, sec_head, smoothstep(u)), x_f0 + u * flare_l, 0, 0)],
+            [_place_section(sec_head, eff_len, 0, 0)]
+        )
+    ) : is_pitch ? (
+        // Side / Lollipop pad on Pitch (-\_ / _/-): pad working face is vertical (-Y / +Y), resting on Z=0
+        (pad_shape == "square") ? (
+            let(
+                dh = max(0, dim - stem_h),
+                ramp_l = min(reach_l - dim - 1.0, max(1.6, dh / tan(42))),
+                x_p0 = eff_len - dim,
+                x_r0 = max(x_ws + 0.5, x_p0 - ramp_l)
+            )
+            concat(
+                (x_r0 > x_ws + 0.5) ? [_place_section(sec_stem, x_r0, 0, 0)] : [],
+                [_place_section(section_flat(pad_t, dim, 0.25), x_p0, 0, 0)],
+                [_place_section(section_flat(pad_t, dim, 0.25), eff_len, 0, 0)]
+            )
+        ) : (
+            // Circular lollipop disc in XZ plane (43 deg lower front tangent => 0.00 mm^2 overhang!)
+            let(
+                r = dim / 2,
+                xc = eff_len - r,
+                x_start = max(x_ws + 0.5, xc - r - 1.2)
+            )
+            concat(
+                (x_start > x_ws + 0.5) ? [_place_section(sec_stem, x_start, 0, 0)] : [],
+                [
+                    for (i = [0 : 14])
+                    let(
+                        ang = -75 + i * 158 / 14, // -75 .. +83 deg around disc
+                        x_cur = xc + r * sin(ang),
+                        dx = x_cur - xc,
+                        z_hi = max(stem_h, r + sqrt(max(0.01, r * r - dx * dx))),
+                        z_lo = (dx <= 0.435 * r) ? 0 :
+                               (dx <= 0.7314 * r) ? (dx - 0.435 * r) / tan(43) :
+                               max(0, r - sqrt(max(0.01, r * r - dx * dx))),
+                        z_hi_c = max(z_lo + 0.7, z_hi),
+                        hw_p = pad_t / 2,
+                        cb = min(0.25, (z_hi_c - z_lo) * 0.2)
+                    )
+                    if (x_cur > x_start + 0.1)
+                    _place_section(_build_semantic_section_asym(
+                        [[hw_p - cb, z_lo], [hw_p, z_lo + cb], [hw_p, z_hi_c]],
+                        [[hw_p, z_hi_c], [-hw_p, z_hi_c]],
+                        [[-hw_p, z_hi_c], [-hw_p, z_lo + cb], [-(hw_p - cb), z_lo]], z_lo
+                    ), x_cur, 0, 0)
+                ]
+            )
+        )
+    ) : (
+        // Face-Up (+Z) Lollipop pad (Straight / Angled-Left / Offset-Left): true 360 deg circle or crisp square!
+        (pad_shape == "square") ? (
+            let(
+                r_c = min(0.65, dim * 0.12),
+                x_p0 = eff_len - dim,
+                x_f0 = max(x_ws + 0.5, x_p0 - max(1.4, (dim - stem_w) / 2))
+            )
+            concat(
+                (x_f0 > x_ws + 0.5) ? [_place_section(sec_stem, x_f0, 0, 0)] : [],
+                [for (i = [1 : 3]) let(u = i / 3) _place_section(section_flat(stem_w * (1 - u) + dim * u, stem_h * (1 - u) + pad_h * u, BOTTOM_CHAMFER), x_f0 + u * (x_p0 + r_c - x_f0), 0, 0)],
+                [_place_section(section_flat(dim, pad_h, BOTTOM_CHAMFER), eff_len - r_c, 0, 0)],
+                [for (i = [1 : 4]) let(a = i * 85 / 4, wc = max(0.8, dim - 2 * r_c * (1 - cos(a)))) _place_section(section_flat(wc, pad_h, BOTTOM_CHAMFER), eff_len - r_c + r_c * sin(a), 0, 0)]
+            )
+        ) : (
+            // True 360 deg circular flat lollipop disc on Z=0
+            let(
+                r = dim / 2,
+                xc = eff_len - r,
+                a_join = asin(min(0.88, (stem_w / 2) / max(0.5, r))),
+                x_join = xc - r * cos(a_join),
+                x_f0 = max(x_ws + 0.5, x_join - 1.4)
+            )
+            concat(
+                (x_f0 > x_ws + 0.5) ? [_place_section(sec_stem, x_f0, 0, 0)] : [],
+                [for (i = [1 : 2]) let(u = i / 2) _place_section(section_flat(stem_w, stem_h * (1 - u) + pad_h * u, BOTTOM_CHAMFER), x_f0 + u * (x_join - x_f0), 0, 0)],
+                [
+                    for (i = [1 : 16])
+                    let(
+                        ang = (-90 + a_join) + i * (176 - a_join) / 16, // joins stem smoothly -> +86 deg circular front!
+                        x_cur = xc + r * sin(ang),
+                        w_cur = max(0.4, 2 * r * cos(ang))
+                    )
+                    _place_section(section_flat(w_cur, pad_h, min(BOTTOM_CHAMFER, w_cur * 0.22)), x_cur, 0, 0)
+                ]
+            )
+        )
+    );
+
+    all_slices = concat(handle_slices, neck_slices, tip_slices);
+    h_origin = _handle_world(0);
+    h_yaw = h_origin[2];
+
+    difference() {
+        skin(all_slices, slices = 0, caps = true, method = "direct");
+
+        translate([h_origin[0], h_origin[1], 0])
+            rotate([0, 0, h_yaw])
+                _handle_top_features(
+                    handle_len = handle_len,
+                    handle_w = handle_w,
+                    handle_h = handle_h,
+                    label_text = label_text,
+                    include_grit_pad = include_grit_pad,
+                    include_hang_hole = include_hang_hole
+                );
+    }
+}
+
+// ============================================================================
 // Public Master Module: precision_sanding_tool(...)
 // ============================================================================
 module precision_sanding_tool(
@@ -1184,6 +1414,8 @@ module precision_sanding_tool(
     dim                = 5.0,
     tip_dim            = 1.6,
     curve_arc_deg      = 0,
+    pad_shape          = "round",
+    pad_facing         = "outward",
     handle_style       = "straight",
     handle_bend_dir    = "auto",
     handle_offset_side = "above",
@@ -1205,8 +1437,8 @@ module precision_sanding_tool(
 ) {
     bend_plane = resolve_bend_plane(profile, handle_style, handle_bend_dir);
     side_sign  = (handle_offset_side == "below") ? -1 : 1;
-    lbl = (len(custom_label) > 0) ? custom_label : auto_tool_label(profile, dim, handle_style, handle_offset_side, bend_plane);
-    area = abrasive_area_mm2(profile, dim, work_length, paper_thickness, cyl_flat_ratio, curve_arc_deg, tip_dim, handle_style, block_width);
+    lbl = (len(custom_label) > 0) ? custom_label : auto_tool_label(profile, dim, handle_style, handle_offset_side, bend_plane, pad_shape, pad_facing);
+    area = abrasive_area_mm2(profile, dim, work_length, paper_thickness, cyl_flat_ratio, curve_arc_deg, tip_dim, handle_style, block_width, pad_shape);
     strip_w = abrasive_strip_width(profile, dim, paper_thickness, cyl_flat_ratio, curve_arc_deg, handle_style, block_width);
     bend_flag = psa_bend_status(profile, dim, paper_thickness, tip_dim);
     neck_spec = calc_neck_spec(profile, dim, handle_width, handle_height);
@@ -1237,6 +1469,24 @@ module precision_sanding_tool(
             block_grip = block_grip,
             label_text = lbl,
             include_grit_pad = include_grit_pad
+        );
+    } else if (profile == "pad") {
+        _build_micro_pad_tool(
+            dim = dim,
+            pad_shape = pad_shape,
+            pad_facing = pad_facing,
+            handle_style = handle_style,
+            bend_plane = bend_plane,
+            side_sign = side_sign,
+            overall_length = overall_length,
+            handle_w = handle_width,
+            handle_h = handle_height,
+            work_length = work_length,
+            handle_angle = handle_angle,
+            handle_offset = handle_offset,
+            label_text = lbl,
+            include_grit_pad = include_grit_pad,
+            include_hang_hole = include_hang_hole
         );
     } else if (bend_plane == "pitch") {
         _build_tool_pitch_side(
