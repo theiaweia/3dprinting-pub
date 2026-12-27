@@ -16,10 +16,12 @@ DEFAULT_HANDLE_WIDTH     = 12.0;   // mm, ergonomic handle width (equivalent D)
 DEFAULT_HANDLE_HEIGHT    = 9.6;    // mm, LCM multiple of 0.16 & 0.20 mm layers
 DEFAULT_WORK_LENGTH      = 20.0;   // mm, dedicated PSA abrasive pad length
 DEFAULT_PAPER_THICKNESS  = 0.25;   // mm, PSA sandpaper thickness
-DEFAULT_WORK_Z_CLEARANCE = 1.6;    // mm, working face proud of handle top (8-10 layers)
+DEFAULT_WORK_Z_CLEARANCE = 2.4;    // mm, working face proud of handle top (12 layers at 0.20 mm)
 DEFAULT_HANDLE_ANGLE     = 20.0;   // deg, bend angle for angled handle
-DEFAULT_HANDLE_OFFSET    = 12.0;   // mm, crank offset for offset handle
+DEFAULT_HANDLE_OFFSET    = 16.0;   // mm, crank offset for offset handle
 DEFAULT_CYL_FLAT_RATIO   = 0.293;  // 1 - cos(45 deg) => 270 deg support-free arc
+DEFAULT_BLOCK_WIDTH      = 60.0;   // mm, default palm sanding block width
+DEFAULT_BLOCK_HEIGHT     = 28.0;   // mm, default ergonomic palm sanding block height
 
 // ---- Paper bending radius thresholds (mm, for 0.25 mm paper-backed PSA) ----
 PSA_MIN_RADIUS_STRICT    = 1.5;    // mm, below this 0.25 mm paper cracks/detaches
@@ -38,11 +40,29 @@ function smootherstep(t) =
 // ---- Resolve handle bend plane ("pitch" vs "lateral") ----
 // Supports ALL 8 profiles in BOTH pitch (Pad Below -\_ / Pad Above _/-) and lateral (Left / Right)!
 function resolve_bend_plane(profile, handle_style, bend_dir = "auto") =
-    (handle_style == "straight") ? "none" :
+    (handle_style == "straight" || handle_style == "block") ? "none" :
     (bend_dir == "lateral") ? "lateral" :
     (bend_dir == "pitch") ? "pitch" :
     (profile == "flat" || profile == "pointed") ? "pitch" :
     "lateral";
+
+// ---- Palm Sanding Block arc & geometry helpers ----
+function block_effective_arc_deg(profile, dim, block_w, paper_t) =
+    (profile == "convex") ?
+        let(
+            r_sub = max(2.0, dim - paper_t),
+            max_ha = 65.0,
+            hw_eff = min(block_w / 2, r_sub * sin(max_ha)),
+            ha = asin(max(0.05, min(sin(max_ha), hw_eff / r_sub)))
+        ) 2 * ha :
+    (profile == "concave") ?
+        let(
+            r_sub = dim + paper_t,
+            max_ha = 58.0,
+            hw_in = min(block_w / 2, r_sub * sin(max_ha)),
+            ha = asin(max(0.05, min(sin(max_ha), hw_in / r_sub)))
+        ) 2 * ha :
+    0;
 
 // ---- Compensated geometry & arc parameters per profile ----
 function convex_arc_deg(r_nom, override_deg = 0) =
@@ -101,7 +121,14 @@ function psa_bend_status(profile, dim, paper_t, tip_dim = 1.6) =
     "OK";
 
 // ---- Abrasive strip width (mm) & area (mm^2) ----
-function abrasive_strip_width(profile, dim, paper_t, cyl_flat_ratio = DEFAULT_CYL_FLAT_RATIO, curve_arc = 0) =
+function abrasive_strip_width(profile, dim, paper_t, cyl_flat_ratio = DEFAULT_CYL_FLAT_RATIO, curve_arc = 0, handle_style = "straight", block_w = DEFAULT_BLOCK_WIDTH) =
+    (handle_style == "block") ? (
+        (profile == "convex")  ? let(r_sub = max(2.0, dim - paper_t), a = block_effective_arc_deg("convex", dim, block_w, paper_t))
+                                 (r_sub + paper_t / 2) * a * PI / 180 :
+        (profile == "concave") ? let(r_sub = dim + paper_t, a = block_effective_arc_deg("concave", dim, block_w, paper_t))
+                                 (r_sub - paper_t / 2) * a * PI / 180 :
+        dim
+    ) :
     (profile == "flat")        ? dim :
     (profile == "convex")      ? let(r_sub = max(0.4, dim - paper_t), a = convex_arc_deg(dim, curve_arc))
                                  (r_sub + paper_t / 2) * a * PI / 180 :
@@ -117,7 +144,8 @@ function abrasive_strip_width(profile, dim, paper_t, cyl_flat_ratio = DEFAULT_CY
                                  ) (r_sub + paper_t / 2) * arc_rad :
     0;
 
-function abrasive_area_mm2(profile, dim, work_l, paper_t, cyl_flat_ratio = DEFAULT_CYL_FLAT_RATIO, curve_arc = 0, tip_dim = 1.6) =
+function abrasive_area_mm2(profile, dim, work_l, paper_t, cyl_flat_ratio = DEFAULT_CYL_FLAT_RATIO, curve_arc = 0, tip_dim = 1.6, handle_style = "straight", block_w = DEFAULT_BLOCK_WIDTH) =
+    (handle_style == "block")  ? abrasive_strip_width(profile, dim, paper_t, cyl_flat_ratio, curve_arc, "block", block_w) * work_l :
     (profile == "pointed")     ? ((6.4 + dim) / 2 * (work_l - dim / 2) + 0.5 * PI * pow(dim / 2, 2)) :
     (profile == "rounded_end") ? (dim * (work_l - dim / 2) + 0.5 * PI * pow(dim / 2, 2)) :
     (profile == "pointed_cyl") ? let(
@@ -160,10 +188,14 @@ function calc_neck_spec(profile, dim, handle_w, handle_h) =
 function auto_tool_label(profile, dim, handle_style = "straight", offset_side = "below", bend_plane = "pitch") =
     let(
         is_lat = (bend_plane == "lateral"),
-        pfx = (handle_style == "angled") ? (is_lat ? (offset_side == "below" ? "AR-" : "AL-") : (offset_side == "below" ? "AD-" : "AU-")) :
+        pfx = (handle_style == "block")  ? "B" :
+              (handle_style == "angled") ? (is_lat ? (offset_side == "below" ? "AR-" : "AL-") : (offset_side == "below" ? "AD-" : "AU-")) :
               (handle_style == "offset") ? (is_lat ? (offset_side == "below" ? "OR-" : "OL-") : (offset_side == "below" ? "OD-" : "OU-")) : "",
         d_str = (abs(dim - round(dim)) < 0.01) ? str(round(dim)) : str(dim),
         core =
+            (handle_style == "block" && profile == "convex")  ? str("CX", d_str) :
+            (handle_style == "block" && profile == "concave") ? str("CV", d_str) :
+            (handle_style == "block")                         ? str("F", d_str) :
             (profile == "flat")        ? str("F", d_str) :
             (profile == "convex")      ? str("CX", d_str) :
             (profile == "concave")     ? str("CV", d_str) :
@@ -724,9 +756,9 @@ module _build_tool_face_up(
             w_butt = (x < butt_r) ?
                 max(3.6, handle_w * sqrt(max(0.09, 1 - pow((butt_r - x) / butt_r, 2)))) :
                 handle_w,
-            pinch_t = (x > handle_len - 18) ?
-                smoothstep((x - (handle_len - 18)) / 18) : 0,
-            w_pinch = w_butt - 1.2 * sin(pinch_t * 180)
+            pinch_t = (x > handle_len - 22) ?
+                smoothstep((x - (handle_len - 22)) / 22) : 0,
+            w_pinch = w_butt - 1.6 * sin(pinch_t * 180)
         )
         w_pinch;
 
@@ -868,9 +900,9 @@ module _build_tool_pitch_side(
             w_butt = (x < butt_r) ?
                 max(3.6, handle_w * sqrt(max(0.09, 1 - pow((butt_r - x) / butt_r, 2)))) :
                 handle_w,
-            pinch_t = (x > handle_len - 18) ?
-                smoothstep((x - (handle_len - 18)) / 18) : 0,
-            w_pinch = w_butt - 1.2 * sin(pinch_t * 180)
+            pinch_t = (x > handle_len - 22) ?
+                smoothstep((x - (handle_len - 22)) / 22) : 0,
+            w_pinch = w_butt - 1.6 * sin(pinch_t * 180)
         )
         w_pinch;
 
@@ -963,6 +995,188 @@ module _build_tool_pitch_side(
 }
 
 // ============================================================================
+// Main Builder 3: Ergonomic Palm Sanding Block (Flat, Convex, Concave)
+// Prints working-face UP (+Z), palm base flat on Z=0 with deep 4-sided 43.7 deg
+// ergonomic palm bevel (6.5 mm), sculpted <= 31 deg support-free side finger-grip
+// scallops, and crisp first-layer (0.22 mm) debossed marking & grit outline!
+// ============================================================================
+function _block_palm_chamfer(hw, L, z_wall_top) =
+    min(6.5, hw * 0.24, L * 0.14, z_wall_top * 0.30);
+
+// Fixed-index block right-wall builder (17 points = 16 segments):
+//   0..4  : palm bevel (z_bot -> z_palm) — never shifts scallop indices!
+//   4..16 : finger-grip scallop + upper wall (z_palm -> z_wall_top) — identical Z across all X!
+function _block_side_wall_fixed(hw, z_wall_top, c_palm, z_palm, z_bot = 0, block_grip = true, rim_c = 0, z_rim = 0) =
+    let(
+        zb = min(z_bot, z_palm - 0.12),
+        t_bot = (z_palm > 0.05) ? min(1, max(0, zb / z_palm)) : 1,
+        hw_bot = hw - c_palm * (1 - t_bot),
+        bevel_pts = [for (i = [0 : 3]) let(f = i / 4) [hw_bot + (hw - hw_bot) * f, zb + (z_palm - zb) * f]],
+        z_g0 = z_palm + 1.6,
+        z_g1 = min(z_wall_top - 2.2, z_g0 + 13.0),
+        span = z_g1 - z_g0,
+        use_grip = block_grip && (span >= 4.0),
+        depth = use_grip ? min(2.6, span * 0.19, hw * 0.14) : 0,
+        upper_raw = concat(
+            [[hw, z_palm]],
+            use_grip ? [for (i = [0 : 10]) let(u = i / 10) [hw - depth * 0.5 * (1 - cos(360 * u)), z_g0 + u * span]] : [],
+            [[hw, z_wall_top]],
+            (rim_c > 0) ? [[hw - rim_c, z_rim]] : []
+        ),
+        upper_pts = _sample_open_polyline(upper_raw, 12)
+    )
+    concat(bevel_pts, upper_pts); // 4 + 13 = 17 points (16 segments, exact match to _build_semantic_section_asym!)
+
+function _block_section_from_rw(rw17, tp_raw, z_bot) =
+    let(
+        lw17 = [for (i = [16 : -1 : 0]) [-rw17[i][0], rw17[i][1]]],
+        y_br = rw17[0][0], y_bl = lw17[16][0], y_mid = (y_br + y_bl) / 2,
+        top_all = _sample_open_polyline(tp_raw, 28)
+    )
+    concat(
+        [[y_mid, z_bot], [(y_mid + y_br) * 0.5, z_bot]],
+        [for (i = [0 : 15]) rw17[i]],
+        [for (i = [0 : 27]) top_all[i]],
+        [for (i = [0 : 15]) lw17[i]],
+        [[y_bl, z_bot], [(y_bl + y_mid) * 0.5, z_bot]]
+    );
+
+function section_block(profile, dim, block_w, block_h, paper_t, L = 60.0, block_grip = true, w_override = 0, z_bot = 0) =
+    (profile == "convex") ?
+        let(
+            r_sub = max(2.0, dim - paper_t),
+            arc_deg = block_effective_arc_deg("convex", dim, block_w, paper_t),
+            half_a = arc_deg / 2,
+            hw = r_sub * sin(half_a),
+            sag = r_sub * (1 - cos(half_a)),
+            z_edge = max(16.0, block_h - sag * 0.45),
+            z_apex = z_edge + sag,
+            zc = z_apex - r_sub,
+            c_palm = _block_palm_chamfer(hw, L, z_edge),
+            z_palm = c_palm * 1.08,
+            zb = min(z_bot, z_palm - 0.12),
+            rw = _block_side_wall_fixed(hw, z_edge, c_palm, z_palm, zb, block_grip),
+            tp = [for (i = [0 : 28]) let(a = (90 - half_a) + i * arc_deg / 28) [r_sub * cos(a), zc + r_sub * sin(a)]]
+        )
+        _block_section_from_rw(rw, tp, zb) :
+    (profile == "concave") ?
+        let(
+            r_sub = dim + paper_t,
+            arc_deg = block_effective_arc_deg("concave", dim, block_w, paper_t),
+            half_a = arc_deg / 2,
+            hw_in = r_sub * sin(half_a),
+            rim_w = 1.20,
+            rim_c = 0.50,
+            hw_out = hw_in + rim_w,
+            sag = r_sub * (1 - cos(half_a)),
+            z_trough = max(16.0, block_h - sag * 0.55),
+            z_rim = z_trough + sag,
+            zc = z_trough + r_sub,
+            c_palm = _block_palm_chamfer(hw_out, L, z_rim - rim_c),
+            z_palm = c_palm * 1.08,
+            zb = min(z_bot, z_palm - 0.12),
+            rw = _block_side_wall_fixed(hw_out, z_rim - rim_c, c_palm, z_palm, zb, block_grip, rim_c, z_rim),
+            trough = [for (i = [0 : 28]) let(a = (-90 + half_a) - i * arc_deg / 28) [r_sub * cos(a), zc + r_sub * sin(a)]],
+            tp = concat([[hw_out - rim_c, z_rim]], trough, [[-(hw_out - rim_c), z_rim]])
+        )
+        _block_section_from_rw(rw, tp, zb) :
+    // "flat" palm block
+    let(
+        w_cur = (w_override > 0) ? w_override : dim,
+        hw = w_cur / 2,
+        c_palm = _block_palm_chamfer(dim / 2, L, block_h),
+        z_palm = c_palm * 1.08,
+        zb = min(z_bot, z_palm - 0.12),
+        rw = _block_side_wall_fixed(hw, block_h, min(c_palm, hw * 0.45), z_palm, zb, block_grip),
+        tp = [[hw, block_h], [-hw, block_h]]
+    )
+    _block_section_from_rw(rw, tp, zb);
+
+module _build_sanding_block(
+    profile,
+    dim,
+    block_w,
+    block_h,
+    work_length,
+    paper_t,
+    block_grip,
+    label_text,
+    include_grit_pad
+) {
+    eff_p = (profile == "convex" || profile == "concave") ? profile : "flat";
+    L = max(30.0, work_length);
+    sec_mid = section_block(eff_p, dim, block_w, block_h, paper_t, L, block_grip);
+    hw_max = max([for (p = sec_mid) abs(p[0])]);
+    z_top_max = max([for (p = sec_mid) p[1]]);
+    c_palm = _block_palm_chamfer(hw_max, L, z_top_max);
+    z_palm = c_palm * 1.08;
+
+    function _z_end(x) =
+        let(de = min(x, L - x))
+        (de < c_palm) ? (z_palm - 0.12) * (1 - de / c_palm) : 0;
+
+    slices = (eff_p == "flat") ? (
+        let(
+            r_end = min(2.0, dim * 0.12, L * 0.12),
+            xs_front = concat(
+                [for (i = [0 : 4]) let(a = 85 - i * 85 / 4) [r_end * (1 - sin(a)), max(4.0, dim - 2 * r_end * (1 - cos(a)))]],
+                [[c_palm, dim]]
+            ),
+            xs_rear = concat(
+                [[L - c_palm, dim]],
+                [for (i = [0 : 4]) let(a = i * 85 / 4) [L - r_end + r_end * sin(a), max(4.0, dim - 2 * r_end * (1 - cos(a)))]]
+            )
+        )
+        [for (pair = concat(xs_front, xs_rear))
+            _place_section(section_block("flat", dim, block_w, block_h, paper_t, L, block_grip, pair[1], _z_end(pair[0])), pair[0], 0, 0)]
+    ) : (
+        let(
+            sx = max(0.95, 1 - 0.5 / max(10, hw_max)),
+            z_rel = max(10.0, z_top_max - 1.5),
+            sec_e0 = section_block(eff_p, dim, block_w, block_h, paper_t, L, block_grip, 0, z_palm),
+            sec_end = [for (p = sec_e0) [p[0] * sx, (p[1] > z_rel) ? p[1] - 0.25 : p[1]]],
+            sec_06 = section_block(eff_p, dim, block_w, block_h, paper_t, L, block_grip, 0, _z_end(0.6))
+        )
+        [
+            _place_section(sec_end, 0, 0, 0),
+            _place_section(sec_06, 0.6, 0, 0),
+            _place_section(sec_mid, c_palm, 0, 0),
+            _place_section(sec_mid, L - c_palm, 0, 0),
+            _place_section(sec_06, L - 0.6, 0, 0),
+            _place_section(sec_end, L, 0, 0)
+        ]
+    );
+
+    flat_hw = max(6.0, hw_max - c_palm);
+    flat_L  = max(14.0, L - 2 * c_palm);
+
+    difference() {
+        skin(slices, slices = 0, caps = true, method = "direct");
+
+        // Crisp 0.22 mm first-layer inlay markings on palm base (Z=0, mirrored in Y so upright palm view reads L->R!)
+        if (len(label_text) > 0) {
+            txt_sz = min(7.2, max(4.2, flat_hw * 0.30));
+            translate([L / 2, min(8.5, flat_hw * 0.38), -0.05])
+                mirror([0, 1, 0])
+                    linear_extrude(height = 0.27)
+                        text(label_text, size = txt_sz, font = "Liberation Sans:style=Bold", halign = "center", valign = "center", spacing = 1.04);
+        }
+
+        // Shallow 0.22 mm perimeter groove frame for grit label tape (only 1.2 mm wide -> zero long bridging!)
+        if (include_grit_pad) {
+            pl = min(32.0, flat_L - 8.0);
+            pw = min(9.0, flat_hw * 0.44);
+            translate([L / 2, -min(8.5, flat_hw * 0.38), -0.05])
+                linear_extrude(height = 0.27)
+                    difference() {
+                        rect([pl, pw], rounding = 1.6, $fn = 20);
+                        rect([pl - 2.4, pw - 2.4], rounding = 0.8, $fn = 20);
+                    }
+        }
+    }
+}
+
+// ============================================================================
 // Public Master Module: precision_sanding_tool(...)
 // ============================================================================
 module precision_sanding_tool(
@@ -981,6 +1195,9 @@ module precision_sanding_tool(
     handle_angle       = DEFAULT_HANDLE_ANGLE,
     handle_offset      = DEFAULT_HANDLE_OFFSET,
     cyl_flat_ratio     = DEFAULT_CYL_FLAT_RATIO,
+    block_width        = DEFAULT_BLOCK_WIDTH,
+    block_height       = DEFAULT_BLOCK_HEIGHT,
+    block_grip         = true,
     custom_label       = "",
     include_grit_pad   = true,
     include_hang_hole  = true,
@@ -989,8 +1206,8 @@ module precision_sanding_tool(
     bend_plane = resolve_bend_plane(profile, handle_style, handle_bend_dir);
     side_sign  = (handle_offset_side == "below") ? -1 : 1;
     lbl = (len(custom_label) > 0) ? custom_label : auto_tool_label(profile, dim, handle_style, handle_offset_side, bend_plane);
-    area = abrasive_area_mm2(profile, dim, work_length, paper_thickness, cyl_flat_ratio, curve_arc_deg, tip_dim);
-    strip_w = abrasive_strip_width(profile, dim, paper_thickness, cyl_flat_ratio, curve_arc_deg);
+    area = abrasive_area_mm2(profile, dim, work_length, paper_thickness, cyl_flat_ratio, curve_arc_deg, tip_dim, handle_style, block_width);
+    strip_w = abrasive_strip_width(profile, dim, paper_thickness, cyl_flat_ratio, curve_arc_deg, handle_style, block_width);
     bend_flag = psa_bend_status(profile, dim, paper_thickness, tip_dim);
     neck_spec = calc_neck_spec(profile, dim, handle_width, handle_height);
     r_sub = substrate_radius(profile, dim, paper_thickness);
@@ -1009,7 +1226,19 @@ module precision_sanding_tool(
         ));
     }
 
-    if (bend_plane == "pitch") {
+    if (handle_style == "block") {
+        _build_sanding_block(
+            profile = profile,
+            dim = dim,
+            block_w = block_width,
+            block_h = block_height,
+            work_length = work_length,
+            paper_t = paper_thickness,
+            block_grip = block_grip,
+            label_text = lbl,
+            include_grit_pad = include_grit_pad
+        );
+    } else if (bend_plane == "pitch") {
         _build_tool_pitch_side(
             profile = profile,
             dim = dim,

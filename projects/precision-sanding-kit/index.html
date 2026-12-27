@@ -303,12 +303,15 @@ input[type="color"] {
       </div>
       <select id="presetSelect"></select>
       <div class="chips c3" id="quickProtoChips">
-        <button class="chip" data-preset="proto_flat_5">Flat 5<small>F5</small></button>
-        <button class="chip" data-preset="proto_convex_r3">Convex R3<small>CX3</small></button>
-        <button class="chip" data-preset="proto_concave_r5">Concave R5<small>CV5</small></button>
-        <button class="chip" data-preset="proto_pointed">Pointed<small>PT</small></button>
-        <button class="chip" data-preset="proto_offset_flat_5">Offset Up<small>O-F5 _/-</small></button>
+        <button class="chip" data-preset="od_flat_05">Offset Flat 5<small>OD-F5 -\_</small></button>
+        <button class="chip" data-preset="ad_pointed">Angled Point<small>AD-PT 20°</small></button>
+        <button class="chip" data-preset="al_convex_r03">Angled CX R3<small>AL-CX3 ←</small></button>
+        <button class="chip" data-preset="od_concave_r05">Offset CV R5<small>OD-CV5 -\_</small></button>
+        <button class="chip" data-preset="al_angled_45">Angled V 45°<small>AL-V45 ←</small></button>
         <button class="chip" data-preset="trowel_block_20">Knuckle Blk<small>OD-F20 -\_</small></button>
+        <button class="chip" data-preset="block_flat_60">Block Flat<small>BF60 60²</small></button>
+        <button class="chip" data-preset="block_convex_r50">Block CX<small>BCX50 60²</small></button>
+        <button class="chip" data-preset="block_concave_r50">Block CV<small>BCV50 60²</small></button>
       </div>
     </div>
 
@@ -357,8 +360,8 @@ input[type="color"] {
       </div>
       <div class="row2">
         <div class="ctrl">
-          <div class="ctrl-row"><label>Work Length</label><span class="val" id="val_work_l">20 mm</span></div>
-          <input type="range" id="workLen" min="12" max="60" step="1" value="20">
+          <div class="ctrl-row"><label id="workLenLabel">Work Length</label><span class="val" id="val_work_l">20 mm</span></div>
+          <input type="range" id="workLen" min="12" max="140" step="1" value="20">
         </div>
         <div class="ctrl">
           <div class="ctrl-row"><label>PSA Paper t</label><span class="val" id="val_paper_t">0.25 mm</span></div>
@@ -372,17 +375,35 @@ input[type="color"] {
       <div id="psaFlagBox" class="flag-box ok"></div>
     </div>
 
-    <!-- 3. Handle & Ergonomics -->
+    <!-- 3. Form, Handle & Ergonomics -->
     <div class="sec">
       <div class="sec-head">
-        <h2 class="sec-title">3. Handle &amp; Markings</h2>
+        <h2 class="sec-title">3. Form, Handle &amp; Markings</h2>
         <span class="sec-tag" id="orientTag">Face-Up (+Z)</span>
       </div>
-      <div class="chips c3" id="handleStyleChips">
-        <button class="chip" data-val="straight">Straight<small>Coaxial</small></button>
-        <button class="chip" data-val="angled">Angled<small>20° bend</small></button>
-        <button class="chip" data-val="offset">Offset<small>Cranked</small></button>
+      <div class="chips" id="handleStyleChips">
+        <button class="chip" data-val="offset">Offset<small>Cranked -\_</small></button>
+        <button class="chip" data-val="angled">Angled<small>20° reach</small></button>
+        <button class="chip" data-val="block">Palm Block<small>60×60 mm</small></button>
+        <button class="chip" data-val="straight">Straight<small>Axial / bore</small></button>
       </div>
+      <div id="straightTipBox" class="flag-box caution" style="display:none;">
+        <strong>Ergonomics tip:</strong> Straight handles are best for axial bore sanding (Cylindrical / Pt. Cyl). For flats, corners &amp; 3D print cleanup, <strong>Offset (-\_)</strong> or <strong>Angled</strong> gives far better knuckle clearance and sightline.
+      </div>
+      <div id="blockParamsWrap" style="display:none;flex-direction:column;gap:8px;">
+        <div class="row2">
+          <div class="ctrl" id="blockWidthWrap">
+            <div class="ctrl-row"><label>Block Width</label><span class="val" id="val_bw">60 mm</span></div>
+            <input type="range" id="blockW" min="25" max="100" step="5" value="60">
+          </div>
+          <div class="ctrl">
+            <div class="ctrl-row"><label>Block Height</label><span class="val" id="val_bh">28 mm</span></div>
+            <input type="range" id="blockH" min="18" max="40" step="1" value="28">
+          </div>
+        </div>
+        <div class="chk-row"><label for="chkBlockGrip">Sculpted Side Finger-Grip Scallops (Support-Free)</label><input type="checkbox" id="chkBlockGrip" checked></div>
+      </div>
+      <div id="stickHandleWrap" style="display:flex;flex-direction:column;gap:8px;">
       <div id="bendDirWrap" style="display:none;flex-direction:column;gap:5px;">
         <div class="ctrl-row"><label style="font-size:11.5px;color:var(--muted);">Working Surface Direction (relative to handle)</label></div>
         <div class="chips" id="dir4Chips">
@@ -412,6 +433,7 @@ input[type="color"] {
           <input type="range" id="handleOffset" min="6" max="34" step="1" value="16">
         </div>
       </div>
+      </div>
       <div class="row2">
         <div class="ctrl">
           <div class="ctrl-row"><label>Custom Label</label><span class="val" id="val_lbl_auto">Auto</span></div>
@@ -422,9 +444,9 @@ input[type="color"] {
           <button class="btn-icon" id="btnAddCurrentToKit" style="height:31px;border-color:var(--accent);color:var(--accent);">+ Add This Tool</button>
         </div>
       </div>
-      <div class="chk-row"><label for="chkGrit">Recessed Grit Label Pad (32 × 6.2 mm)</label><input type="checkbox" id="chkGrit" checked></div>
-      <div class="chk-row"><label for="chkText">Carved Profile Marking on Handle Top</label><input type="checkbox" id="chkText" checked></div>
-      <div class="chk-row"><label for="chkHole">4 mm Chamfered Pegboard Hang Hole</label><input type="checkbox" id="chkHole" checked></div>
+      <div class="chk-row"><label for="chkGrit" id="chkGritLabel">Recessed Grit Label Pad (32 × 6.2 mm)</label><input type="checkbox" id="chkGrit" checked></div>
+      <div class="chk-row"><label for="chkText" id="chkTextLabel">Carved Profile Marking on Handle Top</label><input type="checkbox" id="chkText" checked></div>
+      <div class="chk-row" id="chkHoleRow"><label for="chkHole">4 mm Chamfered Pegboard Hang Hole</label><input type="checkbox" id="chkHole" checked></div>
     </div>
 
     <!-- 4. Interactive Kit Builder & Combinator -->
@@ -437,14 +459,15 @@ input[type="color"] {
         <div class="ctrl-row"><label>Starter Kit Recipes</label><span class="sec-tag">Auto-packs X2D plates</span></div>
         <div style="display:flex;gap:6px;">
           <select id="kitRecipeSelect" style="flex:1;">
-            <option value="proto">Prototype Test Kit (6 tools)</option>
-            <option value="cleanup">3D Print Cleanup Kit (8 tools)</option>
-            <option value="knuckle_blocks">Knuckle-Guard Flat Block Kit (6 tools)</option>
-            <option value="miniature">Miniature &amp; Detail Kit (8 tools)</option>
-            <option value="curves">Curved &amp; Fillet Master Kit (12 tools)</option>
-            <option value="plate_a">Complete Kit — Plate A (16 tools)</option>
-            <option value="plate_b">Complete Kit — Plate B (18 tools)</option>
-            <option value="full_34">Full Complete Kit — 2 Plates (34 tools)</option>
+            <option value="cleanup" selected>3D Print Cleanup Kit — Angled/Offset (8 tools, 0 sup)</option>
+            <option value="proto">Ergonomic Prototype Kit — Angled/Offset (6 tools)</option>
+            <option value="palm_blocks">Palm Sanding Blocks 60×60 (5 blocks)</option>
+            <option value="knuckle_blocks">Knuckle-Guard &amp; Palm Block Kit (6 tools)</option>
+            <option value="miniature">Miniature &amp; Detail Kit — Angled/Offset (8 tools)</option>
+            <option value="curves">Curved &amp; Fillet Kit — Angled/Offset (12 tools)</option>
+            <option value="plate_a">Legacy Straight Catalog — Plate A (16 tools)</option>
+            <option value="plate_b">Legacy Catalog — Plate B (18 tools)</option>
+            <option value="full_34">Legacy Full Catalog — 2 Plates (34 tools)</option>
           </select>
           <button class="btn-icon" id="btnLoadRecipe">Load</button>
         </div>
@@ -455,6 +478,7 @@ input[type="color"] {
         <div class="ctrl-row"><label style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;">Batch Add Combination (Family × Style)</label></div>
         <div class="row2">
           <select id="comboFamily">
+            <option value="palm_blocks_60">Palm Blocks 60×60 (Flat + CX/CV)</option>
             <option value="flat_core">Flat (3, 5, 8, 12, 20)</option>
             <option value="flat_blocks">Flat Blocks (12, 20, 25)</option>
             <option value="convex_safe">Convex (R3, 5, 7.5, 10)</option>
@@ -466,15 +490,17 @@ input[type="color"] {
             <option value="pointed_cyl_all">Pointed Cyl (D5, 8, 10 cones)</option>
           </select>
           <select id="comboStyle">
-            <option value="straight">Straight Handle</option>
+            <option value="auto_ergo" selected>Auto Ergonomic (Offset / Angled, 0 sup)</option>
             <option value="offset_below">Offset: Pad Below (-\_)</option>
-            <option value="offset_above">Offset: Pad Above (_/-)</option>
-            <option value="offset_left">Offset: Left (←)</option>
-            <option value="offset_right">Offset: Right (→)</option>
             <option value="angled_below">Angled 20°: Pad Below (-\_)</option>
-            <option value="angled_above">Angled 20°: Pad Above (_/-)</option>
             <option value="angled_left">Angled 20°: Left (←)</option>
+            <option value="offset_left">Offset: Left (←)</option>
+            <option value="block">Palm Block (60×60)</option>
+            <option value="offset_above">Offset: Pad Above (_/-)</option>
+            <option value="offset_right">Offset: Right (→)</option>
+            <option value="angled_above">Angled 20°: Pad Above (_/-)</option>
             <option value="angled_right">Angled 20°: Right (→)</option>
+            <option value="straight">Straight Handle (axial / bore)</option>
           </select>
         </div>
         <div style="display:flex;gap:6px;align-items:center;">
@@ -601,7 +627,7 @@ input[type="color"] {
 // ============================================================================
 const LINE_W = 0.42;
 const BOTTOM_CHAMFER = 0.5;
-const WORK_Z_CLEARANCE = 1.6;
+const WORK_Z_CLEARANCE = 2.4;
 const PSA_STRICT_R = 1.5;
 const PSA_CAUTION_R = 2.5;
 const X2D_BED = [256, 256, 260];
@@ -617,8 +643,30 @@ const PROFILE_META = {
   pointed_cyl: { label: "Base Diameter (mm)",     min: 3.0,  max: 14.0, step: 0.5, unit: "mm", quick: [4, 5, 6, 8, 10, 12] },
 };
 
+const BLOCK_PROFILE_META = {
+  flat:    { label: "Block Width (mm)",        min: 25.0, max: 100.0, step: 5.0, unit: "mm", quick: [40, 50, 60, 70, 80] },
+  convex:  { label: "Block Convex R (mm)",     min: 15.0, max: 250.0, step: 5.0, unit: "mm", quick: [20, 35, 50, 75, 100, 150, 200] },
+  concave: { label: "Block Concave R (mm)",    min: 15.0, max: 250.0, step: 5.0, unit: "mm", quick: [20, 35, 50, 75, 100, 150, 200] },
+};
+
+function activeProfileMeta(profile, handleStyle) {
+  if (handleStyle === "block") return BLOCK_PROFILE_META[profile] || BLOCK_PROFILE_META.flat;
+  return PROFILE_META[profile] || PROFILE_META.flat;
+}
+
 const CATALOG = [
-  { id: "flat_03", name: "Flat 3 mm", profile: "flat", dim: 3.0, handle_style: "straight", handle_bend_dir: "auto", plate: "A" },
+  // ---- Ergonomic Angled & Offset Defaults (Zero Supports, Max Reach & Knuckle Clearance) ----
+  { id: "od_flat_05", name: "Offset-Down Flat 5 (-\\_)", profile: "flat", dim: 5.0, handle_style: "offset", handle_bend_dir: "pitch", handle_offset_side: "below", handle_offset: 16.0, plate: "Ergo", proto: "od_flat_05" },
+  { id: "od_flat_10", name: "Offset-Down Flat 10 (-\\_)", profile: "flat", dim: 10.0, handle_style: "offset", handle_bend_dir: "pitch", handle_offset_side: "below", handle_offset: 18.0, plate: "Ergo" },
+  { id: "ad_flat_03", name: "Angled-Down Flat 3 (20°)", profile: "flat", dim: 3.0, handle_style: "angled", handle_bend_dir: "pitch", handle_offset_side: "below", handle_angle: 20.0, plate: "Ergo" },
+  { id: "ad_pointed", name: "Angled-Down Pointed (20°)", profile: "pointed", dim: 1.6, handle_style: "angled", handle_bend_dir: "pitch", handle_offset_side: "below", handle_angle: 20.0, plate: "Ergo", proto: "ad_pointed" },
+  { id: "al_convex_r03", name: "Angled-Left Convex R3 (20°)", profile: "convex", dim: 3.0, handle_style: "angled", handle_bend_dir: "lateral", handle_offset_side: "above", handle_angle: 20.0, plate: "Ergo", proto: "al_convex_r03" },
+  { id: "od_concave_r05", name: "Offset-Down Concave R5 (-\\_)", profile: "concave", dim: 5.0, handle_style: "offset", handle_bend_dir: "pitch", handle_offset_side: "below", handle_offset: 16.0, plate: "Ergo", proto: "od_concave_r05" },
+  { id: "al_angled_45", name: "Angled-Left V 45° (20°)", profile: "angled", dim: 45, handle_style: "angled", handle_bend_dir: "lateral", handle_offset_side: "above", handle_angle: 20.0, plate: "Ergo", proto: "al_angled_45" },
+  { id: "ol_rounded_8", name: "Offset-Left Rounded 8 (←)", profile: "rounded_end", dim: 8.0, handle_style: "offset", handle_bend_dir: "lateral", handle_offset_side: "above", handle_offset: 14.0, plate: "Ergo" },
+  { id: "ad_pointed_cyl_d05", name: "Angled-Down Cone D5→1.6 (20°)", profile: "pointed_cyl", dim: 5.0, tip_dim: 1.6, handle_style: "angled", handle_bend_dir: "pitch", handle_offset_side: "below", handle_angle: 20.0, plate: "Ergo" },
+
+  { id: "flat_03", name: "Flat 3 mm (Straight)", profile: "flat", dim: 3.0, handle_style: "straight", handle_bend_dir: "auto", plate: "A" },
   { id: "flat_05", name: "Flat 5 mm", profile: "flat", dim: 5.0, handle_style: "straight", handle_bend_dir: "auto", plate: "A", proto: "proto_flat_5" },
   { id: "flat_08", name: "Flat 8 mm", profile: "flat", dim: 8.0, handle_style: "straight", handle_bend_dir: "auto", plate: "A" },
   { id: "flat_10", name: "Flat 10 mm (Proto)", profile: "flat", dim: 10.0, handle_style: "straight", handle_bend_dir: "auto", plate: "A", proto: "proto_flat_10" },
@@ -658,9 +706,16 @@ const CATALOG = [
   { id: "pointed_cyl_d05", name: "Pointed Cyl D5→1.6 Cone", profile: "pointed_cyl", dim: 5.0, tip_dim: 1.6, handle_style: "straight", handle_bend_dir: "auto", plate: "Custom" },
   { id: "pointed_cyl_d08", name: "Pointed Cyl D8→1.8 Cone", profile: "pointed_cyl", dim: 8.0, tip_dim: 1.8, handle_style: "straight", handle_bend_dir: "auto", plate: "Custom" },
   { id: "pointed_cyl_d10", name: "Pointed Cyl D10→2.2 Cone", profile: "pointed_cyl", dim: 10.0, tip_dim: 2.2, handle_style: "straight", handle_bend_dir: "auto", plate: "Custom" },
+  { id: "block_flat_60", name: "Palm Block Flat 60×60", profile: "flat", dim: 60.0, work_length: 60.0, block_width: 60.0, block_height: 28.0, block_grip: true, handle_style: "block", handle_bend_dir: "auto", plate: "Blocks", proto: "block_flat_60" },
+  { id: "block_convex_r25", name: "Palm Block Convex R25 (60 L)", profile: "convex", dim: 25.0, work_length: 60.0, block_width: 60.0, block_height: 28.0, block_grip: true, handle_style: "block", handle_bend_dir: "auto", plate: "Blocks" },
+  { id: "block_convex_r50", name: "Palm Block Convex R50 (60×60)", profile: "convex", dim: 50.0, work_length: 60.0, block_width: 60.0, block_height: 28.0, block_grip: true, handle_style: "block", handle_bend_dir: "auto", plate: "Blocks", proto: "block_convex_r50" },
+  { id: "block_convex_r100", name: "Palm Block Convex R100 (60×60)", profile: "convex", dim: 100.0, work_length: 60.0, block_width: 60.0, block_height: 28.0, block_grip: true, handle_style: "block", handle_bend_dir: "auto", plate: "Blocks" },
+  { id: "block_concave_r25", name: "Palm Block Concave R25 (60 L)", profile: "concave", dim: 25.0, work_length: 60.0, block_width: 60.0, block_height: 28.0, block_grip: true, handle_style: "block", handle_bend_dir: "auto", plate: "Blocks" },
+  { id: "block_concave_r50", name: "Palm Block Concave R50 (60×60)", profile: "concave", dim: 50.0, work_length: 60.0, block_width: 60.0, block_height: 28.0, block_grip: true, handle_style: "block", handle_bend_dir: "auto", plate: "Blocks", proto: "block_concave_r50" },
+  { id: "block_concave_r100", name: "Palm Block Concave R100 (60×60)", profile: "concave", dim: 100.0, work_length: 60.0, block_width: 60.0, block_height: 28.0, block_grip: true, handle_style: "block", handle_bend_dir: "auto", plate: "Blocks" },
 ];
 
-const PROTO_IDS = ["flat_05", "flat_10", "convex_r03", "concave_r05", "pointed_1p6", "offset_handle_flat_05"];
+const PROTO_IDS = ["od_flat_05", "od_flat_10", "al_convex_r03", "od_concave_r05", "ad_pointed", "ad_pointed_cyl_d05"];
 
 // Crisp 5x7 uppercase/numeric bitmap glyphs for manifold recessed text carving
 const FONT5X7 = {
@@ -710,11 +765,40 @@ const smoothstep = t => { const u = clamp(t, 0, 1); return u * u * (3 - 2 * u); 
 const smootherstep = t => { const u = clamp(t, 0, 1); return u * u * u * (u * (u * 6 - 15) + 10); };
 
 function resolveBendPlane(profile, handleStyle, bendDir = "auto") {
-  if (handleStyle === "straight") return "none";
+  if (handleStyle === "straight" || handleStyle === "block") return "none";
   if (bendDir === "lateral") return "lateral";
   if (bendDir === "pitch") return "pitch";
   if (profile === "flat" || profile === "pointed") return "pitch";
   return "lateral";
+}
+
+function blockGeom(profile, dim, blockW = 60.0, blockH = 28.0, paperT = 0.25) {
+  const effP = (profile === "convex" || profile === "concave") ? profile : "flat";
+  if (effP === "convex") {
+    const rSub = Math.max(2.0, dim - paperT);
+    const maxHa = 65.0;
+    const hwEff = Math.min(blockW / 2, rSub * Math.sin(maxHa * DEG));
+    const halfA = Math.asin(clamp(hwEff / rSub, 0.05, Math.sin(maxHa * DEG))) / DEG;
+    const arcDeg = 2 * halfA;
+    const sag = rSub * (1 - Math.cos(halfA * DEG));
+    const zEdge = Math.max(16.0, blockH - sag * 0.45);
+    const zApex = zEdge + sag, zc = zApex - rSub;
+    return { effP, rSub, halfA, arcDeg, sag, hwIn: hwEff, hwBody: hwEff, zWallTop: zEdge, zTopMax: zApex, zc, rimW: 0, rimC: 0, chordW: 2 * hwEff, stripW: (rSub + paperT / 2) * arcDeg * DEG };
+  }
+  if (effP === "concave") {
+    const rSub = dim + paperT;
+    const maxHa = 58.0;
+    const hwIn = Math.min(blockW / 2, rSub * Math.sin(maxHa * DEG));
+    const halfA = Math.asin(clamp(hwIn / rSub, 0.05, Math.sin(maxHa * DEG))) / DEG;
+    const arcDeg = 2 * halfA;
+    const sag = rSub * (1 - Math.cos(halfA * DEG));
+    const rimW = 1.20, rimC = 0.50, hwBody = hwIn + rimW;
+    const zTrough = Math.max(16.0, blockH - sag * 0.55);
+    const zRim = zTrough + sag, zc = zTrough + rSub;
+    return { effP, rSub, halfA, arcDeg, sag, hwIn, hwBody, zWallTop: zRim - rimC, zTopMax: zRim, zTrough, zc, rimW, rimC, chordW: 2 * hwIn, stripW: (rSub - paperT / 2) * arcDeg * DEG };
+  }
+  const hw = dim / 2;
+  return { effP: "flat", rSub: null, halfA: 0, arcDeg: 0, sag: 0, hwIn: hw, hwBody: hw, zWallTop: blockH, zTopMax: blockH, zc: 0, rimW: 0, rimC: 0, chordW: dim, stripW: dim };
 }
 
 function getDir4(cfg) {
@@ -777,7 +861,8 @@ function psaBendStatus(profile, dim, paperT, tipDim = 1.6) {
   return "OK";
 }
 
-function abrasiveStripWidth(profile, dim, paperT, cylFlatRatio = 0.293, curveArc = 0) {
+function abrasiveStripWidth(profile, dim, paperT, cylFlatRatio = 0.293, curveArc = 0, handleStyle = "straight", blockW = 60.0) {
+  if (handleStyle === "block") return blockGeom(profile, dim, blockW, 24.0, paperT).stripW;
   if (profile === "flat" || profile === "rounded_end") return dim;
   if (profile === "convex") {
     const rSub = Math.max(0.4, dim - paperT);
@@ -797,7 +882,8 @@ function abrasiveStripWidth(profile, dim, paperT, cylFlatRatio = 0.293, curveArc
   return 0;
 }
 
-function abrasiveAreaMm2(profile, dim, workL, paperT, cylFlatRatio = 0.293, curveArc = 0, tipDim = 1.6) {
+function abrasiveAreaMm2(profile, dim, workL, paperT, cylFlatRatio = 0.293, curveArc = 0, tipDim = 1.6, handleStyle = "straight", blockW = 60.0) {
+  if (handleStyle === "block") return blockGeom(profile, dim, blockW, 24.0, paperT).stripW * workL;
   if (profile === "pointed") return ((6.4 + dim) / 2) * (workL - dim / 2) + 0.5 * Math.PI * (dim / 2) ** 2;
   if (profile === "rounded_end") return dim * (workL - dim / 2) + 0.5 * Math.PI * (dim / 2) ** 2;
   if (profile === "pointed_cyl") {
@@ -814,11 +900,13 @@ function abrasiveAreaMm2(profile, dim, workL, paperT, cylFlatRatio = 0.293, curv
 
 function autoToolLabel(profile, dim, handleStyle = "straight", offsetSide = "below", bendPlane = "pitch") {
   const isLat = bendPlane === "lateral";
-  const pfx = handleStyle === "angled" ? (isLat ? (offsetSide === "below" ? "AR-" : "AL-") : (offsetSide === "below" ? "AD-" : "AU-")) :
+  const pfx = handleStyle === "block" ? "B" :
+              handleStyle === "angled" ? (isLat ? (offsetSide === "below" ? "AR-" : "AL-") : (offsetSide === "below" ? "AD-" : "AU-")) :
               (handleStyle === "offset" ? (isLat ? (offsetSide === "below" ? "OR-" : "OL-") : (offsetSide === "below" ? "OD-" : "OU-")) : "");
   const dStr = Math.abs(dim - Math.round(dim)) < 0.01 ? String(Math.round(dim)) : String(Number(dim.toFixed(1)));
   let core = "?";
-  if (profile === "flat") core = "F" + dStr;
+  if (handleStyle === "block") core = profile === "convex" ? "CX" + dStr : (profile === "concave" ? "CV" + dStr : "F" + dStr);
+  else if (profile === "flat") core = "F" + dStr;
   else if (profile === "convex") core = "CX" + dStr;
   else if (profile === "concave") core = "CV" + dStr;
   else if (profile === "angled") core = "V" + dStr;
@@ -1089,8 +1177,248 @@ function sampleGlyphDepth(label, xLoc, yLoc, handleLen) {
   return glyph[row] && glyph[row][localCol] === "1" ? 0.56 : 0;
 }
 
+function blockPalmChamfer(hw, L, zWallTop) {
+  return Math.min(6.5, hw * 0.24, L * 0.14, zWallTop * 0.30);
+}
+
+// Fixed-index block right wall (17 points = 16 segs: 0..4 palm bevel, 4..16 scallop+upper wall)
+// Keeps every finger-grip vertex at identical Z across all X stations -> crisp 4-way miter, zero diagonal facets!
+function blockSideWallFixed(hw, zWallTop, cPalm, zPalm, zBot = 0, blockGrip = true, rimC = 0, zRim = 0) {
+  const zb = Math.min(zBot, zPalm - 0.12);
+  const tBot = zPalm > 0.05 ? clamp(zb / zPalm, 0, 1) : 1;
+  const hwBot = hw - cPalm * (1 - tBot);
+  const bevelPts = [];
+  for (let i = 0; i < 4; i++) {
+    const f = i / 4;
+    bevelPts.push([hwBot + (hw - hwBot) * f, zb + (zPalm - zb) * f]);
+  }
+  const zG0 = zPalm + 1.6;
+  const zG1 = Math.min(zWallTop - 2.2, zG0 + 13.0);
+  const span = zG1 - zG0;
+  const useGrip = blockGrip && span >= 4.0;
+  const depth = useGrip ? Math.min(2.6, span * 0.19, hw * 0.14) : 0;
+  const upperRaw = [[hw, zPalm]];
+  if (useGrip) {
+    for (let i = 0; i <= 10; i++) {
+      const u = i / 10;
+      upperRaw.push([hw - depth * 0.5 * (1 - Math.cos(2 * Math.PI * u)), zG0 + u * span]);
+    }
+  }
+  upperRaw.push([hw, zWallTop]);
+  if (rimC > 0) upperRaw.push([hw - rimC, zRim]);
+  const upperPts = sampleOpenPolyline(upperRaw, 12); // 13 pts
+  return { rw17: [...bevelPts, ...upperPts], zb };
+}
+
+// 108-vertex block section (24 botR + 16 rightWall + 28 top + 16 leftWall + 24 botL)
+// Dense bottom vertices enable crisp 0.22 mm first-layer inlay markings on palm base (Z=0, 0.00 mm² overhang)!
+function sectionBlockHiRes(profile, dim, blockW, blockH, paperT, L = 60.0, blockGrip = true, wOverride = 0, zBot = 0) {
+  const g = blockGeom(profile, dim, blockW, blockH, paperT);
+  let res, tp;
+  if (g.effP === "convex") {
+    const cPalm = blockPalmChamfer(g.hwBody, L, g.zWallTop), zPalm = cPalm * 1.08;
+    res = blockSideWallFixed(g.hwBody, g.zWallTop, cPalm, zPalm, zBot, blockGrip);
+    tp = [];
+    for (let i = 0; i <= 28; i++) {
+      const ang = ((90 - g.halfA) + i * (g.arcDeg / 28)) * DEG;
+      tp.push([g.rSub * Math.cos(ang), g.zc + g.rSub * Math.sin(ang)]);
+    }
+  } else if (g.effP === "concave") {
+    const cPalm = blockPalmChamfer(g.hwBody, L, g.zWallTop), zPalm = cPalm * 1.08;
+    res = blockSideWallFixed(g.hwBody, g.zWallTop, cPalm, zPalm, zBot, blockGrip, g.rimC, g.zTopMax);
+    tp = [[g.hwBody - g.rimC, g.zTopMax]];
+    for (let i = 0; i <= 28; i++) {
+      const ang = ((-90 + g.halfA) - i * (g.arcDeg / 28)) * DEG;
+      tp.push([g.rSub * Math.cos(ang), g.zc + g.rSub * Math.sin(ang)]);
+    }
+    tp.push([-(g.hwBody - g.rimC), g.zTopMax]);
+  } else {
+    const hw = (wOverride > 0 ? wOverride : dim) / 2;
+    const cPalm = blockPalmChamfer(dim / 2, L, blockH), zPalm = cPalm * 1.08;
+    res = blockSideWallFixed(hw, blockH, Math.min(cPalm, hw * 0.45), zPalm, zBot, blockGrip);
+    tp = [[hw, blockH], [-hw, blockH]];
+  }
+  const rw17 = res.rw17, zb = res.zb;
+  const lw17 = [];
+  for (let i = 16; i >= 0; i--) lw17.push([-rw17[i][0], rw17[i][1]]);
+  const yBr = rw17[0][0], yBl = lw17[16][0];
+  const botR = [];
+  for (let i = 0; i < 24; i++) botR.push([(yBr * i) / 24, zb]);
+  const rwS = rw17.slice(0, 16);
+  const tpS = sampleOpenPolyline(tp, 28).slice(0, 28);
+  const lwS = lw17.slice(0, 16);
+  const botL = [];
+  for (let i = 0; i < 24; i++) botL.push([yBl * (1 - i / 24), zb]);
+  return [...botR, ...rwS, ...tpS, ...lwS, ...botL]; // 108 vertices
+}
+
+function sampleBlockPalmDeboss(label, xLoc, yLoc, L, flatHw, flatL, includeText, includeGrit) {
+  let dz = 0;
+  const yTextC = Math.min(8.5, flatHw * 0.38);
+  if (includeText && label) {
+    const txt = label.toUpperCase();
+    const cols = 5, rows = 7, gap = 1;
+    const totCols = txt.length * cols + (txt.length - 1) * gap;
+    const maxW = Math.min(34.0, flatL - 8.0), maxH = Math.min(8.5, flatHw * 0.34);
+    const cell = Math.min(maxW / totCols, maxH / rows);
+    const wTot = totCols * cell, hTot = rows * cell;
+    const x0 = L / 2 - wTot / 2, y0 = yTextC - hTot / 2;
+    const gx = (xLoc - x0) / cell;
+    const gy = (yLoc - y0) / cell;
+    if (gx >= 0 && gx < totCols && gy >= 0 && gy < rows) {
+      const col = Math.floor(gx), row = Math.floor(gy);
+      const ci = Math.floor(col / (cols + gap)), lc = col - ci * (cols + gap);
+      if (lc < cols && ci >= 0 && ci < txt.length) {
+        const glyph = FONT5X7[txt[ci]] || FONT5X7[" "];
+        if (glyph[row] && glyph[row][lc] === "1") dz = 0.22;
+      }
+    }
+  }
+  if (includeGrit && dz === 0) {
+    const pl = Math.min(32.0, flatL - 8.0), pw = Math.min(9.0, flatHw * 0.44);
+    const dx = Math.abs(xLoc - L / 2), dy = Math.abs(yLoc + yTextC);
+    const inOuter = dx <= pl / 2 && dy <= pw / 2;
+    const inInner = dx <= pl / 2 - 1.25 && dy <= pw / 2 - 1.25;
+    if (inOuter && !inInner) dz = 0.22;
+  }
+  return dz;
+}
+
+function buildBlockMesh(cfg, opts = {}) {
+  const effP = (cfg.profile === "convex" || cfg.profile === "concave") ? cfg.profile : "flat";
+  const dim = cfg.dim || 60.0;
+  const L = Math.max(30.0, cfg.work_length || 60.0);
+  const blockW = cfg.block_width || 60.0;
+  const blockH = cfg.block_height || 28.0;
+  const paperT = cfg.paper_thickness ?? 0.25;
+  const blockGrip = cfg.block_grip !== false;
+  const includeGrit = cfg.include_grit_pad !== false;
+  const includeText = (cfg.include_text !== false) && !opts.skipText;
+  const label = (cfg.custom_label && cfg.custom_label.trim()) || autoToolLabel(effP, dim, "block");
+
+  const g = blockGeom(effP, dim, blockW, blockH, paperT);
+  const secMid = sectionBlockHiRes(effP, dim, blockW, blockH, paperT, L, blockGrip);
+  const hwMax = g.hwBody;
+  const cPalm = blockPalmChamfer(hwMax, L, g.zWallTop);
+  const zPalm = cPalm * 1.08;
+  const flatHw = Math.max(6.0, hwMax - cPalm);
+  const flatL = Math.max(14.0, L - 2 * cPalm);
+  const zEndAt = x => { const de = Math.min(x, L - x); return de < cPalm ? (zPalm - 0.12) * (1 - de / cPalm) : 0; };
+
+  const applyPalmBase = (sec, xLoc) => {
+    if (!includeText && !includeGrit) return sec;
+    if (xLoc < cPalm + 1.0 || xLoc > L - cPalm - 1.0) return sec;
+    return sec.map((p, idx) => {
+      if (idx > 23 && idx < 84) return p; // only bottom flat indices (0..23 and 84..107)
+      const dz = sampleBlockPalmDeboss(label, xLoc, p[0], L, flatHw, flatL, includeText, includeGrit);
+      return dz > 0 ? [p[0], dz] : p;
+    });
+  };
+
+  // Build X stations with 4-sided 43.7 deg palm bevel + crisp inlaid palm markings
+  const rings = [];
+  const xSet = new Set();
+  const px0 = cPalm + 1.2, px1 = L - cPalm - 1.2;
+  const nPalm = (includeText || includeGrit) ? (opts.coarseText ? 28 : 48) : 4;
+  if (px1 > px0 + 2.0) {
+    for (let i = 0; i <= nPalm; i++) xSet.add(Number((px0 + (px1 - px0) * i / nPalm).toFixed(3)));
+  }
+  const midXs = Array.from(xSet).sort((a, b) => a - b);
+
+  if (effP === "flat") {
+    const rEnd = Math.min(2.0, dim * 0.12, L * 0.12);
+    for (let i = 0; i <= 4; i++) {
+      const ang = (85 - i * 85 / 4) * DEG;
+      const x = rEnd * (1 - Math.sin(ang));
+      const wc = Math.max(4.0, dim - 2 * rEnd * (1 - Math.cos(ang)));
+      rings.push(placeSection(sectionBlockHiRes("flat", dim, blockW, blockH, paperT, L, blockGrip, wc, zEndAt(x)), x, 0, 0));
+    }
+    rings.push(placeSection(secMid, cPalm, 0, 0));
+    for (const x of midXs) rings.push(placeSection(applyPalmBase(secMid, x), x, 0, 0));
+    rings.push(placeSection(secMid, L - cPalm, 0, 0));
+    for (let i = 0; i <= 4; i++) {
+      const ang = (i * 85 / 4) * DEG;
+      const x = L - rEnd + rEnd * Math.sin(ang);
+      const wc = Math.max(4.0, dim - 2 * rEnd * (1 - Math.cos(ang)));
+      rings.push(placeSection(sectionBlockHiRes("flat", dim, blockW, blockH, paperT, L, blockGrip, wc, zEndAt(x)), x, 0, 0));
+    }
+  } else {
+    const sx = Math.max(0.95, 1 - 0.5 / Math.max(10, hwMax));
+    const zRel = Math.max(10.0, g.zTopMax - 1.5);
+    const secE0 = sectionBlockHiRes(effP, dim, blockW, blockH, paperT, L, blockGrip, 0, zPalm);
+    const secEnd = secE0.map(([y, z]) => [y * sx, z > zRel ? z - 0.25 : z]);
+    const sec06 = sectionBlockHiRes(effP, dim, blockW, blockH, paperT, L, blockGrip, 0, zEndAt(0.6));
+    rings.push(placeSection(secEnd, 0, 0, 0));
+    rings.push(placeSection(sec06, 0.6, 0, 0));
+    rings.push(placeSection(secMid, cPalm, 0, 0));
+    for (const x of midXs) rings.push(placeSection(applyPalmBase(secMid, x), x, 0, 0));
+    rings.push(placeSection(secMid, L - cPalm, 0, 0));
+    rings.push(placeSection(sec06, L - 0.6, 0, 0));
+    rings.push(placeSection(secEnd, L, 0, 0));
+  }
+
+  const verts = [], faces = [], quads = [];
+  const addV = (x, y, z) => { const idx = verts.length / 3; verts.push(x, y, z); return idx; };
+  const addTri = (a, b, c) => { if (a === b || b === c || c === a) return; faces.push(a, b, c); quads.push([a, b, c]); };
+  const addQuad = (a, b, c, d) => {
+    const ax = verts[a*3], ay = verts[a*3+1], az = verts[a*3+2];
+    const bx = verts[b*3], by = verts[b*3+1], bz = verts[b*3+2];
+    const cx = verts[c*3], cy = verts[c*3+1], cz = verts[c*3+2];
+    const dx = verts[d*3], dy = verts[d*3+1], dz = verts[d*3+2];
+    const e1x = bx-ax, e1y = by-ay, e1z = bz-az, e2x = cx-ax, e2y = cy-ay, e2z = cz-az;
+    const nx = e1y*e2z - e1z*e2y, ny = e1z*e2x - e1x*e2z, nz = e1x*e2y - e1y*e2x;
+    const nl = Math.hypot(nx, ny, nz);
+    const e3x = dx-ax, e3y = dy-ay, e3z = dz-az;
+    const dPlane = nl > 1e-10 ? Math.abs((e3x*nx + e3y*ny + e3z*nz) / nl) : 1;
+    const n2x = e2y*e3z - e2z*e3y, n2y = e2z*e3x - e2x*e3z, n2z = e2x*e3y - e2y*e3x;
+    const n2l = Math.hypot(n2x, n2y, n2z);
+    if (nl > 1e-10) faces.push(a, b, c);
+    if (n2l > 1e-10) faces.push(a, c, d);
+    if (nl > 1e-10 && n2l > 1e-10 && dPlane < 1e-4 && (nx*n2x + ny*n2y + nz*n2z) > 0) quads.push([a, b, c, d]);
+    else { if (nl > 1e-10) quads.push([a, b, c]); if (n2l > 1e-10) quads.push([a, c, d]); }
+  };
+
+  const N = rings[0].length;
+  const ringIdx = rings.map(r => r.map(p => addV(p[0], p[1], p[2])));
+  for (let r = 0; r < ringIdx.length - 1; r++) {
+    const r0 = ringIdx[r], r1 = ringIdx[r + 1];
+    for (let i = 0; i < N; i++) { const j = (i + 1) % N; addQuad(r0[i], r0[j], r1[j], r1[i]); }
+  }
+  const lastR = ringIdx[ringIdx.length - 1];
+  let cxF = 0, cyF = 0, czF = 0;
+  for (let i = 0; i < N; i++) { cxF += verts[lastR[i]*3]; cyF += verts[lastR[i]*3+1]; czF += verts[lastR[i]*3+2]; }
+  const cFront = addV(cxF / N, cyF / N, czF / N);
+  for (let i = 0; i < N; i++) addTri(cFront, lastR[i], lastR[(i + 1) % N]);
+
+  const firstR = ringIdx[0];
+  let cxB = 0, cyB = 0, czB = 0;
+  for (let i = 0; i < N; i++) { cxB += verts[firstR[i]*3]; cyB += verts[firstR[i]*3+1]; czB += verts[firstR[i]*3+2]; }
+  const cBack = addV(cxB / N, cyB / N, czB / N);
+  for (let i = 0; i < N; i++) addTri(cBack, firstR[(i + 1) % N], firstR[i]);
+
+  let xMin = 1e9, yMin = 1e9, zMin = 1e9, xMax = -1e9, yMax = -1e9, zMax = -1e9;
+  for (let i = 0; i < verts.length; i += 3) {
+    const x = verts[i], y = verts[i+1], z = verts[i+2];
+    if (x < xMin) xMin = x; if (x > xMax) xMax = x;
+    if (y < yMin) yMin = y; if (y > yMax) yMax = y;
+    if (z < zMin) zMin = z; if (z > zMax) zMax = z;
+  }
+  let vol6 = 0;
+  for (let i = 0; i < faces.length; i += 3) {
+    const a = faces[i]*3, b = faces[i+1]*3, c = faces[i+2]*3;
+    vol6 += verts[a]*(verts[b+1]*verts[c+2] - verts[b+2]*verts[c+1]) + verts[a+1]*(verts[b+2]*verts[c] - verts[b]*verts[c+2]) + verts[a+2]*(verts[b]*verts[c+1] - verts[b+1]*verts[c]);
+  }
+  return {
+    verts: new Float32Array(verts), faces: new Uint32Array(faces), quads,
+    bounds: [[xMin, yMin, zMin], [xMax, yMax, zMax]],
+    extents: [xMax - xMin, yMax - yMin, zMax - zMin],
+    volumeMm3: Math.abs(vol6 / 6),
+  };
+}
+
 // Build single closed manifold mesh (with optional true genus-1 chamfered hang hole!)
 function buildToolMesh(cfg, opts = {}) {
+  if (cfg.handle_style === "block") return buildBlockMesh(cfg, opts);
   const profile = cfg.profile;
   const dim = cfg.dim;
   const handleStyle = cfg.handle_style || "straight";
@@ -1149,8 +1477,8 @@ function buildToolMesh(cfg, opts = {}) {
   const handleWAt = x => {
     const buttR = 5.0;
     const wButt = x < buttR ? Math.max(3.6, handleW * Math.sqrt(Math.max(0.09, 1 - ((buttR - x) / buttR) ** 2))) : handleW;
-    const pinchT = x > handleLen - 18 ? smoothstep((x - (handleLen - 18)) / 18) : 0;
-    return wButt - 1.2 * Math.sin(pinchT * Math.PI);
+    const pinchT = x > handleLen - 22 ? smoothstep((x - (handleLen - 22)) / 22) : 0;
+    return wButt - 1.6 * Math.sin(pinchT * Math.PI);
   };
 
   const applyHandleTop = (sec, xLoc) => {
@@ -1657,6 +1985,35 @@ function buildPsaOverlayMesh(cfg) {
   const addV = (x, y, z) => { const idx = verts.length / 3; verts.push(x, y, z); return idx; };
   const addQuad = (a, b, c, d) => { faces.push(a, b, c, a, c, d); };
 
+  if (handleStyle === "block") {
+    const L = Math.max(30.0, cfg.work_length || 60.0);
+    const g = blockGeom(profile, dim, cfg.block_width || 60.0, cfg.block_height || 24.0, paperT);
+    const ptsIn = [], ptsOut = [];
+    if (g.effP === "convex") {
+      for (let i = 0; i <= 24; i++) {
+        const ang = ((90 - g.halfA) + i * g.arcDeg / 24) * DEG;
+        ptsIn.push([(g.rSub + 0.03) * Math.cos(ang), g.zc + (g.rSub + 0.03) * Math.sin(ang)]);
+        ptsOut.push([(g.rSub + 0.03 + paperT) * Math.cos(ang), g.zc + (g.rSub + 0.03 + paperT) * Math.sin(ang)]);
+      }
+    } else if (g.effP === "concave") {
+      for (let i = 0; i <= 24; i++) {
+        const ang = ((-90 + g.halfA) - i * g.arcDeg / 24) * DEG;
+        ptsIn.push([(g.rSub - 0.03) * Math.cos(ang), g.zc + (g.rSub - 0.03) * Math.sin(ang)]);
+        ptsOut.push([(g.rSub - 0.03 - paperT) * Math.cos(ang), g.zc + (g.rSub - 0.03 - paperT) * Math.sin(ang)]);
+      }
+    } else {
+      const hw = dim / 2 - 0.4;
+      ptsIn.push([hw, g.zTopMax + 0.03], [-hw, g.zTopMax + 0.03]);
+      ptsOut.push([hw, g.zTopMax + 0.03 + paperT], [-hw, g.zTopMax + 0.03 + paperT]);
+    }
+    const loop = [...ptsOut, ...ptsIn.reverse()];
+    const xs = [0.8, L - 0.8];
+    const rIdx = xs.map(x => loop.map(([y, z]) => addV(x, y, z)));
+    const M = rIdx[0].length;
+    for (let i = 0; i < M; i++) { const j = (i + 1) % M; addQuad(rIdx[0][i], rIdx[0][j], rIdx[1][j], rIdx[1][i]); }
+    return { verts: new Float32Array(verts), faces: new Uint32Array(faces) };
+  }
+
   if (bendPlane === "pitch") {
     // Side-rolled PSA sandpaper ribbon on active working wall (+Y for _/-, -Y for -\_) for ALL 8 profiles!
     const pitchStrip = (xCur) => {
@@ -1778,6 +2135,13 @@ function getX2DBundle() {
 }
 
 const COMBO_FAMILIES = {
+  palm_blocks_60: [
+    { profile: "flat", dim: 60, work_length: 60, block_width: 60, block_height: 28, block_grip: true, handle_style: "block" },
+    { profile: "convex", dim: 25, work_length: 60, block_width: 60, block_height: 28, block_grip: true, handle_style: "block" },
+    { profile: "convex", dim: 50, work_length: 60, block_width: 60, block_height: 28, block_grip: true, handle_style: "block" },
+    { profile: "concave", dim: 25, work_length: 60, block_width: 60, block_height: 28, block_grip: true, handle_style: "block" },
+    { profile: "concave", dim: 50, work_length: 60, block_width: 60, block_height: 28, block_grip: true, handle_style: "block" },
+  ],
   flat_core:   [{ profile: "flat", dim: 3 }, { profile: "flat", dim: 5 }, { profile: "flat", dim: 8 }, { profile: "flat", dim: 12 }, { profile: "flat", dim: 20 }],
   flat_blocks: [{ profile: "flat", dim: 12, work_length: 25, overall_length: 135 }, { profile: "flat", dim: 20, work_length: 35, overall_length: 145 }, { profile: "flat", dim: 25, work_length: 40, overall_length: 150 }],
   convex_safe: [{ profile: "convex", dim: 3 }, { profile: "convex", dim: 5 }, { profile: "convex", dim: 7.5 }, { profile: "convex", dim: 10 }],
@@ -1806,6 +2170,9 @@ function makeKitEntry(cfgLike, qty = 1, name = "") {
     handle_angle: Number(cfgLike.handle_angle ?? 20.0),
     handle_offset: Number(cfgLike.handle_offset ?? (cfgLike.handle_offset_side === "below" ? 22.0 : 12.0)),
     cyl_flat_ratio: Number(cfgLike.cyl_flat_ratio ?? state.cyl_flat_ratio ?? 0.293),
+    block_width: Number(cfgLike.block_width ?? state.block_width ?? 60.0),
+    block_height: Number(cfgLike.block_height ?? state.block_height ?? 28.0),
+    block_grip: cfgLike.block_grip ?? state.block_grip ?? true,
     custom_label: (cfgLike.custom_label || "").trim(),
     include_grit_pad: cfgLike.include_grit_pad ?? state.include_grit_pad ?? true,
     include_text: cfgLike.include_text ?? state.include_text ?? true,
@@ -1814,25 +2181,48 @@ function makeKitEntry(cfgLike, qty = 1, name = "") {
   const bp = resolveBendPlane(cfg.profile, cfg.handle_style, cfg.handle_bend_dir);
   const code = cfg.custom_label || autoToolLabel(cfg.profile, cfg.dim, cfg.handle_style, cfg.handle_offset_side, bp);
   const dirLbl = bp === "lateral" ? (cfg.handle_offset_side === "below" ? "→ right" : "← left") : (cfg.handle_offset_side === "below" ? "-\\_ below" : "_/- above");
-  const autoName = name || `${code} (${cfg.profile} ${cfg.dim}${PROFILE_META[cfg.profile].unit}${cfg.handle_style !== "straight" ? " · " + cfg.handle_style + " " + dirLbl : ""})`;
+  const autoName = name || (cfg.handle_style === "block"
+    ? `${code} (block ${cfg.profile} ${cfg.dim}mm · ${cfg.work_length}L)`
+    : `${code} (${cfg.profile} ${cfg.dim}${PROFILE_META[cfg.profile].unit}${cfg.handle_style !== "straight" ? " · " + cfg.handle_style + " " + dirLbl : ""})`);
   return { uid: Math.random().toString(36).slice(2, 9), code, name: autoName, qty: Math.max(1, qty), cfg };
+}
+
+// Pick the best zero-support ergonomic Angled/Offset handle for any profile
+function autoErgoStyleFor(profile, dim) {
+  if (profile === "flat") return dim <= 4
+    ? { handle_style: "angled", handle_bend_dir: "pitch", handle_offset_side: "below", handle_angle: 20.0 }
+    : { handle_style: "offset", handle_bend_dir: "pitch", handle_offset_side: "below", handle_offset: dim >= 18 ? 24.0 : (dim >= 10 ? 18.0 : 16.0) };
+  if (profile === "pointed") return { handle_style: "angled", handle_bend_dir: "pitch", handle_offset_side: "below", handle_angle: 20.0 };
+  if (profile === "pointed_cyl") return { handle_style: "angled", handle_bend_dir: "pitch", handle_offset_side: "below", handle_angle: 20.0 };
+  if (profile === "concave" && (dim === 5 || dim >= 10)) return { handle_style: "offset", handle_bend_dir: "pitch", handle_offset_side: "below", handle_offset: 16.0 };
+  if (profile === "rounded_end") return { handle_style: "offset", handle_bend_dir: "lateral", handle_offset_side: "above", handle_offset: 14.0 };
+  // Convex, V-wedge, small concaves, cylindrical: Angled-Left (20 deg) gives sightline & corner reach with 0.00 mm² overhang!
+  return { handle_style: "angled", handle_bend_dir: "lateral", handle_offset_side: "above", handle_angle: 20.0 };
 }
 
 function buildRecipeKit(recipeKey) {
   const byId = id => CATALOG.find(c => c.id === id);
   const fromIds = ids => ids.map(id => {
     const c = byId(id);
-    return makeKitEntry({ ...c, handle_offset_side: c.handle_offset_side || "above" }, 1, c.name);
+    return makeKitEntry({ ...c, handle_offset_side: c.handle_offset_side || "below" }, 1, c.name);
   });
+  const ergo = (profile, dim, extra = {}) => makeKitEntry({ profile, dim, ...autoErgoStyleFor(profile, dim), ...extra }, 1);
   if (recipeKey === "proto") return fromIds(PROTO_IDS);
-  if (recipeKey === "cleanup") return fromIds(["flat_05", "flat_10", "trowel_block_20", "convex_r03", "concave_r05", "angled_45", "pointed_1p6", "rounded_end_8"]);
-  if (recipeKey === "knuckle_blocks") return fromIds(["flat_05", "flat_12", "offset_down_flat_12", "trowel_block_20", "offset_handle_flat_12", "angled_handle_flat_05"]);
-  if (recipeKey === "miniature") return fromIds(["flat_03", "flat_05", "convex_r01", "convex_r02", "angled_30", "angled_45", "pointed_1p6", "cyl_d03"]);
-  if (recipeKey === "curves") return fromIds(["convex_r01","convex_r02","convex_r03","convex_r05","convex_r7p5","convex_r10","concave_r02","concave_r03","concave_r05","concave_r7p5","concave_r10","concave_r15"]);
+  if (recipeKey === "palm_blocks") return fromIds(["block_flat_60", "block_convex_r25", "block_convex_r50", "block_concave_r25", "block_concave_r50"]);
+  if (recipeKey === "cleanup") return fromIds(["od_flat_05", "od_flat_10", "trowel_block_20", "ad_pointed", "ol_rounded_8", "al_convex_r03", "od_concave_r05", "al_angled_45"]);
+  if (recipeKey === "knuckle_blocks") return fromIds(["od_flat_05", "offset_down_flat_12", "trowel_block_20", "block_flat_60", "block_convex_r50", "block_concave_r50"]);
+  if (recipeKey === "miniature") return [
+    ergo("flat", 3), ergo("flat", 5), ergo("convex", 1), ergo("convex", 2),
+    ergo("angled", 30), ergo("angled", 45), ergo("pointed", 1.6), ergo("pointed_cyl", 5, { tip_dim: 1.6 }),
+  ];
+  if (recipeKey === "curves") return [
+    ...[1, 2, 3, 5, 7.5, 10].map(r => ergo("convex", r)),
+    ...[2, 3, 5, 7.5, 10, 15].map(r => ergo("concave", r)),
+  ];
   if (recipeKey === "plate_a") return fromIds(CATALOG.filter(c => c.plate === "A").map(c => c.id));
   if (recipeKey === "plate_b") return fromIds(CATALOG.filter(c => c.plate === "B").map(c => c.id));
   if (recipeKey === "full_34") return fromIds(CATALOG.filter(c => c.plate === "A" || c.plate === "B").map(c => c.id));
-  return fromIds(PROTO_IDS);
+  return fromIds(["od_flat_05", "od_flat_10", "trowel_block_20", "ad_pointed", "ol_rounded_8", "al_convex_r03", "od_concave_r05", "al_angled_45"]);
 }
 
 // True bounding-box-aware multi-plate X2D packer (256 x 256 mm bed, >= 5 mm gap, >= 6 mm margin)
@@ -2284,8 +2674,13 @@ function perObjectOverridesFor(toolCfg, slicing, mesh) {
   const sup = needsSup ? { enable_support: "1", support_type: "tree(auto)", support_on_build_plate_only: "1" } : {};
   if (!slicing.smart_overrides) return sup;
   const p = toolCfg.profile;
-  const bp = resolveBendPlane(p, toolCfg.handle_style, toolCfg.handle_bend_dir);
   const ov = {};
+  if (toolCfg.handle_style === "block") {
+    if (p === "convex" || p === "concave") ov.wall_generator = "arachne";
+    else { ov.ironing_type = "top"; ov.ironing_flow = "12%"; ov.ironing_speed = "30"; }
+    return { ...ov, ...sup };
+  }
+  const bp = resolveBendPlane(p, toolCfg.handle_style, toolCfg.handle_bend_dir);
   if (bp === "pitch") {
     ov.wall_loops = String(Math.max(5, slicing.wall_loops));
     ov.wall_generator = "arachne";
@@ -2491,7 +2886,7 @@ function generateStandaloneSCAD(cfg, placements = null) {
   const lbl = (cfg.custom_label && cfg.custom_label.trim()) || "";
   const callBlock = isPlate
     ? placements.map(p =>
-        `translate([${p.x.toFixed(1)}, ${p.y.toFixed(1)}, 0]) precision_sanding_tool(profile="${p.cfg.profile}", dim=${p.cfg.dim}, tip_dim=${p.cfg.tip_dim ?? 1.6}, curve_arc_deg=${p.cfg.curve_arc_deg ?? 0}, handle_style="${p.cfg.handle_style}", handle_bend_dir="${p.cfg.handle_bend_dir}", handle_offset_side="${p.cfg.handle_offset_side || "above"}", overall_length=${p.cfg.overall_length}, handle_width=handle_width, handle_height=handle_height, work_length=${p.cfg.work_length}, paper_thickness=paper_thickness, handle_angle=handle_angle, handle_offset=${p.cfg.handle_offset}, cyl_flat_ratio=cyl_flat_ratio, include_grit_pad=include_grit_pad, include_hang_hole=include_hang_hole);`
+        `translate([${p.x.toFixed(1)}, ${p.y.toFixed(1)}, 0]) precision_sanding_tool(profile="${p.cfg.profile}", dim=${p.cfg.dim}, tip_dim=${p.cfg.tip_dim ?? 1.6}, curve_arc_deg=${p.cfg.curve_arc_deg ?? 0}, handle_style="${p.cfg.handle_style}", handle_bend_dir="${p.cfg.handle_bend_dir}", handle_offset_side="${p.cfg.handle_offset_side || "above"}", overall_length=${p.cfg.overall_length}, handle_width=handle_width, handle_height=handle_height, work_length=${p.cfg.work_length}, paper_thickness=paper_thickness, handle_angle=handle_angle, handle_offset=${p.cfg.handle_offset}, cyl_flat_ratio=cyl_flat_ratio, block_width=${p.cfg.block_width ?? 60}, block_height=${p.cfg.block_height ?? 24}, block_grip=${p.cfg.block_grip === false ? "false" : "true"}, include_grit_pad=include_grit_pad, include_hang_hole=include_hang_hole);`
       ).join("\n")
     : `precision_sanding_tool(
     profile            = profile,
@@ -2509,6 +2904,9 @@ function generateStandaloneSCAD(cfg, placements = null) {
     handle_angle       = handle_angle,
     handle_offset      = handle_offset,
     cyl_flat_ratio     = cyl_flat_ratio,
+    block_width        = block_width,
+    block_height       = block_height,
+    block_grip         = block_grip,
     custom_label       = custom_label,
     include_grit_pad   = include_grit_pad,
     include_hang_hole  = include_hang_hole
@@ -2529,8 +2927,8 @@ curve_arc_deg = ${cfg.curve_arc_deg ?? 0}; // [0 : 5 : 180]
 work_length = ${cfg.work_length}; // [10.0 : 1.0 : 60.0]
 paper_thickness = ${cfg.paper_thickness}; // [0.10 : 0.05 : 0.50]
 
-/* [Handle Configuration] */
-handle_style = "${cfg.handle_style}"; // [straight, angled, offset]
+/* [Handle / Block Configuration] */
+handle_style = "${cfg.handle_style}"; // [straight, angled, offset, block]
 handle_bend_dir = "${cfg.handle_bend_dir}"; // [auto, pitch, lateral]
 handle_offset_side = "${cfg.handle_offset_side || "below"}"; // [below, above]
 overall_length = ${cfg.overall_length}; // [90.0 : 5.0 : 180.0]
@@ -2538,6 +2936,9 @@ handle_width = ${cfg.handle_width}; // [9.0 : 0.5 : 16.0]
 handle_height = ${cfg.handle_height}; // [8.0 : 0.8 : 12.8]
 handle_angle = ${cfg.handle_angle}; // [10.0 : 2.0 : 35.0]
 handle_offset = ${cfg.handle_offset}; // [6.0 : 1.0 : 34.0]
+block_width = ${cfg.block_width ?? 60.0}; // [25.0 : 5.0 : 100.0]
+block_height = ${cfg.block_height ?? 24.0}; // [16.0 : 1.0 : 36.0]
+block_grip = ${cfg.block_grip === false ? "false" : "true"};
 
 /* [Markings & Features] */
 custom_label = "${lbl}";
@@ -2549,17 +2950,57 @@ cyl_flat_ratio = ${cfg.cyl_flat_ratio}; // [0.05 : 0.01 : 0.35]
 $fn = 48;
 BOTTOM_CHAMFER = 0.5;
 HOLE_COMP = 0.20;
-WORK_Z_CLEARANCE = 1.6;
+WORK_Z_CLEARANCE = 2.4;
 
 function _clamp(v, lo, hi) = max(lo, min(hi, v));
 function _smoothstep(t) = let(u = _clamp(t, 0, 1)) u * u * (3 - 2 * u);
 function _smootherstep(t) = let(u = _clamp(t, 0, 1)) u * u * u * (u * (u * 6 - 15) + 10);
 
 function _resolve_bend(profile, hstyle, bdir) =
-    (hstyle == "straight") ? "none" :
+    (hstyle == "straight" || hstyle == "block") ? "none" :
     (bdir == "lateral") ? "lateral" :
     (bdir == "pitch") ? "pitch" :
     (profile == "flat" || profile == "pointed") ? "pitch" : "lateral";
+
+function _blk_arc(p, d, bw, pt) =
+    (p == "convex") ? let(rs = max(2.0, d - pt), hwe = min(bw / 2, rs * sin(65)), ha = asin(_clamp(hwe / rs, 0.05, sin(65)))) 2 * ha :
+    (p == "concave") ? let(rs = d + pt, hwi = min(bw / 2, rs * sin(58)), ha = asin(_clamp(hwi / rs, 0.05, sin(58)))) 2 * ha : 0;
+
+function _blk_cpalm(hw, L, zwt) = min(6.5, hw * 0.24, L * 0.14, zwt * 0.30);
+
+function _blk_rw17(hw, zwt, cp, zp, zbi, grip, rc = 0, zr = 0) =
+    let(zb = min(zbi, zp - 0.12), tb = (zp > 0.05) ? _clamp(zb / zp, 0, 1) : 1, hwb = hw - cp * (1 - tb),
+        bv = [for (i = [0 : 3]) let(f = i / 4) [hwb + (hw - hwb) * f, zb + (zp - zb) * f]],
+        zg0 = zp + 1.6, zg1 = min(zwt - 2.2, zg0 + 13.0), sp = zg1 - zg0,
+        ug = grip && sp >= 4.0, dp = ug ? min(2.6, sp * 0.19, hw * 0.14) : 0,
+        ur = concat([[hw, zp]], ug ? [for (i = [0 : 10]) let(u = i / 10) [hw - dp * 0.5 * (1 - cos(360 * u)), zg0 + u * sp]] : [], [[hw, zwt]], (rc > 0) ? [[hw - rc, zr]] : []))
+    concat(bv, _sample_poly(ur, 12));
+
+function _blk_sec_rw(rw17, tp, zb) =
+    let(lw17 = [for (i = [16 : -1 : 0]) [-rw17[i][0], rw17[i][1]]], ybr = rw17[0][0], ybl = lw17[16][0], ym = (ybr + ybl) / 2, tps = _sample_poly(tp, 28))
+    concat([[ym, zb], [(ym + ybr) * 0.5, zb]], [for (i = [0 : 15]) rw17[i]], [for (i = [0 : 27]) tps[i]], [for (i = [0 : 15]) lw17[i]], [[ybl, zb], [(ybl + ym) * 0.5, zb]]);
+
+function _sec_blk(p, d, bw, bh, pt, L, grip, wov = 0, zbi = 0) =
+    (p == "convex") ? (
+        let(rs = max(2.0, d - pt), ad = _blk_arc("convex", d, bw, pt), ha = ad / 2, hw = rs * sin(ha),
+            sag = rs * (1 - cos(ha)), ze = max(16.0, bh - sag * 0.45), zc = ze + sag - rs,
+            cp = _blk_cpalm(hw, L, ze), zp = cp * 1.08, zb = min(zbi, zp - 0.12),
+            rw = _blk_rw17(hw, ze, cp, zp, zb, grip),
+            tp = [for (i = [0 : 28]) let(a = (90 - ha) + i * ad / 28) [rs * cos(a), zc + rs * sin(a)]])
+        _blk_sec_rw(rw, tp, zb)
+    ) : (p == "concave") ? (
+        let(rs = d + pt, ad = _blk_arc("concave", d, bw, pt), ha = ad / 2, hwi = rs * sin(ha),
+            hwo = hwi + 1.20, rc = 0.50, sag = rs * (1 - cos(ha)), zt = max(16.0, bh - sag * 0.55), zr = zt + sag, zc = zt + rs,
+            cp = _blk_cpalm(hwo, L, zr - rc), zp = cp * 1.08, zb = min(zbi, zp - 0.12),
+            rw = _blk_rw17(hwo, zr - rc, cp, zp, zb, grip, rc, zr),
+            tr = [for (i = [0 : 28]) let(a = (-90 + ha) - i * ad / 28) [rs * cos(a), zc + rs * sin(a)]],
+            tp = concat([[hwo - rc, zr]], tr, [[-(hwo - rc), zr]]))
+        _blk_sec_rw(rw, tp, zb)
+    ) : (
+        let(wc = (wov > 0) ? wov : d, hw = wc / 2, cp = _blk_cpalm(d / 2, L, bh), zp = cp * 1.08, zb = min(zbi, zp - 0.12),
+            rw = _blk_rw17(hw, bh, min(cp, hw * 0.45), zp, zb, grip))
+        _blk_sec_rw(rw, [[hw, bh], [-hw, bh]], zb)
+    );
 
 function _convex_arc(r, ov = 0) = (ov > 0) ? _clamp(ov, 30, 180) : (r <= 1.2) ? 150 : (r <= 2.2) ? 140 : (r <= 3.5) ? 130 : (r <= 5.5) ? 120 : (r <= 8.0) ? 110 : (r <= 12.0) ? 100 : 80;
 function _concave_arc(r, ov = 0) = (ov > 0) ? _clamp(ov, 30, 160) : (r <= 2.5) ? 120 : (r <= 3.5) ? 120 : (r <= 5.5) ? 110 : (r <= 8.0) ? 100 : (r <= 11.0) ? 90 : (r <= 16.0) ? 76 : 60;
@@ -2567,10 +3008,14 @@ function _concave_arc(r, ov = 0) = (ov > 0) ? _clamp(ov, 30, 160) : (r <= 2.5) ?
 function _auto_label(profile, dim, hstyle, oside = "below", bp = "pitch") =
     let(
         isl = (bp == "lateral"),
-        pfx = (hstyle == "angled") ? (isl ? (oside == "below" ? "AR-" : "AL-") : (oside == "below" ? "AD-" : "AU-")) :
+        pfx = (hstyle == "block") ? "B" :
+              (hstyle == "angled") ? (isl ? (oside == "below" ? "AR-" : "AL-") : (oside == "below" ? "AD-" : "AU-")) :
               (hstyle == "offset") ? (isl ? (oside == "below" ? "OR-" : "OL-") : (oside == "below" ? "OD-" : "OU-")) : "",
         ds = (abs(dim - round(dim)) < 0.01) ? str(round(dim)) : str(dim),
-        core = (profile == "flat") ? str("F", ds) :
+        core = (hstyle == "block" && profile == "convex") ? str("CX", ds) :
+               (hstyle == "block" && profile == "concave") ? str("CV", ds) :
+               (hstyle == "block") ? str("F", ds) :
+               (profile == "flat") ? str("F", ds) :
                (profile == "convex") ? str("CX", ds) :
                (profile == "concave") ? str("CV", ds) :
                (profile == "angled") ? str("V", ds) :
@@ -2712,16 +3157,49 @@ module _loft_rings(rings) {
     polyhedron(points = pts, faces = concat(side_faces, cap0, cap1), convexity = 6);
 }
 
-module precision_sanding_tool(
-    profile="flat", dim=5.0, tip_dim=1.6, curve_arc_deg=0, handle_style="straight", handle_bend_dir="auto", handle_offset_side="below",
-    overall_length=120.0, handle_width=12.0, handle_height=9.6, work_length=20.0,
-    paper_thickness=0.25, handle_angle=20.0, handle_offset=16.0, cyl_flat_ratio=0.293,
-    custom_label="", include_grit_pad=true, include_hang_hole=true
-) {
+module _standalone_block(profile, dim, work_length, paper_thickness, block_width, block_height, block_grip, lbl, include_grit_pad) {
+    ep = (profile == "convex" || profile == "concave") ? profile : "flat";
+    L = max(30.0, work_length);
+    sm = _sec_blk(ep, dim, block_width, block_height, paper_thickness, L, block_grip);
+    hwm = max([for (q = sm) abs(q[0])]);
+    ztm = max([for (q = sm) q[1]]);
+    cp = _blk_cpalm(hwm, L, ztm);
+    zp = cp * 1.08;
+    function _ze(x) = let(de = min(x, L - x)) (de < cp) ? (zp - 0.12) * (1 - de / cp) : 0;
+    bsl = (ep == "flat") ? (
+        let(re = min(2.0, dim * 0.12, L * 0.12),
+            xf = concat([for (i = [0 : 4]) let(a = 85 - i * 85 / 4) [re * (1 - sin(a)), max(4.0, dim - 2 * re * (1 - cos(a)))]], [[cp, dim]]),
+            xr = concat([[L - cp, dim]], [for (i = [0 : 4]) let(a = i * 85 / 4) [L - re + re * sin(a), max(4.0, dim - 2 * re * (1 - cos(a)))]]))
+        [for (pr = concat(xf, xr)) _place(_sec_blk("flat", dim, block_width, block_height, paper_thickness, L, block_grip, pr[1], _ze(pr[0])), pr[0], 0, 0)]
+    ) : (
+        let(sx = max(0.95, 1 - 0.5 / max(10, hwm)), zrel = max(10.0, ztm - 1.5),
+            se0 = _sec_blk(ep, dim, block_width, block_height, paper_thickness, L, block_grip, 0, zp),
+            se = [for (q = se0) [q[0] * sx, (q[1] > zrel) ? q[1] - 0.25 : q[1]]],
+            s06 = _sec_blk(ep, dim, block_width, block_height, paper_thickness, L, block_grip, 0, _ze(0.6)))
+        [_place(se, 0, 0, 0), _place(s06, 0.6, 0, 0), _place(sm, cp, 0, 0), _place(sm, L - cp, 0, 0), _place(s06, L - 0.6, 0, 0), _place(se, L, 0, 0)]
+    );
+    fhw = max(6.0, hwm - cp); fL = max(14.0, L - 2 * cp);
+    difference() {
+        _loft_rings(bsl);
+        if (len(lbl) > 0) {
+            tsz = min(7.2, max(4.2, fhw * 0.30));
+            translate([L / 2, min(8.5, fhw * 0.38), -0.05]) mirror([0, 1, 0]) linear_extrude(height = 0.27)
+                text(lbl, size = tsz, font = "Liberation Sans:style=Bold", halign = "center", valign = "center", spacing = 1.04);
+        }
+        if (include_grit_pad) {
+            pl = min(32.0, fL - 8.0); pw = min(9.0, fhw * 0.44);
+            translate([L / 2, -min(8.5, fhw * 0.38), -0.05]) linear_extrude(height = 0.27) difference() {
+                offset(r = 1.6) offset(delta = -1.6) square([pl, pw], center = true);
+                offset(r = 0.8) offset(delta = -0.8) square([pl - 2.4, pw - 2.4], center = true);
+            }
+        }
+    }
+}
+
+module _standalone_stick(profile, dim, tip_dim, curve_arc_deg, handle_style, handle_bend_dir, handle_offset_side, overall_length, handle_width, handle_height, work_length, paper_thickness, handle_angle, handle_offset, cyl_flat_ratio, lbl, include_grit_pad, include_hang_hole) {
     bp = _resolve_bend(profile, handle_style, handle_bend_dir);
-    is_pitch = (bp == "pitch");
     ss = (handle_offset_side == "below") ? -1 : 1;
-    lbl = (len(custom_label) > 0) ? custom_label : _auto_label(profile, dim, handle_style, handle_offset_side, bp);
+    is_pitch = (bp == "pitch");
     neck_len = (handle_style == "offset" && handle_offset > 16) ? max(28.0, handle_offset * 1.45) : 28.0;
     hlen = max(44.0, overall_length - work_length - neck_len);
     eff_len = hlen + neck_len + work_length;
@@ -2733,8 +3211,8 @@ module precision_sanding_tool(
 
     function _hw(x) =
         let(wb = (x < 5.0) ? max(3.6, handle_width * sqrt(max(0.09, 1 - pow((5.0 - x) / 5.0, 2)))) : handle_width,
-            pt = (x > hlen - 18) ? _smoothstep((x - (hlen - 18)) / 18) : 0)
-        wb - 1.2 * sin(pt * 180);
+            pt = (x > hlen - 22) ? _smoothstep((x - (hlen - 22)) / 22) : 0)
+        wb - 1.6 * sin(pt * 180);
 
     function _hpos(x) =
         (handle_style == "straight") ? [x, 0, 0] :
@@ -2842,6 +3320,22 @@ module precision_sanding_tool(
             gz = (profile == "convex") ? max(ztop, max(0.4, dim - paper_thickness) * (1 - cos(_convex_arc(dim, curve_arc_deg) / 2)) + 2.4) : ztop;
             translate([x_ws, 0, gz + 0.04]) rotate([90, 0, 0]) cylinder(r = 0.28, h = 44, center = true, $fn = 16);
         }
+    }
+}
+
+module precision_sanding_tool(
+    profile="flat", dim=5.0, tip_dim=1.6, curve_arc_deg=0, handle_style="straight", handle_bend_dir="auto", handle_offset_side="below",
+    overall_length=120.0, handle_width=12.0, handle_height=9.6, work_length=20.0,
+    paper_thickness=0.25, handle_angle=20.0, handle_offset=16.0, cyl_flat_ratio=0.293,
+    block_width=60.0, block_height=24.0, block_grip=true,
+    custom_label="", include_grit_pad=true, include_hang_hole=true
+) {
+    bp = _resolve_bend(profile, handle_style, handle_bend_dir);
+    lbl = (len(custom_label) > 0) ? custom_label : _auto_label(profile, dim, handle_style, handle_offset_side, bp);
+    if (handle_style == "block") {
+        _standalone_block(profile, dim, work_length, paper_thickness, block_width, block_height, block_grip, lbl, include_grit_pad);
+    } else {
+        _standalone_stick(profile, dim, tip_dim, curve_arc_deg, handle_style, handle_bend_dir, handle_offset_side, overall_length, handle_width, handle_height, work_length, paper_thickness, handle_angle, handle_offset, cyl_flat_ratio, lbl, include_grit_pad, include_hang_hole);
     }
 }
 
@@ -2972,6 +3466,11 @@ const mat4RotX = (rad) => { const c = Math.cos(rad), s = Math.sin(rad); return n
 
 function getModelMatrix(isPlate) {
   if (isPlate || !state.workingPose) return mat4Trans(0, 0, 0);
+  if (state.handle_style === "block") {
+    const g = blockGeom(state.profile, state.dim, state.block_width, state.block_height, state.paper_thickness);
+    // Flip 180 deg around X so the working PSA face sits DOWN on Z=0 and palm label faces UP!
+    return mat4Mul(mat4Trans(0, 0, g.zTopMax + state.paper_thickness), mat4RotX(Math.PI));
+  }
   const bp = resolveBendPlane(state.profile, state.handle_style, state.handle_bend_dir);
   if (bp === "pitch") {
     // Rotate +90 deg around X so +Y becomes +Z (up) and -Y becomes -Z (down onto flat workpiece)!
@@ -3042,6 +3541,41 @@ function renderSectionSVG(cfg) {
   const svg = document.getElementById("sectionSvg");
   const W = 540, H = 162;
   const p = cfg.profile, d = cfg.dim, pt = cfg.paper_thickness, hh = cfg.handle_height;
+
+  if (cfg.handle_style === "block") {
+    const bw = cfg.block_width || 60.0, bh = cfg.block_height || 28.0, L = Math.max(30.0, cfg.work_length || 60.0);
+    const g = blockGeom(p, d, bw, bh, pt);
+    const sec = sectionBlockHiRes(p, d, bw, bh, pt, L, cfg.block_grip !== false);
+    const cPalm = blockPalmChamfer(g.hwBody, L, g.zWallTop);
+    let maxY = 12, maxZ = bh + 2;
+    for (const [y, z] of sec) { if (Math.abs(y) > maxY) maxY = Math.abs(y); if (z > maxZ) maxZ = z; }
+    const scale = Math.min(220 / (2 * maxY + 6), 116 / (maxZ + 3));
+    const cx = 148, by = H - 18;
+    const sx = y => cx + y * scale, sy = z => by - z * scale;
+    const polyStr = sec.map(([y, z]) => `${sx(y).toFixed(1)},${sy(z).toFixed(1)}`).join(" ");
+    // Top working surface indices in 108-vertex block section: 40..68
+    const topPts = sec.slice(40, 69).map(([y, z]) => `${sx(y).toFixed(1)},${sy(z).toFixed(1)}`).join(" ");
+    const compLine = g.effP === "convex" ? `Convex R_sub=${g.rSub.toFixed(2)} mm (+${pt.toFixed(2)} → R${d.toFixed(0)})` :
+                     g.effP === "concave" ? `Concave R_sub=${g.rSub.toFixed(2)} mm (-${pt.toFixed(2)} → R${d.toFixed(0)})` :
+                     `Flat Palm Block ${d.toFixed(0)} × ${cfg.work_length.toFixed(0)} mm (${(d * cfg.work_length).toFixed(0)} mm²)`;
+    const spanLine = g.effP === "flat" ? `Block H = ${bh.toFixed(0)} mm · ${cPalm.toFixed(1)} mm 4-sided palm bevel` :
+                     `Arc ${g.arcDeg.toFixed(0)}° · Working chord ${g.chordW.toFixed(1)} mm · Depth ${g.sag.toFixed(1)} mm`;
+    svg.innerHTML = `
+      <line x1="20" y1="${by}" x2="276" y2="${by}" stroke="var(--line-hi)" stroke-width="1"/>
+      <polygon points="${polyStr}" fill="rgba(78,192,207,0.24)" stroke="var(--accent)" stroke-width="1.4"/>
+      <polyline points="${topPts}" fill="none" stroke="var(--warm)" stroke-width="${Math.max(2.2, pt * scale * 2.2).toFixed(1)}" stroke-linecap="round"/>
+      <text x="290" y="34" fill="var(--fg)" font-family="IBM Plex Mono,monospace" font-size="11.2" font-weight="600">${compLine}</text>
+      <text x="290" y="56" fill="var(--warm)" font-family="IBM Plex Mono,monospace" font-size="10.5">Amber band = ${pt.toFixed(2)} mm PSA sheet (${g.stripW.toFixed(1)} × ${cfg.work_length} mm)</text>
+      <text x="290" y="76" fill="var(--ok)" font-family="IBM Plex Mono,monospace" font-size="10.5">${spanLine}</text>
+      <text x="290" y="96" fill="var(--muted)" font-family="IBM Plex Mono,monospace" font-size="10">Prints working-face UP (+Z) · Zero supports · ${cPalm.toFixed(1)} mm palm bevel</text>
+      <text x="290" y="116" fill="var(--muted)" font-family="IBM Plex Mono,monospace" font-size="10">Label + grit outline inlaid 0.22 mm on Z=0 palm face</text>
+    `;
+    document.getElementById("secSvgTag").textContent = g.effP === "flat"
+      ? `Palm Block ${d.toFixed(0)}×${cfg.work_length} mm`
+      : `R_sub=${g.rSub.toFixed(2)} · ${g.arcDeg.toFixed(0)}° (${g.chordW.toFixed(1)} mm W)`;
+    return;
+  }
+
   const bendPlane = resolveBendPlane(p, cfg.handle_style, cfg.handle_bend_dir);
   const workZTop = hh + WORK_Z_CLEARANCE;
 
@@ -3148,7 +3682,11 @@ function printRecommendation(cfg) {
                  isAsa ? "ASA (Left 0.4 nozzle, 65°C active chamber, outdoor/high heat resistance)" :
                  "PLA / PLA Pro (Left 0.4 nozzle, highest rigidity for crisp flats & narrow tips)";
   let geomTxt = `${cfg.slicing.layer_height.toFixed(2)} mm layers · ${cfg.slicing.wall_loops} walls · ${cfg.slicing.infill_pct}% Gyroid · No brim.`;
-  if (bp === "pitch") geomTxt = `${cfg.slicing.layer_height.toFixed(2)} mm · 5 walls (solid thin blade, Arachne) · ${cfg.slicing.infill_pct}% Gyroid · Seam away from sanding wall.`;
+  if (cfg.handle_style === "block") {
+    geomTxt = (p === "convex" || p === "concave")
+      ? `${cfg.slicing.layer_height.toFixed(2)} mm (+ 0.08–0.12 mm Adaptive Layers on curve) · ${cfg.slicing.wall_loops} walls (Arachne) · ${cfg.slicing.infill_pct}% Gyroid · Zero supports.`
+      : `${cfg.slicing.layer_height.toFixed(2)} mm · ${cfg.slicing.wall_loops} walls · ${cfg.slicing.infill_pct}% Gyroid · Top Ironing (12%) for dead-flat PSA pad · Zero supports.`;
+  } else if (bp === "pitch") geomTxt = `${cfg.slicing.layer_height.toFixed(2)} mm · 5 walls (solid thin blade, Arachne) · ${cfg.slicing.infill_pct}% Gyroid · Seam away from sanding wall.`;
   else if (p === "convex" || p === "concave" || p === "cylindrical") geomTxt = `${cfg.slicing.layer_height.toFixed(2)} mm + 0.08–0.12 mm Adaptive Layers on top curves · Arachne · ${cfg.slicing.infill_pct}% Gyroid · No ironing.`;
   else if (p === "angled") geomTxt = `${cfg.slicing.layer_height.toFixed(2)} mm · 5 walls (Arachne) · ${cfg.slicing.infill_pct}% Gyroid · Slow outer wall (50 mm/s) on V-ridge.`;
   else geomTxt = `${cfg.slicing.layer_height.toFixed(2)} mm · ${cfg.slicing.wall_loops} walls · ${cfg.slicing.infill_pct}% Gyroid · Top Ironing (12%) + Avoid crossing walls.`;
@@ -3165,8 +3703,8 @@ const state = {
   curve_arc_deg: 0,
   work_length: 20.0,
   paper_thickness: 0.25,
-  handle_style: "straight",
-  handle_bend_dir: "auto",
+  handle_style: "offset",
+  handle_bend_dir: "pitch",
   handle_offset_side: "below",
   overall_length: 120.0,
   handle_width: 12.0,
@@ -3174,16 +3712,19 @@ const state = {
   handle_angle: 20.0,
   handle_offset: 16.0,
   cyl_flat_ratio: 0.293,
+  block_width: 60.0,
+  block_height: 28.0,
+  block_grip: true,
   custom_label: "",
   include_grit_pad: true,
   include_text: true,
   include_hang_hole: true,
   view: "single",
   activePlateIdx: 0,
-  workingPose: false,
+  workingPose: true,
   showPaper: true,
   showPlane: false,
-  kitName: "prototype",
+  kitName: "cleanup",
   kit: [],
   slicing: {
     filament_id: "Bambu PLA Basic @BBL X2D 0.4 nozzle",
@@ -3210,14 +3751,21 @@ function totalKitTools() {
 }
 
 function buildWorkpiecePlaneMesh(cfg) {
+  const pt = cfg.paper_thickness;
+  const v = [], f = [0,1,2, 0,2,3];
+  if (cfg.handle_style === "block") {
+    const L = Math.max(30.0, cfg.work_length || 60.0);
+    const g = blockGeom(cfg.profile, cfg.dim, cfg.block_width || 60.0, cfg.block_height || 24.0, pt);
+    const z = g.zTopMax + pt + 0.08, padY = g.hwBody + 18;
+    v.push(-18, -padY, z, L + 18, -padY, z, L + 18, padY, z, -18, padY, z);
+    return { verts: new Float32Array(v), faces: new Uint32Array(f) };
+  }
   const bp = resolveBendPlane(cfg.profile, cfg.handle_style, cfg.handle_bend_dir);
   const offsetSide = cfg.handle_offset_side || "below";
   const sideSign = offsetSide === "below" ? -1 : 1;
   const handleOffset = cfg.handle_offset ?? 16.0;
   const neckLen = (cfg.handle_style === "offset" && handleOffset > 16) ? Math.max(28.0, handleOffset * 1.45) : 28.0;
   const L = Math.max(44.0, (cfg.overall_length || 120.0) - cfg.work_length - neckLen) + neckLen + cfg.work_length;
-  const pt = cfg.paper_thickness;
-  const v = [], f = [0,1,2, 0,2,3];
   if (bp === "pitch") {
     const padT = Math.max(4.0, Math.min(6.2, 3.2 + 0.14 * Math.min(cfg.dim, 20) + (cfg.work_length > 26 ? 0.8 : 0)));
     const sec = sideRolledSection(cfg.profile, cfg.dim, pt, sideSign, padT, cfg.cyl_flat_ratio ?? 0.293, cfg.curve_arc_deg ?? 0);
@@ -3253,7 +3801,7 @@ function renderKitListUI() {
     <div class="kit-row">
       <div class="kname" data-kidx="${i}" title="Click to load into Single Tool editor">
         <strong>${e.code}</strong> · ${e.cfg.profile} ${e.cfg.dim}${PROFILE_META[e.cfg.profile].unit}
-        <span class="ksub">${e.cfg.handle_style === "straight" ? "straight" : `${e.cfg.handle_style} (${e.cfg.handle_offset_side === "below" ? "-\\_" : "_/-"})`} · L${e.cfg.work_length} · t${e.cfg.paper_thickness}</span>
+        <span class="ksub">${e.cfg.handle_style === "block" ? `palm block · ${e.cfg.work_length}L × H${e.cfg.block_height ?? 24}` : (e.cfg.handle_style === "straight" ? "straight" : `${e.cfg.handle_style} (${e.cfg.handle_offset_side === "below" ? "-\\_" : "_/-"})`) + ` · L${e.cfg.work_length}`} · t${e.cfg.paper_thickness}</span>
       </div>
       <div class="kit-qty">
         <button class="qbtn" data-qact="dec" data-kidx="${i}">−</button>
@@ -3393,21 +3941,24 @@ function rebuild(resetCamera = false) {
 }
 
 function updateReadouts() {
+  const isBlk = state.handle_style === "block";
   const bp = resolveBendPlane(state.profile, state.handle_style, state.handle_bend_dir);
   const lbl = (state.custom_label && state.custom_label.trim()) || autoToolLabel(state.profile, state.dim, state.handle_style, state.handle_offset_side, bp);
   const rSub = substrateRadius(state.profile, state.dim, state.paper_thickness);
-  const stripW = abrasiveStripWidth(state.profile, state.dim, state.paper_thickness, state.cyl_flat_ratio, state.curve_arc_deg);
-  const area = abrasiveAreaMm2(state.profile, state.dim, state.work_length, state.paper_thickness, state.cyl_flat_ratio, state.curve_arc_deg, state.tip_dim);
+  const stripW = abrasiveStripWidth(state.profile, state.dim, state.paper_thickness, state.cyl_flat_ratio, state.curve_arc_deg, state.handle_style, state.block_width);
+  const area = abrasiveAreaMm2(state.profile, state.dim, state.work_length, state.paper_thickness, state.cyl_flat_ratio, state.curve_arc_deg, state.tip_dim, state.handle_style, state.block_width);
   const flag = psaBendStatus(state.profile, state.dim, state.paper_thickness, state.tip_dim);
   const isPlate = state.view === "kit";
   const totTools = totalKitTools();
   const nPlates = Math.max(1, packedPlates.length || Math.ceil(totTools / 16));
 
   document.getElementById("presetCodeTag").textContent = lbl;
-  document.getElementById("compTag").textContent = rSub !== null ? `R_sub = ${rSub.toFixed(2)} mm` : state.profile;
-  document.getElementById("orientTag").textContent = bp === "pitch"
-    ? (state.handle_offset_side === "below" ? "Side Print (-\\_ Below)" : "Side Print (_/- Above)")
-    : (bp === "lateral" ? (state.handle_offset_side === "below" ? "Face-Up (→ Right)" : "Face-Up (← Left)") : "Face-Up (Straight)");
+  document.getElementById("compTag").textContent = rSub !== null ? `R_sub = ${rSub.toFixed(2)} mm` : (isBlk ? "Flat Block" : state.profile);
+  document.getElementById("orientTag").textContent = isBlk
+    ? "Palm Block (Face-Up +Z)"
+    : (bp === "pitch"
+      ? (state.handle_offset_side === "below" ? "Side Print (-\\_ Below)" : "Side Print (_/- Above)")
+      : (bp === "lateral" ? (state.handle_offset_side === "below" ? "Face-Up (→ Right)" : "Face-Up (← Left)") : "Face-Up (Straight)"));
   document.getElementById("kitSummaryTag").textContent = `${totTools} tool${totTools === 1 ? "" : "s"} · ${isPlate ? packedPlates.length : nPlates} plate${nPlates === 1 ? "" : "s"}`;
   document.getElementById("exportScopeTag").textContent = isPlate
     ? `Kit (${totTools} tools · ${packedPlates.length} plate${packedPlates.length === 1 ? "" : "s"})`
@@ -3415,20 +3966,37 @@ function updateReadouts() {
   document.getElementById("val_lh").textContent = `${state.slicing.layer_height.toFixed(2)} mm`;
   document.getElementById("val_walls_inf").textContent = `${state.slicing.wall_loops}w · ${state.slicing.infill_pct}%`;
 
-  const meta = PROFILE_META[state.profile];
+  const meta = activeProfileMeta(state.profile, state.handle_style);
   document.getElementById("dimLabel").textContent = meta.label;
   document.getElementById("val_dim").textContent = `${state.dim}${meta.unit}`;
+  document.getElementById("workLenLabel").textContent = isBlk ? "Block Length" : "Work Length";
   document.getElementById("val_work_l").textContent = `${state.work_length} mm`;
   document.getElementById("val_paper_t").textContent = `${state.paper_thickness.toFixed(2)} mm`;
   document.getElementById("val_len").textContent = `${state.overall_length} mm`;
   document.getElementById("val_hw").textContent = `${state.handle_width.toFixed(1)} mm`;
   document.getElementById("val_hang").textContent = `${state.handle_angle}°`;
   document.getElementById("val_hoff").textContent = `${state.handle_offset} mm`;
+  document.getElementById("val_bw").textContent = `${state.block_width} mm`;
+  document.getElementById("val_bh").textContent = `${state.block_height} mm`;
   document.getElementById("val_cyl_flat").textContent = `${state.cyl_flat_ratio.toFixed(3)} (${Math.round(360 - 2 * Math.acos(1 - state.cyl_flat_ratio) / DEG)}°)`;
   document.getElementById("val_lbl_auto").textContent = state.custom_label ? "Custom" : `Auto: ${lbl}`;
 
-  // Independent Curve Arc Span & Width readout (convex & concave)
-  const isCurved = state.profile === "convex" || state.profile === "concave";
+  // Show/hide block vs needle-file controls cleanly
+  document.getElementById("blockParamsWrap").style.display = isBlk ? "flex" : "none";
+  document.getElementById("blockWidthWrap").style.display = (isBlk && state.profile !== "flat") ? "" : "none";
+  document.getElementById("stickHandleWrap").style.display = isBlk ? "none" : "flex";
+  document.getElementById("chkHoleRow").style.display = isBlk ? "none" : "flex";
+  document.getElementById("chkGritLabel").textContent = isBlk ? "Inlaid Grit-Tape Outline Frame on Palm Base" : "Recessed Grit Label Pad (32 × 6.2 mm)";
+  document.getElementById("chkTextLabel").textContent = isBlk ? "Inlaid Profile Marking on Palm Base (Z=0)" : "Carved Profile Marking on Handle Top";
+
+  // Dim non-block profiles gently when in Palm Block mode (clicking them switches back to needle file)
+  document.querySelectorAll("#profileChips .chip").forEach(b => {
+    const allowed = !isBlk || b.dataset.val === "flat" || b.dataset.val === "convex" || b.dataset.val === "concave";
+    b.style.opacity = allowed ? "1" : "0.42";
+  });
+
+  // Independent Curve Arc Span & Width readout (needle-file convex & concave; blocks use Block Width!)
+  const isCurved = !isBlk && (state.profile === "convex" || state.profile === "concave");
   document.getElementById("curveArcWrap").style.display = isCurved ? "" : "none";
   if (isCurved) {
     const effArc = state.profile === "convex" ? convexArcDeg(state.dim, state.curve_arc_deg) : concaveArcDeg(state.dim, state.curve_arc_deg);
@@ -3462,6 +4030,7 @@ function updateReadouts() {
   }
 
   document.getElementById("cylFlatWrap").style.display = (state.profile === "cylindrical" || isPtCyl) ? "" : "none";
+  document.getElementById("straightTipBox").style.display = (state.handle_style === "straight" && state.profile !== "cylindrical" && state.profile !== "pointed_cyl") ? "block" : "none";
   document.getElementById("bendDirWrap").style.display = state.handle_style === "straight" ? "none" : "flex";
   document.getElementById("bendParamsRow").style.display = state.handle_style === "straight" ? "none" : "";
   document.getElementById("angleWrap").style.display = state.handle_style === "angled" ? "" : "none";
@@ -3509,7 +4078,7 @@ function updateReadouts() {
 }
 
 function rebuildDimQuickChips() {
-  const meta = PROFILE_META[state.profile];
+  const meta = activeProfileMeta(state.profile, state.handle_style);
   const sl = document.getElementById("dimSlider");
   sl.min = meta.min; sl.max = meta.max; sl.step = meta.step; sl.value = state.dim;
   const wrap = document.getElementById("dimQuickRow");
@@ -3544,17 +4113,25 @@ function applyPreset(catItem) {
   state.handle_bend_dir = catItem.handle_bend_dir || "auto";
   state.handle_offset_side = catItem.handle_offset_side || "below";
   state.handle_offset = catItem.handle_offset ?? 16.0;
-  state.work_length = catItem.work_length ?? 20.0;
+  state.work_length = catItem.work_length ?? (catItem.handle_style === "block" ? 60.0 : 20.0);
   state.overall_length = catItem.overall_length ?? 120.0;
+  state.block_width = catItem.block_width ?? 60.0;
+  state.block_height = catItem.block_height ?? 28.0;
+  state.block_grip = catItem.block_grip ?? true;
   state.custom_label = "";
   document.getElementById("customLabel").value = "";
   document.getElementById("workLen").value = state.work_length;
   document.getElementById("overallLen").value = state.overall_length;
   document.getElementById("handleOffset").value = state.handle_offset;
+  document.getElementById("blockW").value = state.block_width;
+  document.getElementById("blockH").value = state.block_height;
+  document.getElementById("chkBlockGrip").checked = state.block_grip;
   document.getElementById("presetSelect").value = catItem.id;
   if (catItem.id === "trowel_block_20" || catItem.id === "offset_down_flat_12") {
     state.workingPose = true;
     state.showPlane = true;
+  } else if (catItem.handle_style === "block") {
+    state.workingPose = false;
   }
   syncChipStates();
   rebuildDimQuickChips();
@@ -3603,6 +4180,9 @@ function syncControlsFromState() {
   document.getElementById("handleAngle").value = state.handle_angle;
   document.getElementById("handleOffset").value = state.handle_offset;
   document.getElementById("cylFlat").value = state.cyl_flat_ratio;
+  document.getElementById("blockW").value = state.block_width ?? 60.0;
+  document.getElementById("blockH").value = state.block_height ?? 28.0;
+  document.getElementById("chkBlockGrip").checked = state.block_grip !== false;
   document.getElementById("customLabel").value = state.custom_label || "";
   document.getElementById("chkGrit").checked = state.include_grit_pad;
   document.getElementById("chkText").checked = state.include_text;
@@ -3623,7 +4203,7 @@ function initUI() {
     const saved = JSON.parse(localStorage.getItem("sanding_kit_v1") || "null");
     if (Array.isArray(saved) && saved.length) { state.kit = saved; state.kitName = "custom"; }
   } catch {}
-  if (!state.kit.length) state.kit = buildRecipeKit("proto");
+  if (!state.kit.length) { state.kit = buildRecipeKit("cleanup"); state.kitName = "cleanup"; }
 
   // Populate X2D filaments dropdown from embedded bundle
   const bundle = getX2DBundle();
@@ -3647,8 +4227,11 @@ function initUI() {
 
   // Populate preset dropdown
   const sel = document.getElementById("presetSelect");
-  sel.innerHTML = CATALOG.map(c => `<option value="${c.id}">[${c.plate}] ${c.name} (${autoToolLabel(c.profile, c.dim, c.handle_style, c.handle_offset_side || "above")})</option>`).join("");
-  sel.value = "flat_05";
+  sel.innerHTML = CATALOG.map(c => {
+    const bp = resolveBendPlane(c.profile, c.handle_style, c.handle_bend_dir || "auto");
+    return `<option value="${c.id}">[${c.plate}] ${c.name} (${autoToolLabel(c.profile, c.dim, c.handle_style, c.handle_offset_side || "below", bp)})</option>`;
+  }).join("");
+  sel.value = "od_flat_05";
   sel.addEventListener("change", () => {
     const it = CATALOG.find(c => c.id === sel.value);
     if (it) applyPreset(it);
@@ -3662,19 +4245,49 @@ function initUI() {
 
   // Profile chips
   document.querySelectorAll("#profileChips .chip").forEach(b => b.addEventListener("click", () => {
-    state.profile = b.dataset.val;
-    const meta = PROFILE_META[state.profile];
-    if (state.dim < meta.min || state.dim > meta.max) state.dim = meta.quick[Math.min(1, meta.quick.length - 1)];
+    const nextP = b.dataset.val;
+    if (state.handle_style === "block" && nextP !== "flat" && nextP !== "convex" && nextP !== "concave") {
+      Object.assign(state, autoErgoStyleFor(nextP, PROFILE_META[nextP].quick[1] || 5));
+      if (state.work_length > 45) { state.work_length = 20.0; document.getElementById("workLen").value = 20; }
+    }
+    state.profile = nextP;
+    const meta = activeProfileMeta(state.profile, state.handle_style);
+    if (state.dim < meta.min || state.dim > meta.max) {
+      state.dim = state.handle_style === "block" ? (state.profile === "flat" ? 60.0 : 50.0) : meta.quick[Math.min(1, meta.quick.length - 1)];
+    }
     syncChipStates(); rebuildDimQuickChips(); rebuild(true);
   }));
 
   // Handle style & unified 4-direction chips (Below / Above / Left / Right — true for ALL 8 profiles!)
   document.querySelectorAll("#handleStyleChips .chip").forEach(b => b.addEventListener("click", () => {
+    const prevStyle = state.handle_style;
     state.handle_style = b.dataset.val;
-    if (state.handle_style !== "straight" && state.handle_bend_dir === "auto") {
-      state.handle_bend_dir = "pitch";
-      state.handle_offset_side = "below";
-      state.workingPose = true;
+    if (state.handle_style === "block") {
+      if (state.profile !== "flat" && state.profile !== "convex" && state.profile !== "concave") state.profile = "flat";
+      if (prevStyle !== "block") {
+        state.work_length = 60.0;
+        state.block_width = 60.0;
+        state.block_height = 28.0;
+        state.dim = state.profile === "flat" ? 60.0 : 50.0;
+        state.workingPose = false;
+        document.getElementById("workLen").value = 60;
+        document.getElementById("blockW").value = 60;
+        document.getElementById("blockH").value = 28;
+      }
+      rebuildDimQuickChips();
+    } else {
+      if (prevStyle === "block") {
+        state.work_length = 20.0;
+        document.getElementById("workLen").value = 20;
+        const meta = PROFILE_META[state.profile];
+        if (state.dim > meta.max) state.dim = meta.quick[Math.min(2, meta.quick.length - 1)];
+        rebuildDimQuickChips();
+      }
+      if (state.handle_style !== "straight" && state.handle_bend_dir === "auto") {
+        state.handle_bend_dir = "pitch";
+        state.handle_offset_side = "below";
+        state.workingPose = true;
+      }
     }
     syncChipStates(); rebuild(true);
   }));
@@ -3701,8 +4314,11 @@ function initUI() {
   bindSlider("handleAngle", "handle_angle");
   bindSlider("handleOffset", "handle_offset");
   bindSlider("cylFlat", "cyl_flat_ratio");
+  bindSlider("blockW", "block_width");
+  bindSlider("blockH", "block_height");
   bindSlider("curveArcSlider", "curve_arc_deg", v => parseInt(v, 10));
   bindSlider("tipDimSlider", "tip_dim");
+  document.getElementById("chkBlockGrip").addEventListener("change", e => { state.block_grip = e.target.checked; rebuild(false); });
 
   document.querySelectorAll("#curveArcChips .chip").forEach(b => b.addEventListener("click", () => {
     state.curve_arc_deg = parseInt(b.dataset.arc, 10);
@@ -3762,6 +4378,7 @@ function initUI() {
     const items = COMBO_FAMILIES[famKey] || [];
     const styleMap = {
       straight:     { handle_style: "straight", handle_bend_dir: "pitch",   handle_offset_side: "below" },
+      block:        { handle_style: "block",    work_length: 60.0, block_width: 60.0, block_height: 28.0, block_grip: true },
       offset_below: { handle_style: "offset",   handle_bend_dir: "pitch",   handle_offset_side: "below", handle_offset: 22.0 },
       offset_above: { handle_style: "offset",   handle_bend_dir: "pitch",   handle_offset_side: "above", handle_offset: 16.0 },
       offset_left:  { handle_style: "offset",   handle_bend_dir: "lateral", handle_offset_side: "above", handle_offset: 14.0 },
@@ -3772,7 +4389,12 @@ function initUI() {
       angled_right: { handle_style: "angled",   handle_bend_dir: "lateral", handle_offset_side: "below", handle_angle: 20.0 },
     }[styleKey];
     for (const base of items) {
-      state.kit.push(makeKitEntry({ ...state, ...base, ...styleMap, custom_label: "" }, copies));
+      const st = styleKey === "auto_ergo" ? autoErgoStyleFor(base.profile, base.dim) : styleMap;
+      const merged = base.handle_style === "block"
+        ? { ...state, ...base, custom_label: "" }
+        : { ...state, ...base, ...st, custom_label: "" };
+      if (merged.handle_style === "block" && merged.profile !== "flat" && merged.profile !== "convex" && merged.profile !== "concave") continue;
+      state.kit.push(makeKitEntry(merged, copies));
     }
     state.kitName = "custom";
     state.view = "kit";

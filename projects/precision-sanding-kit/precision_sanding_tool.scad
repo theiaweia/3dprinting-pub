@@ -31,9 +31,18 @@ work_length = 20.0; // [10.0 : 1.0 : 60.0]
 // PSA sandpaper thickness (mm) — compensated automatically on curved/cylindrical profiles
 paper_thickness = 0.25; // [0.10 : 0.05 : 0.50]
 
-/* [Handle Configuration] */
-// Handle geometry style
-handle_style = "straight"; // [straight, angled, offset]
+/* [Handle / Block Configuration] */
+// Tool form factor: offset/angled ergonomic handles (default), palm sanding block, or straight (axial bore only)
+handle_style = "offset"; // [offset, angled, block, straight]
+
+// Palm block width for convex/concave blocks (mm; for flat blocks, profile_dim is the width)
+block_width = 60.0; // [25.0 : 5.0 : 100.0]
+
+// Palm block height (mm)
+block_height = 28.0; // [18.0 : 1.0 : 40.0]
+
+// Include sculpted <= 31 deg support-free side finger-grip scallops on palm blocks
+block_grip = true;
 
 // Bend plane for angled/offset handles: auto uses pitch (knuckle clearance) for flat/pointed, lateral (sightline) for others
 handle_bend_dir = "auto"; // [auto, pitch, lateral]
@@ -89,6 +98,9 @@ precision_sanding_tool(
     handle_angle       = handle_angle,
     handle_offset      = handle_offset,
     cyl_flat_ratio     = cyl_flat_ratio,
+    block_width        = block_width,
+    block_height       = block_height,
+    block_grip         = block_grip,
     custom_label       = custom_label,
     include_grit_pad   = include_grit_pad,
     include_hang_hole  = include_hang_hole,
