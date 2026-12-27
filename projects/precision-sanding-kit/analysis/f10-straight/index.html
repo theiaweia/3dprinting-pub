@@ -449,12 +449,19 @@ function recolor() {
   const stArr = mapMode === "stress" ? stArrOf(view) : null, mx = stArr ? maxSt(view) : null;
   const ok = orientIdx() >= 0 ? String(orientIdx()) : null;
   const roles = FACES.map((_, i) => roleOf(i));
+  const triRole = new Map();          // holds and loads on part of a face ("where" boxes, "*")
+  if (!sfArr) {
+    const items = (view.startsWith("case:") || view.startsWith("install:")) ? [] : [...(activeCase && currentCase() ? currentCase().loads || [] : [...L.cases, ...L.install].flatMap(c => c.loads || []))];
+    for (const ld of items) if (ld.where || (ld.faces || []).includes("*")) for (const t of itemTris(ld)) triRole.set(t, "load");
+    const holds = [...L.held, ...(activeCase && currentCase() ? currentCase().held || [] : [])];
+    for (const h of holds) if (h.where || (h.faces || []).includes("*")) for (const t of itemTris(h)) triRole.set(t, "hold");
+  }
   for (let t = 0; t < nT; t++) {
     const fi = TFACE[t];
     let col;
     if (stArr && mx) { const v = stVal(stArr[t]); col = stressColor(v === null ? null : Math.min(1, v / mx)); }
     else if (sfArr) { const v = sfVal(sfArr[t]); col = mn ? relColor(v === null ? null : v / mn) : sfColor(v); }
-    else col = C[roles[fi]] || C.none;
+    else col = C[triRole.get(t) || roles[fi]] || C.none;
     if (ok !== null && supAt(ok, t)) col = col.map((x, j) => x * 0.35 + [0.69, 0.47, 1][j] * 0.65);
     if (fi === selFace) col = col.map(x => x * 0.35 + 0.65);
     for (let k = 0; k < 3; k++) vcol.set(col, 9 * t + 3 * k);
@@ -476,13 +483,14 @@ function buildLines() {
   const vc = viewCase();
   const cases = (view === "setup") ? (activeCase ? [currentCase()] : [...L.cases, ...L.install]) : vc ? [vc] : [];
   for (const c of cases.filter(Boolean)) for (const ld of c.loads || []) {
-    const idx = (ld.faces || []).flatMap(n => n.startsWith("#") ? [FACES.findIndex(f => `#${f.id}` === n)] : faceIdxOfName(n)).filter(i => i >= 0);
-    if (!idx.length) continue;
-    const tot = idx.reduce((s, i) => s + FACES[i].area, 0);
-    const cen = [0, 1, 2].map(j => idx.reduce((s, i) => s + FACES[i].centroid[j] * FACES[i].area, 0) / tot);
-    const nrm = norm([0, 1, 2].map(j => idx.reduce((s, i) => s + FACES[i].normal[j] * FACES[i].area, 0)));
+    const ltris = itemTris(ld);
+    if (!ltris.length) continue;
+    const idx = [...new Set(ltris.map(t => TFACE[t]))];
+    const la = ltris.map(triArea), tot = la.reduce((a, b) => a + b, 0);
+    const cen = [0, 1, 2].map(j => ltris.reduce((s, t, k) => s + triCen(t)[j] * la[k], 0) / tot);
+    const nrm = norm([0, 1, 2].map(j => ltris.reduce((s, t, k) => s + vnrm[9 * t + j] * la[k], 0)));
     if (ld.type === "torque") {
-      const f = FACES[idx[0]], ax = norm(ld.axis || f.axis || nrm), o = ld.centre || (ld.rigid ? cen : f.axis_point || f.centroid);
+      const f = FACES[idx[0]], ax = norm(ld.axis || f.axis || nrm), o = ld.centre || (ld.rigid || ld.where ? cen : f.axis_point || f.centroid);
       const e1 = norm(cross(ax, Math.abs(ax[0]) < 0.9 ? [1, 0, 0] : [0, 1, 0])), e2 = cross(ax, e1), r = ld.rigid ? radius * 0.45 : Math.max(4, (f.radius || 6) * 1.6);
       let prev = null, last = null;
       for (let k = 0; k <= 36; k++) { const a = k / 36 * Math.PI * 1.6; const p = [0, 1, 2].map(j => o[j] + r * (Math.cos(a) * e1[j] + Math.sin(a) * e2[j])); if (prev) seg(prev, p, C.load); last = prev; prev = p; }
@@ -524,6 +532,9 @@ function itemTris(it) {   // a load's or hold's triangles: its faces, limited to
   const idx = (it.faces || []).includes("*") ? FACES.map((_, i) => i) : (it.faces || []).flatMap(n => n.startsWith("#") ? [FACES.findIndex(f => `#${f.id}` === n)] : faceIdxOfName(n)).filter(i => i >= 0);
   return [...new Set(idx)].flatMap(i => faceTris(i)).filter(t => inBox(it.where, t));
 }
+const facesTxt = it => (it.faces || []).includes("*") ? "the surface " + Object.entries(it.where || {}).map(([k, r]) => `${k === "r" ? "radius" : k} ${r[0]} to ${r[1]} mm`).join(", ")
+  : (it.faces || []).join(" + ") + whereTxt(it.where);
+const itemArea = it => (it.where || (it.faces || []).includes("*")) ? itemTris(it).reduce((a, t) => a + triArea(t), 0) : null;
 const whereTxt = w => w ? " (the surface " + Object.entries(w).map(([k, r]) => `${k === "r" ? "radius" : k} ${r[0]} to ${r[1]} mm`).join(", ") + ")" : "";
 function trisEdges(tris) {
   const cnt = new Map();
@@ -611,8 +622,8 @@ const kg = N => (N / G).toFixed(N / G < 10 ? 1 : 0);                 // force as
 const kgm = Nm => (Nm / G).toFixed(Nm / G < 10 ? 1 : 0);             // torque as kg hanging on a 1 m bar
 function saveState() { if (dirty) $("#saveSt").textContent = "Unsaved changes. Results below are from the last run."; }
 function loadText(ld) {
-  const fs = (ld.faces || []).join(" + ");
-  if (ld.type === "push") return `<span class="pill load">push ${kg(ld.force_N)} kg</span> ${esc(dirLabel(ld.direction))} on <b>${esc(fs)}</b>${esc(whereTxt(ld.where))} <span class="sub">(${Math.round(ld.force_N)} N)</span>${ld.rigid ? '<div class="sub">through the attached part: these faces move together</div>' : ""}`;
+  const fs = facesTxt(ld);
+  if (ld.type === "push") return `<span class="pill load">push ${kg(ld.force_N)} kg</span> ${esc(dirLabel(ld.direction))} on <b>${esc(fs)}</b> <span class="sub">(${Math.round(ld.force_N)} N)</span>${ld.rigid ? '<div class="sub">through the attached part: these faces move together</div>' : ""}`;
   if (ld.type === "torque") return `<span class="pill load">twist ${ld.torque_Nm} N·m</span> <span class="sub">(like ${kgm(ld.torque_Nm)} kg on a 1 m bar)</span> ${ld.axis ? "about " + esc(dirLabel(ld.axis)) : "about its axis"} on <b>${esc(fs)}</b>${ld.rigid ? '<div class="sub">through the attached part: these faces turn together</div>' : ""}`;
   if (ld.type === "screw") return `<span class="pill load">screw ${esc(ld.size || "#8")} tightened to ${ld.torque_Nm} N·m</span> in <b>${esc(fs)}</b>`;
   return esc(JSON.stringify(ld));
@@ -711,7 +722,7 @@ function staleBanner() { return dirty ? `<div class="banner">You changed the set
 function heldHTML() {
   let h = staleBanner() + faceBox();
   h += intro(EDITABLE ? "Where is the part fixed to the world? Click a face on the part, then choose how it is held. Blue faces are held." : "Where the part is fixed to the world. Blue faces are held.");
-  h += `<section>${L.held.map((x, i) => `<div class="card ${x.status || "proposed"}"><div class="row"><span class="pill hold">${x.how === "normal" ? "rests against" : "fixed"}</span><span class="grow"><b>${esc((x.faces || []).join(" + "))}</b>${esc(whereTxt(x.where))}</span>${confirmBtn(x, `held.${i}`)}<button class="x" data-del="held.${i}" title="remove">×</button></div>${x.note ? `<div class="sub">${esc(x.note)}</div>` : ""}</div>`).join("") || `<div class="empty">Nothing holds the part yet.</div>`}</section>`;
+  h += `<section>${L.held.map((x, i) => `<div class="card ${x.status || "proposed"}"><div class="row"><span class="pill hold">${x.how === "normal" ? "rests against" : "fixed"}</span><span class="grow"><b>${esc(facesTxt(x))}</b></span>${confirmBtn(x, `held.${i}`)}<button class="x" data-del="held.${i}" title="remove">×</button></div>${x.note ? `<div class="sub">${esc(x.note)}</div>` : ""}</div>`).join("") || `<div class="empty">Nothing holds the part yet.</div>`}</section>`;
   return h;
 }
 function caseCards(list, bucket) {
@@ -768,14 +779,14 @@ function howHTML() {
   const dirTxt = (d, names) => Array.isArray(d) ? dirLabel(d) + " (part axes)" : d === "into" ? "straight into the face" : d === "out" ? "straight out of the face" : d === "down" ? "down, as installed" : d === "up" ? "up, as installed" : String(d);
   const dia = { "#6": 3.5, "#8": 4.2, "#10": 4.8, M3: 3, M4: 4, M5: 5, M6: 6 };
   const row = (ld) => {
-    const A = areaOf(ld.faces || []), fs = esc((ld.faces || []).join(", "));
+    const A = itemArea(ld) ?? areaOf(ld.faces || []), fs = esc(facesTxt(ld));
     if (ld.type === "push" && ld.rigid) return `<tr><td><span class="pill load">push</span> through the attached part on <b>${fs}</b><div class="sub">${dirTxt(ld.direction)}. These faces are tied together as one stiff body (the bench) and the force goes into that body; the solver works out how much each face carries from how stiff the part is behind it</div></td><td class="num">${kg(ld.force_N)} kg<br>${ld.force_N} N<br>${A.toFixed(0)} mm² total</td></tr>`;
     if (ld.type === "push") return `<tr><td><span class="pill load">push</span> on <b>${fs}</b><div class="sub">${dirTxt(ld.direction)}; spread evenly over the face</div></td><td class="num">${kg(ld.force_N)} kg<br>${ld.force_N} N<br>${A.toFixed(0)} mm²<br>${(ld.force_N / A).toFixed(3)} MPa</td></tr>`;
     if (ld.type === "torque") return `<tr><td><span class="pill load">twist</span> on <b>${fs}</b><div class="sub">tangential push around the axis, growing with distance from it, adding up to the torque</div></td><td class="num">${ld.torque_Nm} N·m<br>≈ ${kgm(ld.torque_Nm)} kg on 1 m<br>${A.toFixed(0)} mm²</td></tr>`;
     if (ld.type === "screw") { const d = dia[ld.size || "#8"] || 4.2, Fc = ld.torque_Nm * 1000 / (0.2 * d); return `<tr><td><span class="pill load">screw ${esc(ld.size || "#8")}</span> on <b>${fs}</b><div class="sub">tightening torque turned into clamp force F = T / (0.2 × ${d} mm), pressed into the seat</div></td><td class="num">${ld.torque_Nm} N·m<br>→ ${Fc.toFixed(0)} N (${kg(Fc)} kg)<br>${A.toFixed(0)} mm²<br>${(Fc / A).toFixed(2)} MPa</td></tr>`; }
     return "";
   };
-  const holdTxt = hh => `<tr><td><span class="pill hold">${hh.how === "normal" ? "no push through" : "fixed"}</span> <b>${esc((hh.faces || []).join(", "))}</b><div class="sub">${hh.how === "normal" ? "cannot move into the surface it rests on, free to slide along it (and, in this model, cannot lift off)" : "every point on the face is held still, like glued or clamped"}${hh.note ? " · " + esc(hh.note) : ""}</div></td><td class="num">${areaOf(hh.faces || []).toFixed(0)} mm²</td></tr>`;
+  const holdTxt = hh => `<tr><td><span class="pill hold">${hh.how === "normal" ? "no push through" : "fixed"}</span> <b>${esc(facesTxt(hh))}</b><div class="sub">${hh.how === "normal" ? "cannot move into the surface it rests on, free to slide along it (and, in this model, cannot lift off)" : "every point on the face is held still, like glued or clamped"}${hh.note ? " · " + esc(hh.note) : ""}</div></td><td class="num">${(itemArea(hh) ?? areaOf(hh.faces || [])).toFixed(0)} mm²</td></tr>`;
   let h = `<section><h2>How the loads were applied</h2><table class="how">`;
   const anyProposed = [...(R0.held || []), ...(R0.cases || []), ...(R0.install || [])].some(x => (x.status || "proposed") === "proposed");
   if (anyProposed) h += `<tr><td colspan="2"><div class="banner" style="margin:0">Some holds and loads are still <b>proposed</b>, not confirmed: the safety factors below are a first look. Confirm or change them on the Setup tab.</div></td></tr>`;
@@ -995,7 +1006,7 @@ function viewbar() {
 }
 function forcesHTML(c) {   // the forces and holds drawn on the part, in words
   if (!c) return "";
-  const hn = heldOf(c).map(h => (h.faces || []).join(", ") + whereTxt(h.where)).join("; ");
+  const hn = heldOf(c).map(facesTxt).join("; ");
   return `<div class="fl"><div class="sub">Forces: amber arrows, loaded faces outlined amber</div>` + (c.loads || []).map(ld => `<div>${loadText(ld)}</div>`).join("") +
     `<div><span class="sw" style="background:var(--hold)"></span>held (outlined blue): <b>${esc(hn)}</b>${c.held && c.held.length ? " (this case's own holds)" : ""}</div></div>`;
 }
@@ -1020,9 +1031,9 @@ function whereHTML(r) {
     (r.max_deflection_mm !== undefined ? `<div class="sub">Largest movement anywhere: ${r.max_deflection_mm} mm (linear model, so it scales with the load).</div>` : "");
 }
 function loadRowsHTML(c) {
-  return `<table>` + (c.loads || []).map(ld => { const A = areaOf(ld.faces || []);
+  return `<table>` + (c.loads || []).map(ld => { const A = itemArea(ld) ?? areaOf(ld.faces || []);
     return `<tr><td>${loadText(ld)}</td><td class="n">${ld.type === "push" ? `${A.toFixed(0)} mm²<br>${(ld.force_N / Math.max(A, 1e-9)).toFixed(3)} MPa` : `${A.toFixed(0)} mm²`}</td></tr>`; }).join("") +
-    heldOf(c).map(h => `<tr><td><span class="pill hold">${h.how === "normal" ? "rests on" : "held fixed"}</span> <b>${esc((h.faces || []).join(", "))}</b>${esc(whereTxt(h.where))}${h.note ? `<div class="sub">${esc(h.note)}</div>` : ""}</td><td class="n">${areaOf(h.faces || []).toFixed(0)} mm²</td></tr>`).join("") + `</table>`;
+    heldOf(c).map(h => `<tr><td><span class="pill hold">${h.how === "normal" ? "rests on" : "held fixed"}</span> <b>${esc(facesTxt(h))}</b>${h.note ? `<div class="sub">${esc(h.note)}</div>` : ""}</td><td class="n">${(itemArea(h) ?? areaOf(h.faces || [])).toFixed(0)} mm²</td></tr>`).join("") + `</table>`;
 }
 function failHTML(v, sf, sfw, loads) {   // the case pushed until it breaks: the load then, and the next spots in line
   const a = sfArrOf(v); if (!a || !(sf > 0)) return "";
@@ -1055,7 +1066,7 @@ function detailHTML() {
     title = `Surprise push <span class="sf ${cls(w.sf_min)}">${w.sf_min.toFixed(2)}</span>`;
     body = `<div class="sub">The sweep pushes every unheld face of at least ${L.sweep.min_face_area} mm² one at a time, ${kg(RES.sweep.force_N)} kg (${RES.sweep.force_N} N) in 6 directions, with the usual holds: ${RES.sweep.n_cases} pushes. Nobody listed this one; it is a "could this happen?" question, not a verdict.</div>` +
       `<h3>What is applied</h3><table><tr><td><span class="pill load">push ${kg(w.force_N)} kg</span> ${esc(dirLabel(w.direction))} on <b>${esc(w.face_name || "face #" + w.face)}</b></td><td class="n">${(() => { const i = FACES.findIndex(f => f.id === w.face); return i >= 0 ? `${FACES[i].area.toFixed(0)} mm²<br>${(w.force_N / FACES[i].area).toFixed(3)} MPa` : ""; })()}</td></tr>` +
-      L.held.map(h => `<tr><td><span class="pill hold">held</span> <b>${esc((h.faces || []).join(", "))}</b></td><td class="n">${areaOf(h.faces || []).toFixed(0)} mm²</td></tr>`).join("") + `</table>` +
+      L.held.map(h => `<tr><td><span class="pill hold">held</span> <b>${esc(facesTxt(h))}</b></td><td class="n">${(itemArea(h) ?? areaOf(h.faces || [])).toFixed(0)} mm²</td></tr>`).join("") + `</table>` +
       `<h3>Where it is weakest</h3>${whereHTML(w)}<h3>How the number came out</h3>${calcHTML(w.detail, w)}` +
       `<h3>Pushed to failure</h3><div>It gives at about <b>${(w.sf_min * w.force_N / G).toFixed(1)} kg</b> in that direction.</div><div class="sub">The heat map here is the worst of all ${RES.sweep.n_cases} pushes at each spot, not this push alone; only each push's weakest point is kept. To see this push's whole map, stress map and next spots in line, add it as a case and rerun.</div>` +
       `<h3>What to do</h3><div class="sub">If a push like this can happen (a hand, a foot, the part being pried or dropped on), add it as a case on the Loads step with a realistic size; it is linear, so ${w.sf_min.toFixed(2)} at ${kg(w.force_N)} kg means it breaks at about ${(w.sf_min * w.force_N / G).toFixed(1)} kg. If it cannot, ignore it. Other pushes: Results, Surprises.</div>`;
